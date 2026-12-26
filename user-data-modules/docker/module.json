@@ -1,0 +1,8 @@
+{
+  "id": "docker",
+  "description": "Install Docker Engine, enable service, add sudo user to docker group",
+  "requires": ["sudo-user"],
+  "provides": ["docker"],
+  "vars": ["sudo_username"],
+  "conflicts": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "swap",
+  "description": "Create a persistent /swapfile (size via options.swap.size_gb)",
+  "requires": [],
+  "provides": ["swap"],
+  "vars": [],
+  "conflicts": [],
+  "optionsSchema": {
+    "size_gb": "number (GiB, default 2)"
+  }
+}

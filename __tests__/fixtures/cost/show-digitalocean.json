@@ -1,0 +1,5 @@
+{"format_version":"1.0","values":{"root_module":{"resources":[
+{"address":"digitalocean_droplet.instance","mode":"managed","type":"digitalocean_droplet","name":"instance","values":{"id":"4004","name":"demo-prod","size":"s-1vcpu-2gb","region":"nyc3","created_at":"2026-10-03T12:00:00Z"}},
+{"address":"digitalocean_volume.volume[0]","mode":"managed","type":"digitalocean_volume","name":"volume","index":0,"values":{"id":"dddd-5555","name":"demoprodvolume","size":100,"region":"nyc3"}},
+{"address":"digitalocean_ssh_key.key","mode":"managed","type":"digitalocean_ssh_key","name":"key","values":{"id":"6006","name":"demo-key"}}
+]}}}

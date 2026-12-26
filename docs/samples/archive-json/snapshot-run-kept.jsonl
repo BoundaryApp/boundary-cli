@@ -1,0 +1,12 @@
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"run.start","runId":"run-1","mode":"run","logDir":"/work/old-app/.boundary/logs/migrate/20261210-120000-old-app-2019-host-archive-run","phases":["stop","copy","verify-archive","destroy","record"],"completedPhases":[],"archiveId":"2026-12-10-ab12cd34","temporaryServer":{"provider":"digitalocean","id":"srv1","name":"boundary-snapshot-ab12cd34","plan":"s-1vcpu-1gb","region":"nyc3","hourly":0.009}}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.start","phase":"stop","index":0,"count":5}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.end","phase":"stop","ok":true,"ms":1200}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.start","phase":"copy","index":1,"count":5}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.end","phase":"copy","ok":true,"ms":1200}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.start","phase":"verify-archive","index":2,"count":5}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.end","phase":"verify-archive","ok":true,"ms":1200}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.start","phase":"destroy","index":3,"count":5}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.end","phase":"destroy","ok":true,"ms":1200}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.start","phase":"record","index":4,"count":5}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"phase.end","phase":"record","ok":true,"ms":1200}
+{"schemaVersion":1,"t":"2026-12-10T12:00:00.000Z","command":"archive","type":"run.end","status":"completed","phase":null,"message":"completed","resumable":false,"appRestarted":false,"exitCode":0,"logDir":"/work/old-app/.boundary/logs/migrate/20261210-120000-old-app-2019-host-archive-run","temporaryServer":{"provider":"digitalocean","id":"srv1","name":"boundary-snapshot-ab12cd34","plan":"s-1vcpu-1gb","region":"nyc3","hourly":0.009},"sourceSnapshot":{"provider":"digitalocean","id":"111","name":"old-app-2019","archiveId":"2026-12-10-ab12cd34","deleted":false,"error":null},"leftovers":[]}

@@ -1,0 +1,1 @@
+{"schemaVersion":1,"t":"2026-12-04T10:00:00.000Z","command":"archive","type":"run.end","status":"interrupted","phase":"copy","message":"Interrupted by SIGINT during copy","resumable":true,"appRestarted":false,"exitCode":130,"logDir":"/work/atlas/.boundary/logs/migrate/20261204-100000-production-hetzner-archive-run"}

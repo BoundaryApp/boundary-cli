@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stand-in for ssh in json-mode-run.ts: prints to stdout and stderr like a remote command would.
+echo "remote stdout line"
+echo "remote stderr line" >&2
+exit 0

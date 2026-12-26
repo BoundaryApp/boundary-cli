@@ -1,0 +1,35 @@
+os	Ubuntu 22.04.4 LTS
+arch	x86_64
+docker	yes
+metadata	vultr	0c0c0c0c-0000-4000-8000-000000000001
+container	/tidepool-server-django-1	tidepool_server_production_django	exited	no	tidepool-server	/home/gitlab/tidepool-server	/home/gitlab/tidepool-server/production.yml
+container	/tidepool-server-postgres-1	tidepool_server_production_postgres	exited	no	tidepool-server	/home/gitlab/tidepool-server	/home/gitlab/tidepool-server/production.yml
+container	/tidepool-server-redis-1	redis:6	exited	no	tidepool-server	/home/gitlab/tidepool-server	/home/gitlab/tidepool-server/production.yml
+container	/tidepool-server-traefik-1	tidepool_server_production_traefik	exited	no	tidepool-server	/home/gitlab/tidepool-server	/home/gitlab/tidepool-server/production.yml
+container	/tidepool-server-celeryworker-1	tidepool_server_production_celeryworker	exited	no	tidepool-server	/home/gitlab/tidepool-server	/home/gitlab/tidepool-server/production.yml
+container	/tidepool-server-celerybeat-1	tidepool_server_production_celerybeat	exited	no	tidepool-server	/home/gitlab/tidepool-server	/home/gitlab/tidepool-server/production.yml
+container	/tidepool-server-flower-1	tidepool_server_production_flower	exited	no	tidepool-server	/home/gitlab/tidepool-server	/home/gitlab/tidepool-server/production.yml
+mount	/tidepool-server-postgres-1	volume	tidepool-server_production_postgres_data	/var/lib/docker/volumes/tidepool-server_production_postgres_data/_data	/var/lib/postgresql/data
+mount	/tidepool-server-postgres-1	volume	tidepool-server_production_postgres_data_backups	/var/lib/docker/volumes/tidepool-server_production_postgres_data_backups/_data	/backups
+mount	/tidepool-server-traefik-1	volume	tidepool-server_production_traefik	/var/lib/docker/volumes/tidepool-server_production_traefik/_data	/etc/traefik/acme
+mount	/tidepool-server-redis-1	volume	8f2b000000000000000000000000000000000000000000000000000000001a2b	/var/lib/docker/volumes/8f2b000000000000000000000000000000000000000000000000000000001a2b/_data	/data
+mount	/tidepool-server-django-1	bind		/home/gitlab/tidepool-server/media	/app/media
+volume	tidepool-server_production_postgres_data	54525952
+volume	tidepool-server_production_postgres_data_backups	4096
+volume	tidepool-server_production_traefik	20480
+volume	8f2b000000000000000000000000000000000000000000000000000000001a2b	8192
+image	redis:6	yes
+image	tidepool_server_production_celerybeat	no
+image	tidepool_server_production_celeryworker	no
+image	tidepool_server_production_django	no
+image	tidepool_server_production_flower	no
+image	tidepool_server_production_postgres	no
+image	tidepool_server_production_traefik	no
+size	/home/gitlab/tidepool-server	79691776
+size	/home/gitlab/tidepool-server/media	1048576
+commit	/home/gitlab/tidepool-server	1a2b3c4
+candidate	/home/gitlab	80740352
+owner	u	0	root
+owner	u	1003	gitlab
+owner	g	0	root
+owner	g	1003	gitlab

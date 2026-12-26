@@ -1,0 +1,7 @@
+{"format_version":"1.0","values":{"root_module":{"resources":[
+{"address":"hcloud_server.instance","mode":"managed","type":"hcloud_server","name":"instance","values":{"id":"1001","name":"demo-prod","server_type":"cx22","location":"fsn1","created":"2026-10-01T08:30:00Z"}},
+{"address":"hcloud_volume.volume[0]","mode":"managed","type":"hcloud_volume","name":"volume","index":0,"values":{"id":"2002","name":"demo-prod-volume","size":50,"location":"fsn1"}},
+{"address":"hcloud_ssh_key.key","mode":"managed","type":"hcloud_ssh_key","name":"key","values":{"id":"3003","name":"demo-key"}},
+{"address":"cloudflare_dns_record.dns_records[\"a.example.com\"]","mode":"managed","type":"cloudflare_dns_record","name":"dns_records","values":{"id":"abc123","name":"a.example.com"}},
+{"address":"data.hcloud_image.x","mode":"data","type":"hcloud_image","name":"x","values":{"id":"9"}}
+]}}}

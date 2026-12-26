@@ -1,0 +1,8 @@
+{
+  "id": "base-apt",
+  "description": "apt update, core packages (build-essential, jq, wget, curl), and full upgrade",
+  "requires": [],
+  "provides": ["base-apt"],
+  "vars": [],
+  "conflicts": []
+}

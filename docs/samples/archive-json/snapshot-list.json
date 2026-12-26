@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "command": "archive",
+  "provider": "digitalocean",
+  "snapshots": [
+    {
+      "id": "a",
+      "name": "old-app-2019",
+      "regions": [
+        "nyc3"
+      ],
+      "bytes": 10737418240,
+      "minDiskGb": 25,
+      "monthlyCost": 0.6,
+      "createdAt": "2019-09-01T00:00:00Z",
+      "disabled": null
+    }
+  ],
+  "earlierRunLeftovers": [
+    {
+      "kind": "server",
+      "id": "srv-old",
+      "name": "boundary-snapshot-0ldrun00",
+      "billing": true
+    }
+  ],
+  "refusals": []
+}

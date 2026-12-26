@@ -1,0 +1,51 @@
+{
+  "project": "__HOST_PROJECT__",
+  "infrastructure": {
+    "compute": {
+      "ubuntu_version": "24.04",
+      "vcpus": 1,
+      "ram_gb": 1,
+      "disk_gb": 25
+    },
+    "access": {
+      "ssh_public_key": "__SSH_PUBLIC_KEY__"
+    },
+    "networking": {
+      "domains": []
+    },
+    "initialization": {
+      "startup_script": "user_data",
+      "user_data": {
+        "modules": ["sudo-user", "ssh-keys"]
+      },
+      "files": [
+        {
+          "source": "./site/index.html",
+          "destination": "/home/${sudo_username}/host/www/index.html",
+          "mode": "0644"
+        },
+        {
+          "source": "./site/shared/schema.sql",
+          "destination": "/home/${sudo_username}/host/shared/schema.sql",
+          "mode": "0644"
+        }
+      ]
+    },
+    "lifecycle": {
+      "update": {
+        "workdir": "host",
+        "ports": [8080],
+        "steps": [
+          { "builtin": "sync-files" },
+          {
+            "run": "if [ -f server.pid ] && kill -0 \"$(cat server.pid)\" 2>/dev/null; then echo 'server already running'; else setsid nohup python3 -m http.server 8080 --bind 127.0.0.1 --directory www </dev/null >server.log 2>&1 & echo $! > server.pid; echo 'server started'; fi"
+          },
+          {
+            "run": "for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsS http://127.0.0.1:8080/ 2>/dev/null | grep -q e2e-host-ok && exit 0; sleep 1; done; echo 'host server not answering on 8080' >&2; exit 1"
+          },
+          { "run": "env | grep '^BOUNDARY_PROJECT_DIR_' | sort" }
+        ]
+      }
+    }
+  }
+}

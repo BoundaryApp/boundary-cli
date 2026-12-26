@@ -1,0 +1,4 @@
+{"invoice_items":[
+{"product":"Droplets","description":"web-1","group_description":"","amount":"12.00","duration":"744","duration_unit":"Hours","start_time":"2026-10-01T00:00:00Z","end_time":"2026-11-01T00:00:00Z","project_name":"demo","resource_id":"2353624","resource_uuid":"22222222-aaaa-4bbb-8ccc-000000000001"},
+{"product":"Tax","description":"Sales tax","amount":"0.00","start_time":"2026-10-01T00:00:00Z","end_time":"2026-11-01T00:00:00Z"}
+],"links":{"pages":{}},"meta":{"total":2}}

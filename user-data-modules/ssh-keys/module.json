@@ -1,0 +1,8 @@
+{
+  "id": "ssh-keys",
+  "description": "Merge authorized_keys from user data and existing users; configure sshd",
+  "requires": ["sudo-user"],
+  "provides": ["ssh-keys"],
+  "vars": ["sudo_username", "ssh_public_key"],
+  "conflicts": []
+}

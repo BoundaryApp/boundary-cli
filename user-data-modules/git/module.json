@@ -1,0 +1,8 @@
+{
+  "id": "git",
+  "description": "Install git via apt",
+  "requires": [],
+  "provides": ["git"],
+  "vars": [],
+  "conflicts": []
+}

@@ -1,0 +1,7 @@
+{"format_version":"1.0","values":{"root_module":{"resources":[
+{"address":"scaleway_iam_ssh_key.main[0]","mode":"managed","type":"scaleway_iam_ssh_key","name":"main","index":0,"values":{"id":"5a5a5a5a-0000-0000-0000-000000000001","name":"demo-prod-ssh-key"}},
+{"address":"scaleway_instance_ip.ip","mode":"managed","type":"scaleway_instance_ip","name":"ip","values":{"id":"fr-par-1/1e1e1e1e-0000-0000-0000-000000000002","address":"203.0.113.51","zone":"fr-par-1"}},
+{"address":"scaleway_instance_server.instance","mode":"managed","type":"scaleway_instance_server","name":"instance","values":{"id":"fr-par-1/5e5e5e5e-0000-0000-0000-000000000003","name":"demo-prod","type":"PLAY2-NANO","zone":"fr-par-1","root_volume":[{"volume_id":"fr-par-1/7007a007-0000-0000-0000-000000000004","volume_type":"sbs_volume","size_in_gb":40}]}},
+{"address":"scaleway_block_volume.volume[0]","mode":"managed","type":"scaleway_block_volume","name":"volume","index":0,"values":{"id":"fr-par-1/b0b0b0b0-0000-0000-0000-000000000005","name":"demo-prod-volume","size_in_gb":100,"iops":5000,"zone":"fr-par-1"}},
+{"address":"cloudflare_dns_record.dns_records[\"a.example.com\"]","mode":"managed","type":"cloudflare_dns_record","name":"dns_records","index":"a.example.com","values":{"id":"cf-1"}}
+]}}}

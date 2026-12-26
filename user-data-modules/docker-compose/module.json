@@ -1,0 +1,8 @@
+{
+  "id": "docker-compose",
+  "description": "Install Docker Compose (GitHub release, pip, or apt plugin fallbacks)",
+  "requires": ["docker"],
+  "provides": ["docker-compose"],
+  "vars": [],
+  "conflicts": []
+}

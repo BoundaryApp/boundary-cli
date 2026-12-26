@@ -1,0 +1,25 @@
+{
+  "project": "__INTRUDER_PROJECT__",
+  "attach_to": {
+    "project": "__HOST_PROJECT__",
+    "workspace": "../host"
+  },
+  "infrastructure": {
+    "initialization": {
+      "files": [
+        {
+          "source": "./intruder.txt",
+          "destination": "/home/${sudo_username}/host/www/intruder.txt",
+          "mode": "0644"
+        }
+      ]
+    },
+    "lifecycle": {
+      "update": {
+        "workdir": "host/intruder",
+        "ports": [8080],
+        "steps": [{ "run": "echo 'this step must never run' >&2; exit 1" }]
+      }
+    }
+  }
+}

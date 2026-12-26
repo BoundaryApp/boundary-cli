@@ -1,0 +1,53 @@
+{
+  "project": "__PROJECT__",
+  "infrastructure": {
+    "compute": {
+      "ubuntu_version": "24.04",
+      "vcpus": 1,
+      "ram_gb": 2,
+      "disk_gb": 20
+    },
+    "storage": {
+      "external_volume": {
+        "enabled": false,
+        "size_gb": 10,
+        "mount_directory": "/mnt/data"
+      }
+    },
+    "access": {
+      "ssh_public_key": "__SSH_PUBLIC_KEY__"
+    },
+    "networking": {
+      "domains": []
+    },
+    "initialization": {
+      "startup_script": "user_data",
+      "user_data": {
+        "modules": ["sudo-user", "ssh-keys", "docker"]
+      },
+      "files": [
+        {
+          "source": "./site/index.html",
+          "destination": "/srv/data/index.html",
+          "mode": "0644"
+        }
+      ]
+    },
+    "lifecycle": {
+      "update": {
+        "workdir": "/srv/data",
+        "steps": [
+          { "builtin": "sync-files" },
+          { "run": "curl -fsS http://127.0.0.1:8080/" }
+        ]
+      },
+      "migrate": {
+        "data_paths": ["/srv/data"],
+        "move_to_volume": ["/srv/data"],
+        "stop": [{ "run": "docker stop smoke-web" }],
+        "start": [{ "run": "docker start smoke-web" }],
+        "verify": [{ "run": "curl -fsS --retry 10 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/" }]
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "command": "archive",
+  "origin": "host",
+  "project": "tidepool",
+  "environment": "old-app-2019",
+  "provider": "vultr",
+  "archiveId": "2026-12-10-ab12cd34",
+  "store": {
+    "type": "local",
+    "root": "/work/old-app/.boundary/archives",
+    "freeBytes": 53687091200
+  },
+  "paths": [
+    {
+      "source": "/",
+      "serverPath": "/",
+      "role": "data",
+      "kind": "dir",
+      "bytes": 3000000000,
+      "files": 90000,
+      "dockerVolume": null
+    }
+  ],
+  "snapshot": true,
+  "destroy": [
+    {
+      "address": "instance api.tidepool.example (Vultr 0c0c0c0c-0000-4000-8000-000000000001, ewr, vhp-2c-2gb-amd, created 2023-05-01)",
+      "type": "api",
+      "name": "instance api.tidepool.example (Vultr 0c0c0c0c-0000-4000-8000-000000000001, ewr, vhp-2c-2gb-amd, created 2023-05-01)",
+      "remoteId": null
+    }
+  ],
+  "keep": [
+    {
+      "address": "volume pgdata (vol-1, 10 GB)",
+      "type": "api",
+      "name": "volume pgdata (vol-1, 10 GB)",
+      "remoteId": null
+    },
+    {
+      "address": "reserved IP 203.0.113.7",
+      "type": "api",
+      "name": "reserved IP 203.0.113.7",
+      "remoteId": null
+    },
+    {
+      "address": "the snapshot this run takes, until `archive --cleanup`",
+      "type": "api",
+      "name": "the snapshot this run takes, until `archive --cleanup`",
+      "remoteId": null
+    },
+    {
+      "address": "Vultr auto backups are on; after the instance is deleted Vultr keeps its two most recent backups, which bill until you delete them.",
+      "type": "api",
+      "name": "Vultr auto backups are on; after the instance is deleted Vultr keeps its two most recent backups, which bill until you delete them.",
+      "remoteId": null
+    }
+  ],
+  "warnings": [],
+  "refusals": [],
+  "totalBytes": 3000000000,
+  "host": "root@203.0.113.48",
+  "instance": {
+    "provider": "vultr",
+    "id": "0c0c0c0c-0000-4000-8000-000000000001",
+    "label": "api.tidepool.example",
+    "region": "ewr",
+    "plan": "vhp-2c-2gb-amd",
+    "createdAt": "2023-05-01T00:00:00Z",
+    "addresses": [
+      "203.0.113.48"
+    ],
+    "backups": true
+  },
+  "destroyRefusal": null,
+  "dnsRecords": [],
+  "stillBilling": [
+    "volume pgdata (vol-1, 10 GB)",
+    "reserved IP 203.0.113.7",
+    "the snapshot this run takes, until `archive --cleanup`",
+    "Vultr auto backups are on; after the instance is deleted Vultr keeps its two most recent backups, which bill until you delete them."
+  ],
+  "proposal": {
+    "proposed": [
+      {
+        "source": "docker-volume:tidepool-server_production_postgres_data",
+        "role": "data",
+        "bytes": 54525952,
+        "reason": "named volume mounted by tidepool-server-postgres-1"
+      },
+      {
+        "source": "docker-volume:tidepool-server_production_postgres_data_backups",
+        "role": "data",
+        "bytes": 4096,
+        "reason": "named volume mounted by tidepool-server-postgres-1"
+      },
+      {
+        "source": "docker-volume:tidepool-server_production_traefik",
+        "role": "data",
+        "bytes": 20480,
+        "reason": "named volume mounted by tidepool-server-traefik-1"
+      },
+      {
+        "source": "/home/gitlab/tidepool-server",
+        "role": "extra",
+        "bytes": 79691776,
+        "reason": "Compose project tidepool-server: compose and env files"
+      }
+    ],
+    "seen": [
+      {
+        "source": "docker-volume:8f2b000000000000000000000000000000000000000000000000000000001a2b",
+        "role": "data",
+        "bytes": 8192,
+        "reason": "anonymous volume"
+      },
+      {
+        "source": "/home/gitlab",
+        "role": "data",
+        "bytes": 80740352,
+        "reason": "directory that often holds data"
+      }
+    ]
+  },
+  "nativeDatabases": [],
+  "stoppedContainers": [
+    "tidepool-server-django-1",
+    "tidepool-server-postgres-1",
+    "tidepool-server-redis-1",
+    "tidepool-server-traefik-1",
+    "tidepool-server-celeryworker-1",
+    "tidepool-server-celerybeat-1",
+    "tidepool-server-flower-1"
+  ],
+  "localImages": [
+    "tidepool_server_production_celerybeat",
+    "tidepool_server_production_celeryworker",
+    "tidepool_server_production_django",
+    "tidepool_server_production_flower",
+    "tidepool_server_production_postgres",
+    "tidepool_server_production_traefik"
+  ],
+  "lifecycle": {
+    "migrate": {
+      "data_paths": [
+        "/"
+      ]
+    },
+    "archive": {
+      "extra_paths": []
+    }
+  },
+  "sourceSnapshot": {
+    "provider": "digitalocean",
+    "id": "123",
+    "name": "old-app-2019"
+  },
+  "temporaryServer": {
+    "provider": "digitalocean",
+    "id": "42",
+    "name": "boundary-snapshot-x",
+    "plan": "s-1vcpu-1gb",
+    "region": "nyc3",
+    "hourly": 0.009
+  },
+  "earlierRunLeftovers": [
+    {
+      "kind": "server",
+      "id": "987654",
+      "name": "boundary-snapshot-0ldrun00",
+      "billing": true
+    }
+  ]
+}

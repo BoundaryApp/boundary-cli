@@ -1,0 +1,151 @@
+# Terraform state files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform lock files
+.terraform.lock.info
+
+# Terraform provider and module directories
+.terraform/
+.terraform.lock.hcl
+
+# Terraform plan files
+*.tfplan
+*.tfplan.json
+
+# Terraform crash log files
+crash.log
+crash.*.log
+
+# Terraform override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform CLI configuration files
+.terraformrc
+terraform.rc
+
+# Environment-specific variable files (may contain sensitive data)
+*.tfvars
+*.tfvars.json
+!example.tfvars
+!*.tfvars.example
+
+# Local .terraform directories
+**/.terraform/*
+
+# Terraform workspaces
+.terraform.tfstate.d/
+
+# Terraform provider cache
+.terraform/providers/
+
+# Terraform module cache
+.terraform/modules/
+
+# Terraform plugin cache
+.terraform/plugins/
+
+# Terraform workspace files
+.terraform/environment
+
+# Terraform backend configuration (if using local backend)
+.terraform/terraform.tfstate
+
+# Terraform logs
+*.log
+
+# Generated deployment directories
+.deployments/
+
+# Workspace CLI storage (DB, logs, generated TF + state)
+.boundary/
+.boundary-integration-test/
+
+# Local SQLite / IP state (never commit)
+data/
+.ip-state/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+
+# Sensitive files that might be created
+secrets.tf
+secrets.tfvars
+*.key
+*.pem
+*.p12
+*.pfx
+oci-dev.pem
+
+# Local environment files
+.env
+.env.local
+.env.*.local
+.env.*
+
+# Python virtual environments
+venv/
+env/
+.venv/
+.env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Terraform cloud/enterprise specific
+.terraform.tfstate.backup
+.terraform.tfstate.lock.info
+
+.coverage
+.cache
+.npm-cache
+dist
+logs
+node_modules
+projects
+
+# Alternate package managers (npm lockfile is canonical for CI)
+bun.lock
+bun.lockb
+yarn.lock
+pnpm-lock.yaml
+
+# Local shell helpers / personal config
+.bashrc-aliases
+
+# Stray generated Terraform / user_data from early in-tree deploys (may contain secrets)
+src/*.tf
+src/user_data.sh
+src/user_data.sh.gz
+
+# Local import-state ID maps (real cloud resource IDs)
+import-map.json

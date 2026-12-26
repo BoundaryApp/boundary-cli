@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "command": "archive",
+  "origin": "environment",
+  "project": "atlas",
+  "environment": "production",
+  "provider": "hetzner",
+  "archiveId": "2026-12-04-ab12cd34",
+  "store": {
+    "type": "local",
+    "root": "/Users/example/boundary-archives",
+    "freeBytes": 412316860416
+  },
+  "paths": [
+    {
+      "source": "/home/app/app/uploads",
+      "serverPath": "/home/app/app/uploads",
+      "role": "data",
+      "kind": "dir",
+      "bytes": 734003200,
+      "files": 18233,
+      "dockerVolume": null
+    },
+    {
+      "source": "docker-volume:pgdata",
+      "serverPath": "/var/lib/docker/volumes/pgdata/_data",
+      "role": "data",
+      "kind": "dir",
+      "bytes": 52428800,
+      "files": 1650,
+      "dockerVolume": "pgdata"
+    },
+    {
+      "source": "/etc/letsencrypt",
+      "serverPath": "/etc/letsencrypt",
+      "role": "extra",
+      "kind": "dir",
+      "bytes": 40960,
+      "files": 41,
+      "dockerVolume": null
+    }
+  ],
+  "totalBytes": 786472960,
+  "snapshot": true,
+  "destroy": [
+    {
+      "address": "hcloud_server.instance",
+      "type": "hcloud_server",
+      "name": "atlas-production",
+      "remoteId": "51234567"
+    },
+    {
+      "address": "hcloud_volume.data",
+      "type": "hcloud_volume",
+      "name": "atlas-production-data",
+      "remoteId": "100200"
+    },
+    {
+      "address": "cloudflare_record.root",
+      "type": "cloudflare_record",
+      "name": "atlas.example.com",
+      "remoteId": "c0ffee"
+    }
+  ],
+  "keep": [
+    {
+      "address": "aws_s3_bucket.backups",
+      "type": "aws_s3_bucket",
+      "name": "atlas-backups",
+      "remoteId": "atlas-backups"
+    }
+  ],
+  "warnings": [
+    "ghcr.io/example/app:1.4 is no longer served by its registry; a restore can't pull it."
+  ],
+  "refusals": []
+}

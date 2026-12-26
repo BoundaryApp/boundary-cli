@@ -1,0 +1,11 @@
+{
+  "id": "ufw",
+  "description": "Enable UFW with OpenSSH and configurable TCP ports",
+  "requires": [],
+  "provides": ["ufw"],
+  "vars": [],
+  "conflicts": [],
+  "optionsSchema": {
+    "ports": "number[] (default [22, 80, 443])"
+  }
+}

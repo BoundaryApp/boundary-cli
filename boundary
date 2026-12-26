@@ -1,0 +1,19 @@
+#!/bin/bash
+# Boundary Ecosystem CLI wrapper
+# Provides direct access to the TypeScript CLI from the project root
+
+set -e
+
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TS_CLI_DIR="$SCRIPT_DIR/src"
+
+# Check if TypeScript CLI directory exists
+if [ ! -d "$TS_CLI_DIR" ]; then
+    echo "Error: TypeScript CLI directory not found at $TS_CLI_DIR"
+    echo "Please ensure you're running this from the project root"
+    exit 1
+fi
+
+# Execute the TypeScript CLI with all passed arguments using tsx
+npx tsx "$TS_CLI_DIR/index.ts" "$@" 

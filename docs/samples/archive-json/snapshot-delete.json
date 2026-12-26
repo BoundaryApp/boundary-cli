@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "command": "snapshots",
+  "action": "delete",
+  "project": "proj",
+  "provider": "vultr",
+  "snapshot": {
+    "id": "s1",
+    "name": "old-web",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "sizeGb": 4,
+    "region": null,
+    "status": "complete",
+    "source": null
+  },
+  "deleted": true,
+  "keptBy": {
+    "id": "rec1",
+    "kind": "destroy",
+    "environment": "builder-2",
+    "statusBefore": "completed",
+    "statusAfter": "cleaned_up",
+    "snapshotIdsLeft": 0
+  },
+  "refusal": null,
+  "error": null,
+  "warnings": []
+}

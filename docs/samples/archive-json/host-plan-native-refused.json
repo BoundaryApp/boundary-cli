@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "command": "archive",
+  "origin": "host",
+  "project": "tidepool",
+  "environment": "api",
+  "provider": "none",
+  "archiveId": null,
+  "store": null,
+  "paths": [],
+  "snapshot": false,
+  "destroy": [],
+  "keep": [],
+  "warnings": [],
+  "refusals": [
+    "postgres runs outside a container and not as a systemd service, so the archive can't stop it. Pass --stop and --start with the commands that stop and start it."
+  ],
+  "totalBytes": 0,
+  "host": "root@203.0.113.48",
+  "instance": null,
+  "destroyRefusal": null,
+  "dnsRecords": [],
+  "stillBilling": [],
+  "proposal": {
+    "proposed": [
+      {
+        "source": "docker-volume:tidepool-server_production_postgres_data",
+        "role": "data",
+        "bytes": 54525952,
+        "reason": "named volume mounted by tidepool-server-postgres-1"
+      },
+      {
+        "source": "docker-volume:tidepool-server_production_postgres_data_backups",
+        "role": "data",
+        "bytes": 4096,
+        "reason": "named volume mounted by tidepool-server-postgres-1"
+      },
+      {
+        "source": "docker-volume:tidepool-server_production_traefik",
+        "role": "data",
+        "bytes": 20480,
+        "reason": "named volume mounted by tidepool-server-traefik-1"
+      },
+      {
+        "source": "/home/gitlab/tidepool-server",
+        "role": "extra",
+        "bytes": 79691776,
+        "reason": "Compose project tidepool-server: compose and env files"
+      },
+      {
+        "source": "/home/dev/pg",
+        "role": "data",
+        "bytes": 52428800,
+        "reason": "postgres data"
+      }
+    ],
+    "seen": [
+      {
+        "source": "docker-volume:8f2b000000000000000000000000000000000000000000000000000000001a2b",
+        "role": "data",
+        "bytes": 8192,
+        "reason": "anonymous volume"
+      },
+      {
+        "source": "/home/gitlab",
+        "role": "data",
+        "bytes": 80740352,
+        "reason": "directory that often holds data"
+      }
+    ]
+  },
+  "nativeDatabases": [
+    {
+      "process": "postgres",
+      "unit": null,
+      "version": "16.4",
+      "dataDir": "/home/dev/pg",
+      "configPath": null,
+      "bytes": 52428800,
+      "action": "refused",
+      "reason": "postgres runs outside a container and not as a systemd service, so the archive can't stop it. Pass --stop and --start with the commands that stop and start it."
+    }
+  ],
+  "stoppedContainers": [
+    "tidepool-server-django-1",
+    "tidepool-server-postgres-1",
+    "tidepool-server-redis-1",
+    "tidepool-server-traefik-1",
+    "tidepool-server-celeryworker-1",
+    "tidepool-server-celerybeat-1",
+    "tidepool-server-flower-1"
+  ],
+  "localImages": [],
+  "lifecycle": null
+}

@@ -1,0 +1,8 @@
+{
+  "id": "sudo-user",
+  "description": "Create a sudo user (password set from a hash of sudo_password) with home and .ssh directory",
+  "requires": [],
+  "provides": ["sudo-user"],
+  "vars": ["sudo_username", "sudo_password"],
+  "conflicts": []
+}

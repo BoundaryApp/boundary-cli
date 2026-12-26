@@ -1,0 +1,38 @@
+{
+  "project": "__PROJECT__",
+  "infrastructure": {
+    "compute": {
+      "ubuntu_version": "24.04",
+      "vcpus": 1,
+      "ram_gb": 2,
+      "disk_gb": 20
+    },
+    "storage": {
+      "external_volume": {
+        "enabled": false,
+        "size_gb": 10,
+        "mount_directory": "/mnt/data"
+      }
+    },
+    "access": {
+      "ssh_public_key": "__SSH_PUBLIC_KEY__"
+    },
+    "networking": {
+      "domains": []
+    },
+    "initialization": {
+      "startup_script": "user_data",
+      "user_data": {
+        "modules": ["sudo-user", "ssh-keys", "docker"]
+      }
+    },
+    "lifecycle": {
+      "migrate": {
+        "data_paths": ["docker-volume:appdata", "/srv/site"]
+      },
+      "archive": {
+        "extra_paths": ["/opt/app/secret.env"]
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sizes": [
+    { "slug": "s-1vcpu-1gb", "price_monthly": 6, "price_hourly": 0.00893, "regions": ["nyc1", "fra1"], "available": true },
+    { "slug": "s-2vcpu-4gb", "price_monthly": 24, "price_hourly": 0.03571, "regions": ["nyc1"], "available": true }
+  ],
+  "links": {},
+  "meta": { "total": 2 }
+}

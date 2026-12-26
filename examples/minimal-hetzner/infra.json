@@ -1,0 +1,26 @@
+{
+  "infrastructure": {
+    "compute": {
+      "ubuntu_version": "24.04",
+      "vcpus": 2,
+      "ram_gb": 4,
+      "disk_gb": 40
+    },
+    "storage": {
+      "external_volume": {
+        "enabled": false,
+        "size_gb": 80,
+        "mount_directory": "/mnt/data"
+      }
+    },
+    "access": {
+      "ssh_public_key": "ssh-ed25519 AAAAREPLACE_WITH_YOUR_PUBLIC_KEY comment"
+    },
+    "networking": {
+      "domains": []
+    },
+    "initialization": {
+      "startup_script": "user_data"
+    }
+  }
+}

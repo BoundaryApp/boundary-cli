@@ -1,0 +1,8 @@
+{
+  "id": "fish",
+  "description": "Install fish shell, set as the sudo user's login shell, write opinionated config.fish that prints only in interactive shells",
+  "requires": ["sudo-user"],
+  "provides": ["fish"],
+  "vars": ["sudo_username"],
+  "conflicts": []
+}

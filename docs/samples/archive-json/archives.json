@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T10:00:00.000Z",
+  "workspaces": [
+    {
+      "workspace": "/Users/example/work/atlas",
+      "project": "atlas",
+      "store": {
+        "type": "local",
+        "root": "/Users/example/work/atlas/.boundary/archives"
+      },
+      "environments": [
+        {
+          "environment": "production",
+          "provider": "hetzner",
+          "state": "archived",
+          "currentArchiveId": "2026-12-02-bbbb",
+          "archives": [
+            {
+              "id": "2026-12-02-bbbb",
+              "createdAt": "2026-12-02T10:00:00.000Z",
+              "provider": "hetzner",
+              "region": "fsn1",
+              "size": "cx22",
+              "bytes": 1024,
+              "files": 11,
+              "cliVersion": "0.0.1",
+              "appCommit": null
+            },
+            {
+              "id": "2026-11-01-aaaa",
+              "createdAt": "2026-11-01T10:00:00.000Z",
+              "provider": "hetzner",
+              "region": "fsn1",
+              "size": "cx22",
+              "bytes": 100,
+              "files": 3,
+              "cliVersion": "0.0.1",
+              "appCommit": null
+            }
+          ],
+          "snapshotIds": [
+            "snap-9"
+          ],
+          "lastRun": {
+            "id": "run-1",
+            "kind": "archive",
+            "status": "completed",
+            "completedPhases": [
+              "snapshot",
+              "stop",
+              "copy",
+              "verify-archive",
+              "destroy",
+              "record"
+            ],
+            "startedAt": "2026-12-01T00:00:00.000Z",
+            "updatedAt": "2026-12-01T01:00:00.000Z",
+            "endedAt": "2026-12-01T01:00:00.000Z",
+            "logDir": "/logs/run-1",
+            "error": null
+          },
+          "store": {
+            "type": "local",
+            "root": "/Users/example/work/atlas/.boundary/archives"
+          }
+        }
+      ]
+    }
+  ],
+  "gaps": []
+}

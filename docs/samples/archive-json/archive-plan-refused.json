@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "command": "archive",
+  "origin": "environment",
+  "project": "atlas",
+  "environment": "production",
+  "provider": "hetzner",
+  "archiveId": null,
+  "store": {
+    "type": "local",
+    "root": "/Users/example/boundary-archives",
+    "freeBytes": 412316860416
+  },
+  "paths": [
+    {
+      "source": "/home/app/app/uploads",
+      "serverPath": "/home/app/app/uploads",
+      "role": "data",
+      "kind": "dir",
+      "bytes": 734003200,
+      "files": 18233,
+      "dockerVolume": null
+    },
+    {
+      "source": "/srv/missing",
+      "serverPath": "/srv/missing",
+      "role": "data",
+      "kind": "missing",
+      "bytes": 0,
+      "files": 0,
+      "dockerVolume": null
+    }
+  ],
+  "totalBytes": 734003200,
+  "snapshot": true,
+  "destroy": [],
+  "keep": [],
+  "warnings": [],
+  "refusals": [
+    "These paths don't exist on the server:\n  /srv/missing"
+  ]
+}

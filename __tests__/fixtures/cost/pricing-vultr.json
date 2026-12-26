@@ -1,0 +1,8 @@
+{
+  "plans": [
+    { "id": "vc2-1c-1gb", "monthly_cost": 5, "hourly_cost": 0.007, "locations": ["ewr", "sao"],
+      "location_cost": { "sao": { "monthly_cost": 7.5, "hourly_cost": 0.01 } } },
+    { "id": "vc2-2c-4gb", "monthly_cost": 20, "hourly_cost": 0.03, "locations": ["ewr"], "location_cost": {} }
+  ],
+  "meta": { "total": 2, "links": { "next": "", "prev": "" } }
+}

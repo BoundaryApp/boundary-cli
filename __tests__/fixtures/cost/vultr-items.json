@@ -1,0 +1,4 @@
+{"invoice_items":[
+{"description":"Cloud Compute - app-server (1024 MB)","product":"Cloud Compute","start_date":"2026-10-01T00:00:00+00:00","end_date":"2026-10-31T23:59:59+00:00","units":744,"unit_type":"hours","unit_price":0.007,"total":5.0},
+{"description":"Bandwidth overage","product":"Bandwidth","start_date":"2026-10-01T00:00:00+00:00","end_date":"2026-10-31T23:59:59+00:00","units":1,"unit_type":"gb","unit_price":0.01,"total":4.5}
+],"meta":{"total":2,"links":{"next":"","prev":""}}}

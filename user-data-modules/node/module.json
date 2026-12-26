@@ -1,0 +1,11 @@
+{
+  "id": "node",
+  "description": "Install Node.js via NodeSource (configurable major version)",
+  "requires": [],
+  "provides": ["node"],
+  "vars": [],
+  "conflicts": [],
+  "optionsSchema": {
+    "version": "string (major version, default 24)"
+  }
+}

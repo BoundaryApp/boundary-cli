@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "command": "restore",
+  "project": "atlas",
+  "environment": "production",
+  "provider": "hetzner",
+  "archive": {
+    "id": "2026-12-02-bbbb",
+    "createdAt": "2026-12-02T10:00:00.000Z",
+    "provider": "digitalocean",
+    "region": "fra1",
+    "size": "s-2vcpu-4gb",
+    "bytes": 734003200,
+    "files": 18233,
+    "cliVersion": "0.0.1",
+    "appCommit": null
+  },
+  "paths": [
+    {
+      "source": "/home/app/app/uploads",
+      "role": "data",
+      "bytes": 734003200,
+      "files": 18233
+    }
+  ],
+  "images": [
+    "ghcr.io/example/app:1.4"
+  ],
+  "phases": [
+    "deploy",
+    "wait",
+    "stop",
+    "extract",
+    "start",
+    "record"
+  ],
+  "streamCheck": [
+    {
+      "stream": "data/0.tar.zst",
+      "ok": true,
+      "problems": []
+    }
+  ],
+  "warnings": [],
+  "refusals": [
+    "Archive 2026-12-02-bbbb is from digitalocean; restoring to another provider (hetzner) isn't supported yet."
+  ]
+}

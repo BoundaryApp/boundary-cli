@@ -1,0 +1,97 @@
+{
+  "name": "boundary-cli",
+  "version": "0.0.1",
+  "description": "Boundary Cloud Infrastructure CLI — JSON config to Terraform for Hetzner, Vultr, and DigitalOcean",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "boundary": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "versions.tf",
+    "user-data-modules",
+    "env.*.example",
+    "LICENSE",
+    "README.md",
+    "CLI_README.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "postinstall": "npm rebuild better-sqlite3",
+    "build": "tsc --pretty false && node scripts/copy-package-assets.mjs && node scripts/rewrite-esm-extensions.mjs",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest --watch",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write src/**/*.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "db:push": "drizzle-kit push",
+    "clean": "rm -rf dist",
+    "prebuild": "npm run clean",
+    "prepublishOnly": "npm run build",
+    "convert-config": "tsx src/utils/convert-json-config.ts"
+  },
+  "keywords": [
+    "terraform",
+    "infrastructure",
+    "cloud",
+    "deployment",
+    "dns",
+    "cli",
+    "hetzner",
+    "vultr",
+    "digitalocean"
+  ],
+  "author": "Boundary Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BoundaryApp/boundary-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BoundaryApp/boundary-cli/issues"
+  },
+  "homepage": "https://github.com/BoundaryApp/boundary-cli#readme",
+  "dependencies": {
+    "axios": "^1.10.0",
+    "better-sqlite3": "^12.2.0",
+    "chalk": "^5.4.1",
+    "commander": "^14.0.0",
+    "drizzle-orm": "^0.45.4",
+    "fs-extra": "^11.3.0",
+    "inquirer": "^12.8.1",
+    "node-fetch": "2",
+    "sshpk": "^1.18.0",
+    "table": "^6.9.0",
+    "winston": "^3.17.0",
+    "zod": "^4.0.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/fs-extra": "^11.0.4",
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^22.0.0",
+    "@types/sshpk": "^1.17.4",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.70.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

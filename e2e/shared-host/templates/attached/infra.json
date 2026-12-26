@@ -1,0 +1,31 @@
+{
+  "project": "__APP_PROJECT__",
+  "attach_to": {
+    "project": "__HOST_PROJECT__",
+    "workspace": "../host"
+  },
+  "infrastructure": {
+    "initialization": {
+      "files": [
+        {
+          "source": "./app.txt",
+          "destination": "/home/${sudo_username}/app/app.txt",
+          "mode": "0644"
+        }
+      ]
+    },
+    "lifecycle": {
+      "update": {
+        "workdir": "app",
+        "ports": [8081],
+        "steps": [
+          { "builtin": "sync-files" },
+          { "run": "curl -fsS http://127.0.0.1:8080/ | grep -q e2e-host-ok && echo 'localhost call to host project: ok'" },
+          { "run": "test -f ../host/shared/schema.sql && echo 'relative path to host project: ok'" },
+          { "run": "test \"$__HOST_DIR_VAR__\" = \"$(cd ../host && pwd)\" && test -f \"$__HOST_DIR_VAR__/shared/schema.sql\" && echo '__HOST_DIR_VAR__: ok'" },
+          { "local": "\"$BOUNDARY_SSH\" test -f \"$BOUNDARY_WORKDIR/app.txt\" && echo 'local step reached the server: ok'" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "external-volume",
+  "description": "Provider-agnostic external volume detect/mount; writes /etc/boundary/volume_path",
+  "requires": ["sudo-user"],
+  "provides": ["external-volume"],
+  "vars": ["volume_name", "cloud_provider", "project_name", "environment", "sudo_username"],
+  "conflicts": []
+}

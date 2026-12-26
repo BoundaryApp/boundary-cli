@@ -1,0 +1,13 @@
+{
+  "id": "github-clone",
+  "description": "Clone or update a GitHub repo into the sudo user's home (token optional for public repos; PAT scrubbed from origin)",
+  "requires": ["git", "sudo-user"],
+  "provides": ["github-clone"],
+  "vars": ["sudo_username", "github_access_token"],
+  "conflicts": [],
+  "optionsSchema": {
+    "url": "string (HTTPS GitHub URL; omit to use ${github_repo_url} from .env.user_data)",
+    "path": "string (directory under /home/${sudo_username}/, default app)",
+    "branch": "string (optional branch; omit for default branch)"
+  }
+}
