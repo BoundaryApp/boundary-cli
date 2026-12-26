@@ -1,24 +1,24 @@
 # Archive and restore
 
-`boundary-cli archive` copies an environment's data off its server into an archive store, then destroys the server and the resources that belong to it: volumes, firewalls, reserved IPs, SSH keys and DNS records. `boundary-cli restore` deploys the environment again from `infra.json` and puts the data back. Anything else in Terraform state, such as object storage or a managed database, is kept and keeps billing. The snapshot is billed until you delete it.
+`boundary archive` copies an environment's data off its server into an archive store, then destroys the server and the resources that belong to it: volumes, firewalls, reserved IPs, SSH keys and DNS records. `boundary restore` deploys the environment again from `infra.json` and puts the data back. Anything else in Terraform state, such as object storage or a managed database, is kept and keeps billing. The snapshot is billed until you delete it.
 
 Hetzner, DigitalOcean and Vultr bill a stopped server at the full rate, which is the case this covers. Archive and restore work on Vultr, Hetzner, DigitalOcean and Scaleway, and restore puts any archive into an environment on any of them. To archive a server Boundary didn't deploy, see [Servers Boundary didn't deploy](#servers-boundary-didnt-deploy), or [pick it from the provider account](#picking-an-instance).
 
 ## Usage
 
 ```bash
-boundary-cli archive <environment> [provider]
-boundary-cli archive production hetzner --dry-run
-boundary-cli archive production hetzner
-boundary-cli archive production hetzner --resume
-boundary-cli archive production hetzner --cleanup
-boundary-cli archive production hetzner --list
-boundary-cli archive production hetzner --delete <archive id>
+boundary archive <environment> [provider]
+boundary archive production hetzner --dry-run
+boundary archive production hetzner
+boundary archive production hetzner --resume
+boundary archive production hetzner --cleanup
+boundary archive production hetzner --list
+boundary archive production hetzner --delete <archive id>
 
-boundary-cli restore <environment> [provider]
-boundary-cli restore production hetzner --dry-run
-boundary-cli restore production hetzner --archive <archive id>
-boundary-cli restore production hetzner --resume
+boundary restore <environment> [provider]
+boundary restore production hetzner --dry-run
+boundary restore production hetzner --archive <archive id>
+boundary restore production hetzner --resume
 ```
 
 | `archive` option | Description |
@@ -105,7 +105,7 @@ While an environment is archived, `deploy`, `update` and `migrate` refuse to run
 | Phase | What happens |
 |-------|--------------|
 | (plan) | Read the archive's manifest and check every stream as `verify-archive` does. Refuse when its paths and the configured `data_paths` / `extra_paths` differ, or when it holds images built on the archived server and the Docker defaults would start the app. Warn when `infra.json` or the rendered user_data changed since the archive was made, and name the commit of an archived Compose directory that is a git checkout. |
-| `deploy` | Deploy as `boundary-cli deploy` does, which creates the server and its DNS records. |
+| `deploy` | Deploy as `boundary deploy` does, which creates the server and its DNS records. |
 | `wait` | Wait for SSH as root, then for `cloud-init status --wait`. A cloud-init error stops the restore. Then, for an archive with a recorded architecture or owners, warn when the new server's `uname -m` differs or when a uid or gid in the streams has no user or group on it. Then `docker pull` each image whose digest the manifest records, except images built on the archived server. An image that can't be pulled stops the restore, unless the server already has an image under that name, which gets a warning. A tag that now points at a different image than the recorded digest gets a warning. |
 | `stop` | Run `stop`, or the default Docker stop on the containers user_data started. With the Docker defaults, no running containers stops the restore. |
 | `extract` | For each data path, then each extra path: move whatever is at the path to `<path>.pre-restore-<id>`, and extract the stream there. A Docker volume is created with its archived labels if it doesn't exist, and its contents are replaced the same way. |
@@ -120,14 +120,14 @@ The domain points at the new server from the `deploy` phase on, so for a few min
 
 Each restore run, and each `--resume`, writes its own row to `.boundary/boundary.db` with command `restore` and the commit it ships ([deploy records](./UPDATE_COMMAND.md#deploy-records)); its `deploy` phase writes no separate `deploy` row. The commit is the head of the `github-clone` module's `branch` from `git ls-remote`, read before the `deploy` phase runs and kept in the restore record, so a `--resume` past `deploy` records the same commit instead of reading the branch again. The server clones the branch when it boots, so a push between that read and the boot makes the recorded commit wrong. A run interrupted with Ctrl-C is recorded as `interrupted`.
 
-`boundary-cli deploy` records the same way, but only when its Terraform plan creates or replaces the server. A deploy that changes the existing server in place (DNS, firewall, a resize) ships no code, so it keeps no record: the server still runs what it cloned at its first boot. A Ctrl-C'd deploy stays `running`.
+`boundary deploy` records the same way, but only when its Terraform plan creates or replaces the server. A deploy that changes the existing server in place (DNS, firewall, a resize) ships no code, so it keeps no record: the server still runs what it cloned at its first boot. A Ctrl-C'd deploy stays `running`.
 
 ## Servers Boundary didn't deploy
 
 ```bash
-boundary-cli archive <environment> --host root@<address> [provider] [options]
-boundary-cli archive api --host root@203.0.113.48 --dry-run
-boundary-cli archive api --host root@203.0.113.48 --accept-proposed --destroy --confirm api.tidepool.example
+boundary archive <environment> --host root@<address> [provider] [options]
+boundary archive api --host root@203.0.113.48 --dry-run
+boundary archive api --host root@203.0.113.48 --accept-proposed --destroy --confirm api.tidepool.example
 ```
 
 `--host` archives a server reachable as root over SSH, with no `infra.json`, Terraform state or provider config. To choose the server from a list of the account's instances instead of naming its address, see [Picking an instance](#picking-an-instance). Run it from a workspace folder, which names the project. When the workspace has Terraform state for the environment, `--host` refuses and names the plain `archive` command instead.
@@ -167,19 +167,19 @@ On a terminal the run asks before it stops any unit, naming them; without one, p
 
 **What keeps billing** is listed in the plan: attached volumes without `--destroy-volumes`, reserved and floating IPs, the snapshot until `--cleanup`, and provider backups. Vultr keeps the two most recent backups of a deleted instance, DigitalOcean keeps backups until their retention ends, and Hetzner deletes them with the server. Only Cloudflare is checked for DNS records, and only for the matched instance's addresses (or, with no match, what `--host` resolves to), and only when `TF_VAR_cloudflare_api_token` is set; a CNAME is left alone.
 
-**Records.** A host archive marks the environment archived, so `deploy` and `update` refuse it on any provider until it is restored or `--forget` is used. Restore it into a Boundary environment on any provider: paste the `lifecycle` block the plan and `--list` print into that environment's `infra.json`, then run `boundary-cli restore <environment> <provider>`. Images built on the archived server can't be pulled, so restore refuses them with the Docker defaults; set `lifecycle.migrate` stop and start steps whose start builds them, for example `docker compose -f production.yml up -d --build` in the restored project directory. Files come back with their archived uid and gid; restore warns for each one the new server has no user or group for, and creating them is left to the target's user_data.
+**Records.** A host archive marks the environment archived, so `deploy` and `update` refuse it on any provider until it is restored or `--forget` is used. Restore it into a Boundary environment on any provider: paste the `lifecycle` block the plan and `--list` print into that environment's `infra.json`, then run `boundary restore <environment> <provider>`. Images built on the archived server can't be pulled, so restore refuses them with the Docker defaults; set `lifecycle.migrate` stop and start steps whose start builds them, for example `docker compose -f production.yml up -d --build` in the restored project directory. Files come back with their archived uid and gid; restore warns for each one the new server has no user or group for, and creating them is left to the target's user_data.
 
 ## Picking an instance
 
 ```bash
-boundary-cli archive <provider> [options]
-boundary-cli archive vultr --dry-run
-boundary-cli archive digitalocean --instance filter-rss-s-1vcpu-1gb-sfo1-01 --accept-proposed --destroy --confirm filter-rss-s-1vcpu-1gb-sfo1-01
+boundary archive <provider> [options]
+boundary archive vultr --dry-run
+boundary archive digitalocean --instance filter-rss-s-1vcpu-1gb-sfo1-01 --accept-proposed --destroy --confirm filter-rss-s-1vcpu-1gb-sfo1-01
 ```
 
-With a provider name and no environment, `archive` lists every instance on that provider's account and archives the one you pick, as `--host` does. A stopped instance is powered on first. For an instance with nothing to keep, which `archive` refuses with "No paths to archive", use `boundary-cli destroy <provider>` ([DESTROY_COMMAND.md](./DESTROY_COMMAND.md)). The provider's credentials come from the workspace's `.env.<provider>` file or the shell, as for `--host`. Picking works on Vultr, Hetzner, DigitalOcean and Scaleway.
+With a provider name and no environment, `archive` lists every instance on that provider's account and archives the one you pick, as `--host` does. A stopped instance is powered on first. For an instance with nothing to keep, which `archive` refuses with "No paths to archive", use `boundary destroy <provider>` ([DESTROY_COMMAND.md](./DESTROY_COMMAND.md)). The provider's credentials come from the workspace's `.env.<provider>` file or the shell, as for `--host`. Picking works on Vultr, Hetzner, DigitalOcean and Scaleway.
 
-When the workspace also has an environment named like the provider (Terraform state for it, or an `infra.<name>.json`), `archive` refuses and prints both forms: `boundary-cli archive <name> <provider>` for the environment, `boundary-cli archive <name> --pick` for the picker.
+When the workspace also has an environment named like the provider (Terraform state for it, or an `infra.<name>.json`), `archive` refuses and prints both forms: `boundary archive <name> <provider>` for the environment, `boundary archive <name> --pick` for the picker.
 
 | Option | Description |
 |--------|-------------|
@@ -188,9 +188,9 @@ When the workspace also has an environment named like the provider (Terraform st
 | `--power-on` | Power on a stopped instance without asking. Needed without a terminal when the instance is stopped. |
 | `--pick` | Pick even when an environment has the provider's name. |
 
-Every `--host` option except `--host` itself works here. `--resume`, `--list`, `--cleanup`, `--delete` and `--forget` refuse in pick mode: use the `--host` command the run printed, `boundary-cli archive <name> --host root@<address> --resume`.
+Every `--host` option except `--host` itself works here. `--resume`, `--list`, `--cleanup`, `--delete` and `--forget` refuse in pick mode: use the `--host` command the run printed, `boundary archive <name> --host root@<address> --resume`.
 
-**The list** shows each instance's label, ID, region, plan, state, first address and creation date. Some can't be picked, and the list says why: an instance named in this workspace's Terraform state (archive that environment with `boundary-cli archive <environment> <provider>`), one already archived from a host in this project, one in a state other than running or stopped (provisioning, migrating, locked), and a running one with no public address. A stopped instance with no address can be picked, since a Scaleway instance with a dynamic IP gets one when it's powered on. `--json --dry-run` without `--instance` prints the list as `{ "instances": [...] }`, each with `id`, `label`, `region`, `plan`, `state` (`running`, `stopped` or `other`), `providerState`, `addresses`, `createdAt` and `disabled` (the reason, or null).
+**The list** shows each instance's label, ID, region, plan, state, first address and creation date. Some can't be picked, and the list says why: an instance named in this workspace's Terraform state (archive that environment with `boundary archive <environment> <provider>`), one already archived from a host in this project, one in a state other than running or stopped (provisioning, migrating, locked), and a running one with no public address. A stopped instance with no address can be picked, since a Scaleway instance with a dynamic IP gets one when it's powered on. `--json --dry-run` without `--instance` prints the list as `{ "instances": [...] }`, each with `id`, `label`, `region`, `plan`, `state` (`running`, `stopped` or `other`), `providerState`, `addresses`, `createdAt` and `disabled` (the reason, or null).
 
 **Powering on.** Before powering on a stopped instance, `archive` says that whatever it runs at boot will start (containers with restart policies, cron, mail) and that DNS pointing at it will reach it again, and asks, unless `--power-on` is given. On Scaleway a stopped instance doesn't bill for compute, so powering it on starts billing, and a dynamic IP may change. After power-on, `archive` reads the instance's address again and waits up to 5 minutes for SSH as root. When the address isn't in your `known_hosts` (an old server you haven't connected to from this machine, or a Scaleway address that changed), `archive` fetches the server's host keys with `ssh-keyscan`, prints their fingerprints and asks whether to trust them; yes adds them to `~/.ssh/known_hosts`. Without a terminal it adds them without asking, as `StrictHostKeyChecking=accept-new` would. A host already in `known_hosts` whose key has changed, or a key of yours the server refuses, stops the wait at once with a message to check the host key or pass `--identity`. When SSH fails, or a provider call fails after power-on, it powers the instance off again and exits 1. A dry run of a stopped instance powers it on only after you say yes or with `--power-on`, and powers it off again after the plan. Without a terminal and without `--power-on`, it prints what the provider API knows on stderr and exits 3; answering no at the prompt also exits 3 and leaves the instance off.
 
@@ -207,18 +207,18 @@ Every `--host` option except `--host` itself works here. `--resume`, `--list`, `
 
 Vultr has no graceful shutdown in its API, so a Vultr instance is halted. Hetzner and DigitalOcean get a graceful shutdown, then a hard power-off after 2 minutes; Scaleway gets its `poweroff` action.
 
-**RESTORE.md.** Every host archive, picked or not, has a `RESTORE.md` beside `manifest.json`: where the archive came from, and for each stream the commands that put it back by hand on a server (for a Docker volume, `docker volume create` with its labels, then `tar` into its mount point), the images built on the server that would have to be built again, the databases that ran outside containers with their versions, and the `boundary-cli restore --from` command. It holds paths, names, sizes and commands, never file contents.
+**RESTORE.md.** Every host archive, picked or not, has a `RESTORE.md` beside `manifest.json`: where the archive came from, and for each stream the commands that put it back by hand on a server (for a Docker volume, `docker volume create` with its labels, then `tar` into its mount point), the images built on the server that would have to be built again, the databases that ran outside containers with their versions, and the `boundary restore --from` command. It holds paths, names, sizes and commands, never file contents.
 
 ## Archiving a snapshot
 
 ```bash
-boundary-cli archive <provider> --snapshot [<name or id>] [options]
-boundary-cli archive digitalocean --snapshot
-boundary-cli archive digitalocean --snapshot --dry-run
-boundary-cli archive digitalocean --snapshot old-app-ubuntu-1569880759596 --whole-filesystem --create-instance --delete-snapshot --confirm old-app-ubuntu-1569880759596
+boundary archive <provider> --snapshot [<name or id>] [options]
+boundary archive digitalocean --snapshot
+boundary archive digitalocean --snapshot --dry-run
+boundary archive digitalocean --snapshot old-app-ubuntu-1569880759596 --whole-filesystem --create-instance --delete-snapshot --confirm old-app-ubuntu-1569880759596
 ```
 
-Provider accounts collect snapshots of servers that no longer exist, and each one bills every month for its size. `archive <provider> --snapshot` lists the account's snapshots with what each costs, boots the one you pick on a temporary server, archives it into the store as `--host` does, deletes the temporary server, and offers to delete the snapshot. It works on DigitalOcean, Hetzner and Vultr. `boundary-cli archive scaleway --snapshot` refuses with "Archiving a snapshot works on DigitalOcean, Hetzner and Vultr so far."
+Provider accounts collect snapshots of servers that no longer exist, and each one bills every month for its size. `archive <provider> --snapshot` lists the account's snapshots with what each costs, boots the one you pick on a temporary server, archives it into the store as `--host` does, deletes the temporary server, and offers to delete the snapshot. It works on DigitalOcean, Hetzner and Vultr. `boundary archive scaleway --snapshot` refuses with "Archiving a snapshot works on DigitalOcean, Hetzner and Vultr so far."
 
 Pick-mode rules apply: a lone provider name means pick mode, and `--pick` settles a clash with an environment name. Credentials come from the workspace's `.env.<provider>` file or the shell.
 
@@ -234,7 +234,7 @@ Pick-mode rules apply: a lone provider name means pick mode, and `--pick` settle
 
 `--json` counts as no terminal: with it, nothing prompts. Without a terminal, a real run needs `--snapshot <name or id>`, `--confirm <snapshot name>`, `--create-instance`, and one of `--whole-filesystem`, `--path` or `--accept-proposed`. These refuse before anything is created.
 
-**The list** has one row per snapshot: name, ID, region, size, monthly cost and creation date, sorted by monthly cost, highest first. The monthly cost is the size times the per-GB rate in the cost catalog, and reads `unknown` where the catalog has no snapshot rate. With a terminal, a line above the list gives the total. A row can't be picked when a Boundary archive or migration in this workspace kept the snapshot (use `boundary-cli archive <environment> --cleanup`), when this project already archived it, or when the provider reports it as not available. `--json --dry-run` without a value prints the list as one document, described in [ARCHIVE_JSON.md](./ARCHIVE_JSON.md#snapshot-archive).
+**The list** has one row per snapshot: name, ID, region, size, monthly cost and creation date, sorted by monthly cost, highest first. The monthly cost is the size times the per-GB rate in the cost catalog, and reads `unknown` where the catalog has no snapshot rate. With a terminal, a line above the list gives the total. A row can't be picked when a Boundary archive or migration in this workspace kept the snapshot (use `boundary archive <environment> --cleanup`), when this project already archived it, or when the provider reports it as not available. `--json --dry-run` without a value prints the list as one document, described in [ARCHIVE_JSON.md](./ARCHIVE_JSON.md#snapshot-archive).
 
 **The temporary server.** Before creating anything, `archive` prints the plan slug, region and hourly price and asks to create the server (`--create-instance` answers yes). It picks the cheapest plan whose disk is at least the snapshot's minimum disk size. The region is `hetzner_location` or `vultr_region` (from the workspace's `.env.<provider>` file or the shell environment, also as `TF_VAR_hetzner_location` or `TF_VAR_vultr_region`) when the snapshot can boot there, else a region the snapshot is in, else the provider's first region. DigitalOcean snapshots boot in the first of their regions that has a fitting plan. A dry run creates the server too, to read sizes from it, and deletes it after the plan: it costs a few cents, and the prompt says so.
 
@@ -250,7 +250,7 @@ Pick-mode rules apply: a lone provider name means pick mode, and `--pick` settle
 
 A firewall can come into force after the server is up. In a DigitalOcean test run the tag firewall applied during the copy, a few minutes after first boot, while the API already reported it as applied. So once SSH answers, the run checks from the server itself, with a TCP connection to 1.1.1.1 port 443, and starts the archive only after that connection fails. If it still connects after 5 minutes, the run deletes what it created and fails with nothing archived. `--allow-outbound` skips the check. The snapshot's software can still reach the internet during first boot, before the firewall applies.
 
-**Whole filesystem.** `--whole-filesystem` replaces the path proposal with one entry for `/`, streamed with `tar --one-file-system`, which leaves out `/proc`, `/sys`, `/dev`, `/run` and other mounts. It also excludes `/tmp` and the swap files `/swapfile`, `/swap.img` and `/var/swap`. Docker data in `/var/lib/docker` is included when it's on the root filesystem. `restore` refuses a whole-filesystem archive and prints how to extract it by hand (`zstd -d -c <stream> | tar -x`, run as root from the target directory); `boundary-cli archives` reports how many are whole-filesystem. On a terminal, a snapshot run asks whether to archive the whole filesystem or only the proposed paths, unless `--whole-filesystem`, `--path`, `--extra-path` or `--accept-proposed` already decided. The stop and start rules are those of `--host`, whole filesystem included: database units are stopped without asking, and a database with no system unit refuses unless `--stop` and `--start` are given.
+**Whole filesystem.** `--whole-filesystem` replaces the path proposal with one entry for `/`, streamed with `tar --one-file-system`, which leaves out `/proc`, `/sys`, `/dev`, `/run` and other mounts. It also excludes `/tmp` and the swap files `/swapfile`, `/swap.img` and `/var/swap`. Docker data in `/var/lib/docker` is included when it's on the root filesystem. `restore` refuses a whole-filesystem archive and prints how to extract it by hand (`zstd -d -c <stream> | tar -x`, run as root from the target directory); `boundary archives` reports how many are whole-filesystem. On a terminal, a snapshot run asks whether to archive the whole filesystem or only the proposed paths, unless `--whole-filesystem`, `--path`, `--extra-path` or `--accept-proposed` already decided. The stop and start rules are those of `--host`, whole filesystem included: database units are stopped without asking, and a database with no system unit refuses unless `--stop` and `--start` are given.
 
 **Deleting the snapshot.** After the archive is recorded, `archive` prints what it holds and what it doesn't: for a whole-filesystem archive, its size and the exclusions; for a path archive, each archived path with its size, then what the inventory saw and the run didn't archive, with sizes. It then asks whether to delete the snapshot, naming its monthly cost and the store path. The default is no. A kept snapshot is named in the output with the provider command that deletes it later. A dry run deletes nothing and doesn't ask.
 
@@ -262,7 +262,7 @@ A SIGKILL, a crash or a lost network skips that cleanup. Each snapshot run start
 
 ## Exit codes and JSON
 
-Both commands exit 0 when they complete, 1 when a phase failed, 3 when they refused before changing anything, 130 on SIGINT and 143 on SIGTERM. `boundary-cli archives [--all] [--json]` reports every archived environment across workspaces. The JSON outputs are documented in [ARCHIVE_JSON.md](./ARCHIVE_JSON.md).
+Both commands exit 0 when they complete, 1 when a phase failed, 3 when they refused before changing anything, 130 on SIGINT and 143 on SIGTERM. `boundary archives [--all] [--json]` reports every archived environment across workspaces. The JSON outputs are documented in [ARCHIVE_JSON.md](./ARCHIVE_JSON.md).
 
 ## Logs
 

@@ -63,7 +63,7 @@ cloudflare_zone_id=your_zone_id
 - `scaleway_block_volume.volume[0]`: when `storage.external_volume.enabled` is true, an SBS volume at 5,000 IOPS, attached through the server's `additional_volume_ids`. It appears on the server as `/dev/disk/by-id/scsi-0SCW_sbs_volume-<volume id>`.
 - `cloudflare_dns_record.dns_records`: one A record per domain, when Cloudflare is configured.
 
-The flexible IP is billed as its own resource, including while the server is powered off. `boundary-cli destroy` releases it.
+The flexible IP is billed as its own resource, including while the server is powered off. `boundary destroy` releases it.
 
 ## Sending email
 
@@ -71,13 +71,13 @@ Scaleway blocks outbound SMTP from Instances by default, so mail sent straight f
 
 ## Migrate
 
-`boundary-cli migrate` resizes Scaleway servers and adds a volume with data moved onto it. A resize stops the server, changes its type, and starts it again. Adding a volume doesn't restart the server: Scaleway attaches the SBS volume to the running server. When one migration does both, the resize apply also creates and attaches the volume, because the server's `additional_volume_ids` refers to it.
+`boundary migrate` resizes Scaleway servers and adds a volume with data moved onto it. A resize stops the server, changes its type, and starts it again. Adding a volume doesn't restart the server: Scaleway attaches the SBS volume to the running server. When one migration does both, the resize apply also creates and attaches the volume, because the server's `additional_volume_ids` refers to it.
 
 Snapshots are taken of the root volume through the Block Storage API, and `migrate --cleanup` deletes them. SBS volumes can grow but not shrink. See [MIGRATE_COMMAND.md](./MIGRATE_COMMAND.md).
 
 ## Import
 
-`boundary-cli import-state` takes Scaleway ids in the form `{zone}/{id}`, for example `fr-par-1/11111111-2222-3333-4444-555555555555`. The UUIDs are in the console and the API. The addresses, in the order `import-state` asks for them:
+`boundary import-state` takes Scaleway ids in the form `{zone}/{id}`, for example `fr-par-1/11111111-2222-3333-4444-555555555555`. The UUIDs are in the console and the API. The addresses, in the order `import-state` asks for them:
 
 | Address | Id |
 |---------|----|

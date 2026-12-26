@@ -16,13 +16,13 @@ git clone https://github.com/BoundaryApp/boundary-cli.git
 cd boundary-cli
 npm install
 npm run build
-npm link               # puts `boundary-cli` on your PATH
+npm link               # puts `boundary` on your PATH
 ```
 
 Confirm:
 
 ```bash
-boundary-cli --help
+boundary --help
 # or: node dist/index.js --help
 ```
 
@@ -38,7 +38,7 @@ Project name is the directory basename (`my-hetzner-box`).
 ## 3. Initialize the workspace
 
 ```bash
-boundary-cli init hetzner
+boundary init hetzner
 ```
 
 This creates:
@@ -53,12 +53,12 @@ It never overwrites an existing file. When it finishes, it lists every value you
 - `infra.json`: `access.ssh_public_key` (`cat ~/.ssh/id_ed25519.pub`). Put the same key in `.env.user_data` as `ssh_public_key`.
 - `.env.hetzner`: `hcloud_token`. Also check `hetzner_location` (`fsn1`, `nbg1`, `hel1`).
 
-Run `boundary-cli init hetzner` again to see what's still missing. Do **not** commit `.env.*`.
+Run `boundary init hetzner` again to see what's still missing. Do **not** commit `.env.*`.
 
 ## 4. Generate Terraform (no cloud changes)
 
 ```bash
-boundary-cli deploy dev hetzner --generate-only
+boundary deploy dev hetzner --generate-only
 ```
 
 Inspect `.boundary/dev/hetzner/` (`main.tf`, `terraform.tfvars`, `user_data.sh`).
@@ -66,19 +66,19 @@ Inspect `.boundary/dev/hetzner/` (`main.tf`, `terraform.tfvars`, `user_data.sh`)
 ## 5. Deploy
 
 ```bash
-boundary-cli deploy dev hetzner
+boundary deploy dev hetzner
 ```
 
 Follow plan confirmation unless you pass `--force`. After apply, use:
 
 ```bash
-boundary-cli status
+boundary status
 ```
 
 ## 6. Tear down
 
 ```bash
-boundary-cli destroy dev hetzner
+boundary destroy dev hetzner
 ```
 
 ## Next steps

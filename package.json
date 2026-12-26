@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "type": "module",
   "bin": {
-    "boundary-cli": "./dist/index.js"
+    "boundary": "./dist/index.js"
   },
   "files": [
     "dist",

@@ -5,7 +5,7 @@ The `repair` command finds **drift** between deployment rows in the SQLite datab
 ## Usage
 
 ```bash
-boundary-cli repair [options]
+boundary repair [options]
 ```
 
 ## Options
@@ -38,7 +38,7 @@ boundary-cli repair [options]
 
 - **Database**: Not available when `SKIP_DB_INIT` is set; repair exits with a warning.
 - **Project config**: `infra.json` (plus `infra.<environment>.json`, if present) in the workspace root must be valid for **generate**.
-- **Import discovery**: Same as `import-state --discover` — see [CLI_README.md](../CLI_README.md) (`boundary-cli import-state`); requires e.g. `TF_VAR_cloudflare_api_token`, `TF_VAR_cloudflare_zone_id`, and provider tokens as documented for your stack.
+- **Import discovery**: Same as `import-state --discover` — see [CLI_README.md](../CLI_README.md) (`boundary import-state`); requires e.g. `TF_VAR_cloudflare_api_token`, `TF_VAR_cloudflare_zone_id`, and provider tokens as documented for your stack.
 - **Migrations**: `terraform_remote_ids` table must exist if you use `--from-db` / `--save-db`.
 
 ## Limitations (v1)
@@ -52,31 +52,31 @@ boundary-cli repair [options]
 ### List drift only (default)
 
 ```bash
-./boundary-cli repair
-./boundary-cli repair --project myapp --environment dev
+./boundary repair
+./boundary repair --project myapp --environment dev
 ```
 
 ### Apply full pipeline for filtered deployments
 
 ```bash
-./boundary-cli repair --project myapp --environment dev --apply
+./boundary repair --project myapp --environment dev --apply
 ```
 
 ### Regenerate and init only (no import)
 
 ```bash
-./boundary-cli repair --apply --steps generate,init
+./boundary repair --apply --steps generate,init
 ```
 
 ### Only import (after you already regenerated and ran init)
 
 ```bash
-./boundary-cli repair --apply --steps import --save-db
+./boundary repair --apply --steps import --save-db
 ```
 
 ## Related commands
 
-- `boundary-cli status` — Combined DB and filesystem view.
-- `boundary-cli deploy --generate-only` — Regenerate Terraform only.
-- `boundary-cli import-state` — Manual import with more flags (`--list`, `--dry-run`, `--mapping`, etc.).
-- `boundary-cli preflight` — Validate generated files before apply.
+- `boundary status` — Combined DB and filesystem view.
+- `boundary deploy --generate-only` — Regenerate Terraform only.
+- `boundary import-state` — Manual import with more flags (`--list`, `--dry-run`, `--mapping`, etc.).
+- `boundary preflight` — Validate generated files before apply.

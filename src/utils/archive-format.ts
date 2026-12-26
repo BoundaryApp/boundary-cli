@@ -1,5 +1,5 @@
 /**
- * The archive format `boundary-cli archive` writes and `boundary-cli restore` reads, and the scripts that
+ * The archive format `boundary archive` writes and `boundary restore` reads, and the scripts that
  * run on the server to measure, create and extract each stream. Pure functions: no SSH, no disk.
  *
  * An archive is a directory: manifest.json, the resolved infra.json, user_data.tftpl, one
@@ -313,7 +313,7 @@ function extractCommands(e: ArchiveEntry, compression: Compression): string[] {
 
 /**
  * RESTORE.md for a host archive: where it came from, how to put each stream back by hand, and
- * the `boundary-cli restore` route. Paths, names, sizes and commands only, never file contents.
+ * the `boundary restore` route. Paths, names, sizes and commands only, never file contents.
  */
 export function restoreGuide(m: ArchiveManifest): string {
   const lines: string[] = [`# Restoring archive ${m.id}`, ''];
@@ -362,12 +362,12 @@ export function restoreGuide(m: ArchiveManifest): string {
     lines.push('');
   }
   lines.push(
-    '## With boundary-cli',
+    '## With boundary',
     '',
-    `Print the lifecycle block with \`boundary-cli archive ${m.environment} --host root@${m.host?.address ?? '<address>'} --list\` and paste it into the infra.json of the environment you restore into. Then run, from a workspace whose archive store holds this directory:`,
+    `Print the lifecycle block with \`boundary archive ${m.environment} --host root@${m.host?.address ?? '<address>'} --list\` and paste it into the infra.json of the environment you restore into. Then run, from a workspace whose archive store holds this directory:`,
     '',
     '```sh',
-    `boundary-cli restore <environment> <provider> --archive ${m.id} --from ${m.project}/${m.environment}`,
+    `boundary restore <environment> <provider> --archive ${m.id} --from ${m.project}/${m.environment}`,
     '```',
     ''
   );
@@ -543,7 +543,7 @@ export function lockOnResume(command: 'archive' | 'restore', completedPhases: st
 export function interruptedMessage(command: 'archive' | 'restore', environment: string, provider: string, mode: string): string[] {
   const lines = ['Interrupted. Releasing the server lock before exiting.'];
   if (mode === 'run' || mode === 'resume') {
-    lines.push(`The app may still be stopped. \`boundary-cli ${command} ${environment} ${provider} --resume\` continues from the interrupted phase.`);
+    lines.push(`The app may still be stopped. \`boundary ${command} ${environment} ${provider} --resume\` continues from the interrupted phase.`);
   }
   return lines;
 }

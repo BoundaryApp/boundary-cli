@@ -4,7 +4,7 @@ import { loadEnvFile } from './env';
 import { localExec } from './local-exec';
 
 /**
- * `infrastructure.lifecycle.update.github_deployment`: record each `boundary-cli update` as a
+ * `infrastructure.lifecycle.update.github_deployment`: record each `boundary update` as a
  * GitHub Deployment for the commit being deployed, with in_progress / success / failure statuses.
  */
 export const GithubDeploymentConfigSchema = z

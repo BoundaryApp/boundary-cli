@@ -558,7 +558,7 @@ async function runPhases(
   const d = record.details as unknown as ArchiveDetails;
   // The server is gone once destroy has run, but the address is needed until then.
   if (!ctx.host) ctx.host = d.host;
-  const base = `boundary-cli archive ${ctx.options.environment} ${ctx.options.provider}`;
+  const base = `boundary archive ${ctx.options.environment} ${ctx.options.provider}`;
   const outcome = await runPhaseList({
     record,
     phases: d.phases,
@@ -589,7 +589,7 @@ async function runPhases(
   const dir = store.dir(ctx.project, ctx.options.environment, d.archiveId);
   console.log(chalk.green.bold(`\n✅ Archived ${ctx.options.environment} as ${d.archiveId}`));
   console.log(`  ${dir}`);
-  console.log(`  Restore with: boundary-cli restore ${ctx.options.environment} ${ctx.options.provider}`);
+  console.log(`  Restore with: boundary restore ${ctx.options.environment} ${ctx.options.provider}`);
   if (record.snapshotIds.length > 0) {
     console.log(chalk.gray(`  Snapshot ${record.snapshotIds.join(', ')} is kept, and billed, until \`${base} --cleanup\`.`));
   }
@@ -645,7 +645,7 @@ export async function runArchive(options: ArchiveOptions): Promise<RunOutcome> {
   const mode = options.list ? 'list' : options.deleteArchive || options.forget ? 'delete' : options.cleanup ? 'cleanup' : options.resume ? 'resume' : options.dryRun ? 'dry-run' : 'run';
   const project = inferProjectName();
   const key = { project, environment: options.environment, provider: options.provider };
-  console.log(chalk.blue.bold(`boundary-cli archive: ${project} ${options.environment} on ${options.provider}`));
+  console.log(chalk.blue.bold(`boundary archive: ${project} ${options.environment} on ${options.provider}`));
   sourceDeployCredentials(project, options.environment, options.provider);
 
   const log = MigrationRunLog.create(getBoundaryLogsDir(), `${options.environment}-${options.provider}-archive-${mode}`, secretValues(process.env));
@@ -737,7 +737,7 @@ export async function runArchive(options: ArchiveOptions): Promise<RunOutcome> {
         const r = records.find((x) => x.id === archived.recordId)!;
         r.status = 'cleaned_up';
         await saveMigration(r);
-        console.log(chalk.green(`${options.environment} is no longer archived; \`boundary-cli deploy\` creates it from scratch.`));
+        console.log(chalk.green(`${options.environment} is no longer archived; \`boundary deploy\` creates it from scratch.`));
       }
       return outcome;
     }
@@ -771,7 +771,7 @@ export async function runArchive(options: ArchiveOptions): Promise<RunOutcome> {
     if (archived) throw new Error(archivedMessage(key, archived.archiveId));
     if (active) {
       const cmd = active.kind === 'archive' || active.kind === 'restore' ? active.kind : 'migrate';
-      throw new Error(`A ${active.kind} run (${active.id}) is ${active.status}. Finish it with \`boundary-cli ${cmd} ${options.environment} ${options.provider} --resume\` first.`);
+      throw new Error(`A ${active.kind} run (${active.id}) is ${active.status}. Finish it with \`boundary ${cmd} ${options.environment} ${options.provider} --resume\` first.`);
     }
 
     const plan = await planArchive(ctx, store);
@@ -887,7 +887,7 @@ export function archiveCommand(program: Command) {
         if (mode.kind === 'environment') {
           const pickOnly = ['instance', 'name', 'powerOn'].filter((k) => opts[k] !== undefined && opts[k] !== false);
           if (pickOnly.length > 0) {
-            throw new Error(`--${pickOnly[0]!.replace(/[A-Z]/g, (c: string) => `-${c.toLowerCase()}`)} only applies when picking an instance (boundary-cli archive <provider>).`);
+            throw new Error(`--${pickOnly[0]!.replace(/[A-Z]/g, (c: string) => `-${c.toLowerCase()}`)} only applies when picking an instance (boundary archive <provider>).`);
           }
         }
         const snapshotError = snapshotOptionError(opts, mode.kind === 'pick');

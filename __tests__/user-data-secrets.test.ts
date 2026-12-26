@@ -161,7 +161,7 @@ describe('findSecretsInUserData', () => {
       'the value of sudo_password',
       'the value of github_access_token',
     ]);
-    expect(findings[0]!.advice).toContain('boundary-cli user-data generate');
+    expect(findings[0]!.advice).toContain('boundary user-data generate');
     expect(findings[1]!.advice).toContain('read-only');
     const warning = formatUserDataSecretWarning(findings[1]!);
     expect(warning).toContain('169.254.169.254');

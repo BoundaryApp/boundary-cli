@@ -12,7 +12,7 @@ Put credentials in `e2e/archive-smoke/.env.scaleway` (gitignored, same format as
 e2e/archive-smoke/run.sh
 ```
 
-`--yes` skips the question before anything is created. `--keep` leaves the restored server up and prints the `destroy` command. Each boundary-cli command adds its workspace to the workspace list (`~/.config/boundary/workspaces.json`), and teardown removes the run's entries unless a server or a snapshot may be left behind. After destroying a kept server, remove them with `npx tsx e2e/forget-workspaces.ts <run folder>`.
+`--yes` skips the question before anything is created. `--keep` leaves the restored server up and prints the `destroy` command. Each boundary command adds its workspace to the workspace list (`~/.config/boundary/workspaces.json`), and teardown removes the run's entries unless a server or a snapshot may be left behind. After destroying a kept server, remove them with `npx tsx e2e/forget-workspaces.ts <run folder>`.
 
 You need `terraform`, OpenSSH, `openssl`, `curl`, `jq` and `pgrep`.
 

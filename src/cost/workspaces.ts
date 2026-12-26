@@ -90,7 +90,7 @@ export function resolveListedWorkspaces(): { workspaces: Array<{ root: string; p
   } catch (e) {
     problems.push({
       message: e instanceof Error ? e.message : String(e),
-      fix: `Fix or delete ${file}; any boundary-cli command run in a workspace adds it back.`,
+      fix: `Fix or delete ${file}; any boundary command run in a workspace adds it back.`,
     });
   }
   for (const w of entries) {

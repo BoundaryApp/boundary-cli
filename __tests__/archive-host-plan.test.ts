@@ -28,7 +28,7 @@ const record = (over: Partial<MigrationRecord>): MigrationRecord => ({
 describe('host preconditions', () => {
   it('refuses when the workspace has Terraform state for the environment', async () => {
     const s = fakeServer({ terraform: ['vultr'] });
-    await expect(hostPreconditions(hostContext(hostOptions()), s.io)).rejects.toThrow(/boundary-cli archive api vultr/);
+    await expect(hostPreconditions(hostContext(hostOptions()), s.io)).rejects.toThrow(/boundary archive api vultr/);
     expect(s.scripts).toEqual([]);
   });
 

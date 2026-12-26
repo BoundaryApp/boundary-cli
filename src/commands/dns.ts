@@ -147,7 +147,7 @@ export async function applyPlannedChanges(
     const envs = [...new Set(blocked.map((b) => b.owner))];
     const message =
       `${blocked.length} change(s) would modify records managed by ${envs.map((e) => `'${e}'`).join(', ')}. ` +
-      `Change those with \`boundary-cli deploy ${envs[0]}\` (the next deploy would revert a manual edit anyway).`;
+      `Change those with \`boundary deploy ${envs[0]}\` (the next deploy would revert a manual edit anyway).`;
     if (!opts.allowSharedDomains) {
       throw new Error(`${message} To change them here regardless, pass --allow-shared-domains.`);
     }

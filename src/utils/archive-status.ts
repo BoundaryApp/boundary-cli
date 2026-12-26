@@ -1,5 +1,5 @@
 /**
- * Archive state across workspaces, for `boundary-cli archives`: each environment with archive or
+ * Archive state across workspaces, for `boundary archives`: each environment with archive or
  * restore records or archives in its store, read from the workspace's database and store. Opening
  * a workspace database applies its pending migrations, as `cost --all` does; nothing else is
  * written. The schema is documented in docs/ARCHIVE_JSON.md.

@@ -23,7 +23,7 @@ The API key needs Instances, Block Storage and IAM SSH key permissions for the p
 e2e/provider-smoke/run.sh scaleway
 ```
 
-`--creds <file>` reads credentials from elsewhere; only its `<provider>_*` lines are copied into the run. `--yes` skips the question before anything is created. `--keep` leaves the server up and prints the `destroy` command. Each boundary-cli command adds its workspace to the workspace list (`~/.config/boundary/workspaces.json`), and teardown removes the run's entries unless a server may be left behind. After destroying a kept server, remove them with `npx tsx e2e/forget-workspaces.ts <run folder>`.
+`--creds <file>` reads credentials from elsewhere; only its `<provider>_*` lines are copied into the run. `--yes` skips the question before anything is created. `--keep` leaves the server up and prints the `destroy` command. Each boundary command adds its workspace to the workspace list (`~/.config/boundary/workspaces.json`), and teardown removes the run's entries unless a server may be left behind. After destroying a kept server, remove them with `npx tsx e2e/forget-workspaces.ts <run folder>`.
 
 You need `terraform`, OpenSSH (`ssh`, `ssh-keygen`, `ssh-agent`), `openssl`, `curl` and `jq`. Cloudflare credentials aren't needed: the project has no domains.
 

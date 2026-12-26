@@ -9,7 +9,7 @@ export const MAX_FILE_BYTES = 64 * 1024;
 export const MAX_TOTAL_BYTES = 128 * 1024;
 export const WARN_SCRIPT_BYTES = 24 * 1024;
 export const HETZNER_GZIP_LIMIT = 32 * 1024;
-/** Per-file limit for `boundary-cli sync-files` (not constrained by cloud-init). */
+/** Per-file limit for `boundary sync-files` (not constrained by cloud-init). */
 export const MAX_SYNC_FILE_BYTES = 10 * 1024 * 1024;
 
 export const FILES_BEGIN = '# >>> BOUNDARY-FILES BEGIN';
@@ -451,7 +451,7 @@ export interface ResolveUserDataFilesForSyncOptions {
 }
 
 /**
- * Resolve initialization.files for `boundary-cli sync-files` (paths + metadata only; no embed).
+ * Resolve initialization.files for `boundary sync-files` (paths + metadata only; no embed).
  * Uses {@link MAX_SYNC_FILE_BYTES} instead of boot-time user_data size caps.
  */
 export async function resolveUserDataFilesForSync(

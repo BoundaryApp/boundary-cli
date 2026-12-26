@@ -9,7 +9,7 @@ export type MigrationKind = 'resize' | 'add-volume' | 'archive' | 'restore' | 'd
 export type MigrationStatus = 'running' | 'failed' | 'interrupted' | 'completed' | 'rolled_back' | 'cleaned_up';
 
 /** Statuses that still block deploy/update: the server may be mid-change. */
-/** Kinds `boundary-cli migrate` runs; archive and restore records belong to their own commands. */
+/** Kinds `boundary migrate` runs; archive and restore records belong to their own commands. */
 export const MIGRATE_KINDS: ReadonlySet<MigrationKind> = new Set(['resize', 'add-volume']);
 
 export const ACTIVE_MIGRATION_STATUSES: ReadonlySet<MigrationStatus> = new Set(['running', 'failed', 'interrupted']);
@@ -186,9 +186,9 @@ export async function assertNoActiveMigration(key: DeploymentKey, command: strin
     throw new Error(
       latest.kind === 'archive' || latest.kind === 'restore'
         ? `A ${latest.kind} run (${latest.id}) is ${latest.status} for ${key.environment} on ${key.provider}. ` +
-          `Finish it with \`boundary-cli ${latest.kind} ${key.environment} ${key.provider} --resume\` before running ${command}.`
+          `Finish it with \`boundary ${latest.kind} ${key.environment} ${key.provider} --resume\` before running ${command}.`
         : `A ${latest.kind} migration (${latest.id}) is ${latest.status} for ${key.environment} on ${key.provider}. ` +
-          `Finish it with \`boundary-cli migrate ${key.environment} ${key.provider} --resume\` or undo it with ` +
+          `Finish it with \`boundary migrate ${key.environment} ${key.provider} --resume\` or undo it with ` +
           `\`--rollback\` before running ${command}.`
     );
   }
@@ -314,14 +314,14 @@ export async function hostArchivedInstances(project: string): Promise<Map<string
 export function hostArchivedMessage(environment: string, archiveId: string): string {
   return (
     `${environment} was archived from a server Boundary didn't deploy (${archiveId}). ` +
-    `Run \`boundary-cli restore ${environment} <provider> --archive ${archiveId}\` first, or forget it with \`boundary-cli archive ${environment} --host <address> --forget\`.`
+    `Run \`boundary restore ${environment} <provider> --archive ${archiveId}\` first, or forget it with \`boundary archive ${environment} --host <address> --forget\`.`
   );
 }
 
 export function archivedMessage(key: DeploymentKey, archiveId: string): string {
   return (
     `${key.environment} on ${key.provider} is archived (${archiveId}). ` +
-    `Run \`boundary-cli restore ${key.environment} ${key.provider}\` first.`
+    `Run \`boundary restore ${key.environment} ${key.provider}\` first.`
   );
 }
 

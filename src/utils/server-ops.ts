@@ -244,7 +244,7 @@ export async function appUser(ctx: ServerContext): Promise<string> {
 }
 
 /**
- * Take the server-wide lock `boundary-cli update` takes, so no update (of this or an attached
+ * Take the server-wide lock `boundary update` takes, so no update (of this or an attached
  * project) runs while migrate stops the app or moves data. A reboot clears /run/lock, so this
  * is called again after one; it first releases a lock this run still holds.
  */

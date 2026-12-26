@@ -6,9 +6,9 @@ Boundary can scaffold a project `user_data.tftpl` from opinionated shell modules
 
 ```bash
 cd my-project
-boundary-cli user-data list
-boundary-cli user-data init --preset node-host
-boundary-cli user-data generate
+boundary user-data list
+boundary user-data init --preset node-host
+boundary user-data generate
 ```
 
 This writes:
@@ -24,10 +24,10 @@ Non-secret, per-environment values belong in infra.json `vars` instead. `{{vars.
 
 | Command | Purpose |
 |---------|---------|
-| `boundary-cli user-data list` | Catalog modules and presets |
-| `boundary-cli user-data init [--preset name] [--modules a,b] [--force]` | Write `initialization.user_data` into infra config (merges storage/networking hints by default) |
-| `boundary-cli user-data generate [--no-preserve-custom]` | Assemble `user_data.tftpl`; refuses when an existing file's BOUNDARY-CUSTOM markers can't be found (see [Customization](#customization)) |
-| `boundary-cli user-data diff` | Diff regenerated module regions vs current file (ignores CUSTOM) |
+| `boundary user-data list` | Catalog modules and presets |
+| `boundary user-data init [--preset name] [--modules a,b] [--force]` | Write `initialization.user_data` into infra config (merges storage/networking hints by default) |
+| `boundary user-data generate [--no-preserve-custom]` | Assemble `user_data.tftpl`; refuses when an existing file's BOUNDARY-CUSTOM markers can't be found (see [Customization](#customization)) |
+| `boundary user-data diff` | Diff regenerated module regions vs current file (ignores CUSTOM) |
 
 `user-data` commands don't open the workspace database or write log files, so running one outside a workspace creates no `.boundary/` directory.
 
@@ -82,9 +82,9 @@ Hints never invent fish/node/docker from compute size.
 
 Creates `sudo_username` with a home directory and `.ssh`, and adds it to the `sudo` group. The password never goes into user_data: deploy computes `sudo_password_hash`, a SHA-512 crypt hash of `sudo_password`, and the module sets it with `chpasswd -e`. The salt comes from the project, environment and username, so the rendered script is the same on every deploy and Terraform sees no change. To supply your own hash instead, set `sudo_password_hash` in `.env.user_data`. With an empty `sudo_password` the user gets no password, and `sudo` won't work.
 
-The hash is still in the user_data the provider stores, and a weak password can be cracked from it. `boundary-cli init` generates a random 24-character one.
+The hash is still in the user_data the provider stores, and a weak password can be cracked from it. `boundary init` generates a random 24-character one.
 
-A `user_data.tftpl` generated before this module used the hash still contains `${sudo_password}`; deploy warns about it. Run `boundary-cli user-data generate` to update it.
+A `user_data.tftpl` generated before this module used the hash still contains `${sudo_password}`; deploy warns about it. Run `boundary user-data generate` to update it.
 
 ## GitHub clone (`github-clone`)
 
@@ -95,7 +95,7 @@ Opt-in module (not in presets). Requires `git` and `sudo-user`.
 | `url` | `options.github-clone.url` **or** `.env.user_data` `github_repo_url` | Bake URL in infra.json when non-secret; otherwise set env at deploy |
 | `path` | `options.github-clone.path` | Directory under `/home/${sudo_username}/` (default `app`) |
 | `branch` | `options.github-clone.branch` **or** optional `github_repo_branch` | Omit for the repo default branch; when set, clone uses `--single-branch`. Use `{{vars.branch}}` when environments deploy different branches |
-| token | `.env.user_data` `github_access_token` | Optional for public repos; use a fine-grained PAT with `contents:read` for private. Also required for `boundary-cli update` script steps that `git fetch`/`pull` private HTTPS remotes (token is injected ephemerally; not left in `origin`) |
+| token | `.env.user_data` `github_access_token` | Optional for public repos; use a fine-grained PAT with `contents:read` for private. Also required for `boundary update` script steps that `git fetch`/`pull` private HTTPS remotes (token is injected ephemerally; not left in `origin`) |
 
 If `options.github-clone` is present but `github-clone` is missing from `modules`, `init` / `generate` auto-append the module.
 
@@ -153,7 +153,7 @@ user_data carries a gate block (`# >>> BOUNDARY-FILES-GATE BEGIN`) listing each 
 
 The files land after `github-clone`, so `relative_to: "github-clone"` destinations go inside the cloned repo, and they can be root-owned paths such as `/etc/...` without root SSH or a sudo password.
 
-If no files arrive within 30 minutes, the gate writes an error to `/var/log/cloud-init-output.log` and exits, and the `BOUNDARY-CUSTOM` region doesn't run. If `deploy` stopped before pushing, run `boundary-cli sync-files <environment>` while the gate is still waiting: it stages the files for the gate instead of writing them in place, and the boot continues.
+If no files arrive within 30 minutes, the gate writes an error to `/var/log/cloud-init-output.log` and exits, and the `BOUNDARY-CUSTOM` region doesn't run. If `deploy` stopped before pushing, run `boundary sync-files <environment>` while the gate is still waiting: it stages the files for the gate instead of writing them in place, and the boot continues.
 
 When the apply doesn't create the server (it already existed), nothing is waiting, so `deploy` pushes nothing and prints the `sync-files` command.
 
@@ -180,14 +180,14 @@ Never put secrets in infra JSON, only paths. Keep sources gitignored. Env-specif
 First-boot delivery doesn't refresh files when you change them locally later. Use:
 
 ```bash
-boundary-cli sync-files <environment> [provider]
-boundary-cli sync-files production hetzner --dry-run
-boundary-cli sync-files production hetzner --user deploy --identity ~/.ssh/id_ed25519
+boundary sync-files <environment> [provider]
+boundary sync-files production hetzner --dry-run
+boundary sync-files production hetzner --user deploy --identity ~/.ssh/id_ed25519
 ```
 
 This reuses the same `initialization.files[]` mappings, resolves the instance IP from `terraform output public_ip` (fallback: state), and uploads each file over SSH stdin to a temp file, applies `chmod`/`chown`, then renames it into place.
 
-The rename needs write access to the destination directory. At boot, boundary-cli creates missing directories for `initialization.files` owned by the file's `owner`; directories that already existed keep their owner and mode. On hosts built before that, where the directory is root-owned, `sync-files` overwrites an existing writable file in place instead, and fails with a `sudo chown` hint when the file doesn't exist yet.
+The rename needs write access to the destination directory. At boot, boundary creates missing directories for `initialization.files` owned by the file's `owner`; directories that already existed keep their owner and mode. On hosts built before that, where the directory is root-owned, `sync-files` overwrites an existing writable file in place instead, and fails with a `sudo chown` hint when the file doesn't exist yet.
 
 | Detail | Behavior |
 |--------|----------|
@@ -198,13 +198,13 @@ The rename needs write access to the destination directory. At boot, boundary-cl
 
 Host-key and agent issues: see [SSH_TROUBLESHOOTING.md](./SSH_TROUBLESHOOTING.md).
 
-### Full app refresh (`boundary-cli update`)
+### Full app refresh (`boundary update`)
 
 To sync files **and** run a local update script / remote commands in one shot, declare `infrastructure.lifecycle.update` and run:
 
 ```bash
-boundary-cli update production vultr
-boundary-cli update production hetzner --dry-run
+boundary update production vultr
+boundary update production hetzner --dry-run
 ```
 
 See [UPDATE_COMMAND.md](./UPDATE_COMMAND.md). A common first step is `{ "builtin": "sync-files" }` so secrets land before `git pull` / `docker compose up`.
@@ -224,7 +224,7 @@ AuthenticationMethods publickey
 LogLevel VERBOSE
 ```
 
-sshd keeps the first value it reads for each option, and reads `sshd_config.d/*.conf` from an `Include` at the top of `sshd_config` (added if missing), so this file wins over cloud-init's `50-cloud-init.conf` and over `sshd_config`. Root keeps key login because `boundary-cli migrate` connects as root. The module checks the result with `sshd -t` and `sshd -T`. If sshd rejects the config, or reports root password login or password authentication still on, it stops SSH and user_data exits non-zero; use the provider's web console to fix it.
+sshd keeps the first value it reads for each option, and reads `sshd_config.d/*.conf` from an `Include` at the top of `sshd_config` (added if missing), so this file wins over cloud-init's `50-cloud-init.conf` and over `sshd_config`. Root keeps key login because `boundary migrate` connects as root. The module checks the result with `sshd -t` and `sshd -T`. If sshd rejects the config, or reports root password login or password authentication still on, it stops SSH and user_data exits non-zero; use the provider's web console to fix it.
 
 The module also creates `/var/lib/boundary/projects` (mode 1777), the host registry `update` and `sync-files` write when they connect as `sudo_username`.
 
@@ -301,7 +301,7 @@ Generated files use markers:
 
 Put app-specific setup (`.env` files, compose up, process managers) inside **BOUNDARY-CUSTOM**. Re-running `generate` preserves that region by default. Use `--no-preserve-custom` to reset it.
 
-`generate` refuses to write, and names the file and the problem, when an existing `user_data.tftpl` has no `# >>> BOUNDARY-CUSTOM BEGIN` and `# <<< BOUNDARY-CUSTOM END` pair: neither marker, only one, END before BEGIN, or either one more than once. The file is left as it was. Fix the markers so the file has one of each around your bootstrap, or pass `--no-preserve-custom` to replace the region with the stub. An empty or missing file gets the stub. `boundary-cli init` doesn't rewrite an existing `user_data.tftpl`, so the markers don't matter to it.
+`generate` refuses to write, and names the file and the problem, when an existing `user_data.tftpl` has no `# >>> BOUNDARY-CUSTOM BEGIN` and `# <<< BOUNDARY-CUSTOM END` pair: neither marker, only one, END before BEGIN, or either one more than once. The file is left as it was. Fix the markers so the file has one of each around your bootstrap, or pass `--no-preserve-custom` to replace the region with the stub. An empty or missing file gets the stub. `boundary init` doesn't rewrite an existing `user_data.tftpl`, so the markers don't matter to it.
 
 Do not edit inside `BOUNDARY-MODULE` regions if you plan to regenerate; change the catalog or open a PR against `user-data-modules/` instead.
 
@@ -316,8 +316,8 @@ Platform modules: `base-apt`, `git`, `sudo-user`, `fish`, `ssh-keys`, `node`, `d
 
 ## Relation to deploy
 
-1. `boundary-cli user-data generate` → committed `user_data.tftpl`
-2. `boundary-cli deploy …` → resolve `{{vars.*}}` / `{{environment}}` / `{{project}}` → substitute `.env.user_data` → embed `initialization.files` (if any) → write `.boundary/<env>/<provider>/user_data.sh` → Terraform
+1. `boundary user-data generate` → committed `user_data.tftpl`
+2. `boundary deploy …` → resolve `{{vars.*}}` / `{{environment}}` / `{{project}}` → substitute `.env.user_data` → embed `initialization.files` (if any) → write `.boundary/<env>/<provider>/user_data.sh` → Terraform
 
 `initialization` (including `user_data` and `files`) is not passed through as Terraform resource config.
 

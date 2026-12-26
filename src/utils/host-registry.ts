@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { sshExec, quoteRemotePath, type SshRemoteOptions } from './ssh-remote';
 
 /**
- * Per-server record of the projects that run `boundary-cli update` there, plus a server-wide
+ * Per-server record of the projects that run `boundary update` there, plus a server-wide
  * update lock.
  */
 
@@ -302,7 +302,7 @@ export async function openHostSession(params: {
   if (lock.state === 'unavailable') {
     if (params.required) {
       throw new HostRegistryError(
-        `/run/lock on ${host} isn't writable by ${user}, so boundary-cli can't take the update lock that attached projects need.`
+        `/run/lock on ${host} isn't writable by ${user}, so boundary can't take the update lock that attached projects need.`
       );
     }
     params.warn(`/run/lock isn't writable by ${user}; updating without the server-wide lock.`);

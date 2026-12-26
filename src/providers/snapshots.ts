@@ -1,7 +1,7 @@
 /**
- * Instance snapshots through each provider's API. Taken outside Terraform so `boundary-cli destroy`
+ * Instance snapshots through each provider's API. Taken outside Terraform so `boundary destroy`
  * doesn't delete them and they never show up in plans. Each command's `--cleanup` removes the ones
- * it took, and `boundary-cli snapshots <provider> --delete` removes any one.
+ * it took, and `boundary snapshots <provider> --delete` removes any one.
  */
 import type { Provider } from '../types/index';
 import { resolveScalewayZone } from '../utils/scaleway-api';
@@ -18,7 +18,7 @@ export interface SnapshotClient {
   list(): Promise<SnapshotSummary[]>;
 }
 
-/** A snapshot as `boundary-cli snapshots` lists it. Fields the provider doesn't return are null. */
+/** A snapshot as `boundary snapshots` lists it. Fields the provider doesn't return are null. */
 export interface SnapshotSummary {
   id: string;
   name: string;

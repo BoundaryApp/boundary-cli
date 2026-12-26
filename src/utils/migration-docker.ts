@@ -1,5 +1,5 @@
 /**
- * Default stop, start and verify for `boundary-cli migrate` on a Docker host, used when
+ * Default stop, start and verify for `boundary migrate` on a Docker host, used when
  * lifecycle.migrate has no stop/start steps. A probe of the server decides whether the defaults
  * are safe; the verify compares the server after the migration with a baseline taken before it.
  * See docs/MIGRATE_COMMAND.md.

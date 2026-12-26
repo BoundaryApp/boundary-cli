@@ -77,12 +77,12 @@ describe('interruptedMessage', () => {
   it('tells an interrupted archive run that the app may be stopped and how to continue', () => {
     expect(interruptedMessage('archive', 'production', 'hetzner', 'run')).toEqual([
       'Interrupted. Releasing the server lock before exiting.',
-      'The app may still be stopped. `boundary-cli archive production hetzner --resume` continues from the interrupted phase.',
+      'The app may still be stopped. `boundary archive production hetzner --resume` continues from the interrupted phase.',
     ]);
   });
 
   it('gives a restore the restore command', () => {
-    expect(interruptedMessage('restore', 'production', 'hetzner', 'resume')[1]).toContain('`boundary-cli restore production hetzner --resume`');
+    expect(interruptedMessage('restore', 'production', 'hetzner', 'resume')[1]).toContain('`boundary restore production hetzner --resume`');
   });
 
   it('only mentions the lock for modes that change nothing', () => {

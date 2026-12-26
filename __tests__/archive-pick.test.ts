@@ -62,7 +62,7 @@ describe('pickerRows', () => {
       { terraformMentions: (id) => (id === 'tf' ? ['production/vultr'] : []), archived: new Map([['ar', 'arch-9']]) }
     );
     expect(rows.map((r) => r.disabled)).toEqual([
-      'deployed by Boundary as production; use boundary-cli archive production vultr',
+      'deployed by Boundary as production; use boundary archive production vultr',
       'archived as arch-9',
       'migrating',
       'no public address',
@@ -111,8 +111,8 @@ describe('archiveMode', () => {
     const r = archiveMode({ first: 'vultr', second: undefined, host: false, pick: false, environmentExists: (n) => n === 'vultr' });
     expect(r.kind).toBe('refuse');
     if (r.kind === 'refuse') {
-      expect(r.message).toContain('boundary-cli archive vultr <provider>');
-      expect(r.message).toContain('boundary-cli archive vultr --pick');
+      expect(r.message).toContain('boundary archive vultr <provider>');
+      expect(r.message).toContain('boundary archive vultr --pick');
     }
   });
   it('picks with --pick even when an environment has the name', () => {
@@ -175,8 +175,8 @@ describe('pickMode for destroy', () => {
     const m = pickMode({ ...base, first: 'vultr', second: undefined, environmentExists: () => true });
     expect(m.kind).toBe('refuse');
     const message = (m as { message: string }).message;
-    expect(message).toContain('boundary-cli destroy vultr <provider>');
-    expect(message).toContain('boundary-cli destroy vultr --pick');
+    expect(message).toContain('boundary destroy vultr <provider>');
+    expect(message).toContain('boundary destroy vultr --pick');
   });
   it('pickMode for destroy reads a provider and an environment as the Terraform form', () => {
     expect(pickMode({ ...base, first: 'production', second: 'vultr' })).toEqual({ kind: 'environment' });
@@ -192,7 +192,7 @@ describe('pickerRows for destroy', () => {
     expect(rows.map((r) => r.disabled)).toEqual([null, null]);
   });
   it('pickerRows for destroy points a Terraform instance at destroy <env> <provider>', () => {
-    expect(pickerRows([inst({ id: 'tf' })], ctx)[0]!.disabled).toBe('deployed by Boundary as prod; use boundary-cli destroy prod vultr');
+    expect(pickerRows([inst({ id: 'tf' })], ctx)[0]!.disabled).toBe('deployed by Boundary as prod; use boundary destroy prod vultr');
   });
   it('pickerRows for destroy still disables a state other than running or stopped', () => {
     expect(pickerRows([inst({ id: 'm', state: 'other', providerState: 'resizing' })], ctx)[0]!.disabled).toBe('resizing');
@@ -211,7 +211,7 @@ describe('snapshotOptionError', () => {
   it('treats --snapshot with a value as a snapshot run', () => {
     expect(snapshotOptionError({ snapshot: 'old-box' }, true)).toBeNull();
     expect(snapshotOptionError({ snapshot: 'old-box', destroy: true }, true)).toBe("--destroy doesn't apply with --snapshot.");
-    expect(snapshotOptionError({ snapshot: 'old-box' }, false)).toBe('--snapshot only applies when archiving a snapshot (boundary-cli archive <provider> --snapshot).');
+    expect(snapshotOptionError({ snapshot: 'old-box' }, false)).toBe('--snapshot only applies when archiving a snapshot (boundary archive <provider> --snapshot).');
   });
   it.each([
     ['wholeFilesystem', '--whole-filesystem'],
@@ -220,7 +220,7 @@ describe('snapshotOptionError', () => {
     ['allowOutbound', '--allow-outbound'],
     ['snapshot', '--snapshot'],
   ])('refuses %s outside a snapshot run', (key, flag) => {
-    const message = `${flag} only applies when archiving a snapshot (boundary-cli archive <provider> --snapshot).`;
+    const message = `${flag} only applies when archiving a snapshot (boundary archive <provider> --snapshot).`;
     expect(snapshotOptionError({ [key]: true }, false)).toBe(message);
     // Picking an instance counts as outside, unless --snapshot is given.
     if (key !== 'snapshot') expect(snapshotOptionError({ [key]: true }, true)).toBe(message);

@@ -385,7 +385,7 @@ export function buildPushFileCommand(params: {
     `dir=${shellSingleQuote(remoteDir)}`,
     `dest=${shellSingleQuote(params.remotePath)}`,
     `if ! mkdir -p "$dir"; then`,
-    `  echo "boundary-cli: $(id -un) can't create $dir. Create it on the server, owned by $(id -un)." >&2`,
+    `  echo "boundary: $(id -un) can't create $dir. Create it on the server, owned by $(id -un)." >&2`,
     `  exit 1`,
     `fi`,
     `if [ -w "$dir" ]; then`,
@@ -397,7 +397,7 @@ export function buildPushFileCommand(params: {
     `  trap 'rm -f "$tmp"' EXIT`,
     `  cat > "$tmp" && cat "$tmp" > "$dest" && ${finish('"$dest"')}`,
     `else`,
-    `  echo "boundary-cli: $(id -un) can't write $dest: the file isn't writable and $dir doesn't allow creating files. Fix with: sudo chown $(id -un): \\"$dir\\"" >&2`,
+    `  echo "boundary: $(id -un) can't write $dest: the file isn't writable and $dir doesn't allow creating files. Fix with: sudo chown $(id -un): \\"$dir\\"" >&2`,
     `  exit 1`,
     `fi`,
   ].join('\n');

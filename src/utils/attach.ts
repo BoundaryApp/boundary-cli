@@ -81,7 +81,7 @@ export function assertNotAttached(config: unknown, command: string): void {
   const attach = extractAttachToFromConfig(config);
   if (attach) {
     throw new AttachError(
-      `This project is attached to ${attach.project} (attach_to) and owns no infrastructure, so there is nothing to ${command}. Run ${command} in ${attach.project}'s workspace, or use boundary-cli update here.`
+      `This project is attached to ${attach.project} (attach_to) and owns no infrastructure, so there is nothing to ${command}. Run ${command} in ${attach.project}'s workspace, or use boundary update here.`
     );
   }
 }

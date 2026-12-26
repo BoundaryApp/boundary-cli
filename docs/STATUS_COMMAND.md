@@ -13,22 +13,22 @@ The status command now shows deployment information from multiple sources:
 
 ```bash
 # Show all projects and environments (including non-deployed)
-./boundary-cli status --all
+./boundary status --all
 
 # Filter by project
-./boundary-cli status --project atlas
+./boundary status --project atlas
 
 # Filter by provider
-./boundary-cli status --provider vultr
+./boundary status --provider vultr
 
 # Filter by environment
-./boundary-cli status --environment dev
+./boundary status --environment dev
 
 # Show detailed information
-./boundary-cli status --all --detailed
+./boundary status --all --detailed
 
 # Show only conflicts
-./boundary-cli status --conflicts-only
+./boundary status --conflicts-only
 ```
 
 ## Output Interpretation
@@ -105,31 +105,31 @@ Showing all projects and environments (including non-deployed)
 
 ### 1. Complete Infrastructure Overview
 ```bash
-./boundary-cli status --all
+./boundary status --all
 ```
 Shows all projects, environments, and providers with their current status.
 
 ### 2. Project-Specific Status
 ```bash
-./boundary-cli status --project atlas
+./boundary status --project atlas
 ```
 Shows only deployments for the specified project.
 
 ### 3. Provider-Specific Status
 ```bash
-./boundary-cli status --provider vultr
+./boundary status --provider vultr
 ```
 Shows only deployments for the specified provider across all projects.
 
 ### 4. Environment-Specific Status
 ```bash
-./boundary-cli status --environment dev
+./boundary status --environment dev
 ```
 Shows only deployments for the specified environment across all projects.
 
 ### 5. Detailed Analysis
 ```bash
-./boundary-cli status --all --detailed
+./boundary status --all --detailed
 ```
 Provides more detailed information including DNS conflicts and extended metadata.
 
@@ -159,7 +159,7 @@ If database and filesystem show different status:
 
 ## Best Practices
 
-1. **Regular Status Checks**: Use `./boundary-cli status --all` regularly to monitor infrastructure
+1. **Regular Status Checks**: Use `./boundary status --all` regularly to monitor infrastructure
 2. **Before Deployments**: Check status before deploying to avoid conflicts
 3. **After Changes**: Verify status after infrastructure modifications
 4. **Cleanup**: Use status to identify orphaned deployments for cleanup

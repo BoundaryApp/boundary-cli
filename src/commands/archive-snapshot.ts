@@ -1,5 +1,5 @@
 /**
- * `boundary-cli archive <provider> --snapshot`: list a provider account's snapshots with what each
+ * `boundary archive <provider> --snapshot`: list a provider account's snapshots with what each
  * costs a month, boot the picked one on a temporary server behind a firewall that blocks outbound
  * traffic, archive it as `archive --host` does, delete the temporary resources on every exit, and
  * offer to delete the snapshot.
@@ -108,7 +108,7 @@ export function snapshotRows(
   const rows = list.map((snapshot): SnapshotRow => {
     const keptBy = ctx.kept.get(snapshot.id);
     let disabled: string | null = null;
-    if (keptBy) disabled = `kept by an archive of ${keptBy}; use \`boundary-cli archive ${keptBy} --cleanup\``;
+    if (keptBy) disabled = `kept by an archive of ${keptBy}; use \`boundary archive ${keptBy} --cleanup\``;
     else if (ctx.archived.has(snapshot.id)) disabled = `archived as ${ctx.archived.get(snapshot.id)}`;
     else if (!snapshot.available) disabled = snapshot.providerState;
     return { snapshot, monthlyCost: ctx.rate(snapshot), disabled };

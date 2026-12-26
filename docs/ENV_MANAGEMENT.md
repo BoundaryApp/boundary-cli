@@ -1,6 +1,6 @@
 # Environment Variable Management
 
-boundary-cli reads credentials and settings from `.env` files in the **workspace root**: the directory that holds `infra.json`. There are no per-project or per-environment subdirectories. Environment-specific files sit next to the base files and carry the environment name in the file name.
+boundary reads credentials and settings from `.env` files in the **workspace root**: the directory that holds `infra.json`. There are no per-project or per-environment subdirectories. Environment-specific files sit next to the base files and carry the environment name in the file name.
 
 Non-secret, per-environment configuration (domains, branches, update steps) belongs in `infra.<env>.json` and its `vars` block instead. See [Per-environment config](#per-environment-config-infraenvjson-and-vars).
 
@@ -26,7 +26,7 @@ my-project/                      # workspace root
 
 ## Precedence
 
-`boundary-cli deploy <env> <provider>` merges these files, later files winning (`src/utils/env.ts`):
+`boundary deploy <env> <provider>` merges these files, later files winning (`src/utils/env.ts`):
 
 1. `<user>/.env`
 2. `<user>/.env.<provider>` (or alias)
@@ -48,7 +48,7 @@ Missing files are skipped. Provider files are loaded only when a provider is giv
 
 ### `.env.user_data` (placeholders, not merged)
 
-`.env.user_data*` supplies `${name}` placeholders for the startup script, `initialization.files` destinations and owners, and the `lifecycle.update` workdir. boundary-cli uses the **first file that exists**, not a merge:
+`.env.user_data*` supplies `${name}` placeholders for the startup script, `initialization.files` destinations and owners, and the `lifecycle.update` workdir. boundary uses the **first file that exists**, not a merge:
 
 1. `.env.user_data.<env>`
 2. `.env.user_data.<alias>` (`production` ↔ `prod`, `staging` ↔ `stage`, `development` ↔ `dev`)
@@ -186,10 +186,10 @@ Rules:
 
 ### Overriding a var for one run (`--var`)
 
-`boundary-cli update` and `boundary-cli sync-files` accept `--var name=value`, repeatable. It beats `infra.json` and `infra.<env>.json` for that run only:
+`boundary update` and `boundary sync-files` accept `--var name=value`, repeatable. It beats `infra.json` and `infra.<env>.json` for that run only:
 
 ```bash
-boundary-cli update production vultr --var ref=$(git rev-parse origin/staging)
+boundary update production vultr --var ref=$(git rev-parse origin/staging)
 ```
 
 - The name must already be defined in the merged `vars`, so give it a default in `infra.json` (for example `"ref": "origin/main"`). A name that isn't defined is an error, like an undefined `{{vars.x}}`.
@@ -227,7 +227,7 @@ If an environment ends up with the same domains as another deployed environment,
 - **`${name}` left unreplaced in user_data:** the key is not in the `.env.user_data*` file that was used. Only the first matching file is read.
 - **`Invalid placeholder in infra.json + infra.staging.json: …`:** a `{{…}}` placeholder did not resolve. The message gives the key path.
 - **`user_data.tftpl:<line>: {{vars.x}} is not defined in "vars"`:** the startup script uses a var that the merged config for this environment doesn't define.
-- Run `boundary-cli validate --environment <env>` to check template variables before deploying.
+- Run `boundary validate --environment <env>` to check template variables before deploying.
 
 ## Object storage (Hetzner / S3-compatible API)
 

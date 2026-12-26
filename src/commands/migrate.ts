@@ -331,7 +331,7 @@ function printRecipe(kind: string, d: MigrationDetails, warnings: string[] = [])
   }
   for (const w of warnings) console.log(chalk.yellow(`\n  Warning: ${w}`));
   if (d.otherAddresses.length > 0) {
-    console.log(chalk.yellow(`\n  Left for \`boundary-cli deploy\` afterwards: ${d.otherAddresses.join(', ')}`));
+    console.log(chalk.yellow(`\n  Left for \`boundary deploy\` afterwards: ${d.otherAddresses.join(', ')}`));
   }
   if (d.phases.includes('snapshot')) {
     console.log(chalk.gray('\n  The snapshot is kept, and billed by the provider, until `--cleanup`.'));
@@ -367,12 +367,12 @@ async function planMigration(
     throw new Error(`The plan has changes migrate can't carry out:\n  ${c.unplaced.join('\n  ')}`);
   }
   if (c.kind === 'none') {
-    throw new Error('Nothing to migrate: the plan doesn\'t resize the server or add a volume. Use `boundary-cli deploy`.');
+    throw new Error('Nothing to migrate: the plan doesn\'t resize the server or add a volume. Use `boundary deploy`.');
   }
   if (c.kind === 'replace-instance') {
     throw new Error(
       'The plan replaces the server, which migrate does not support yet. If user_data, image or SSH keys ' +
-        'force it, set compute.preserve_instance to true. Otherwise `boundary-cli deploy --allow-replace` ' +
+        'force it, set compute.preserve_instance to true. Otherwise `boundary deploy --allow-replace` ' +
         'replaces the server without moving data.'
     );
   }
@@ -548,7 +548,7 @@ async function runPhases(ctx: ServerContext<MigrateOptions>, record: MigrationRe
           console.error(chalk.red(`  start failed too: ${startErr instanceof Error ? startErr.message : String(startErr)}`))
         );
       }
-      const base = `boundary-cli migrate ${ctx.options.environment} ${ctx.options.provider}`;
+      const base = `boundary migrate ${ctx.options.environment} ${ctx.options.provider}`;
       throw new Error(`Migration ${record.id} stopped at ${phase}. Fix the cause and run \`${base} --resume\`, or undo it with \`${base} --rollback\`.`);
     }
     record.completedPhases.push(phase);
@@ -561,7 +561,7 @@ async function runPhases(ctx: ServerContext<MigrateOptions>, record: MigrationRe
 
   console.log(chalk.green.bold(`\n✅ Migration ${record.id} completed`));
   if (d.otherAddresses.length > 0) {
-    console.log(chalk.yellow(`  Run \`boundary-cli deploy ${ctx.options.environment} ${ctx.options.provider}\` to apply: ${d.otherAddresses.join(', ')}`));
+    console.log(chalk.yellow(`  Run \`boundary deploy ${ctx.options.environment} ${ctx.options.provider}\` to apply: ${d.otherAddresses.join(', ')}`));
   }
   const kept = d.phases.includes('switch') ? d.movePaths.map((p) => preMigrateName(p, record.id)) : [];
   if (kept.length > 0 || record.snapshotIds.length > 0) {
@@ -739,7 +739,7 @@ export async function runMigrate(options: MigrateOptions): Promise<void> {
 
   const project = inferProjectName();
   const key = { project, environment: options.environment, provider: options.provider };
-  console.log(chalk.blue.bold(`boundary-cli migrate: ${project} ${options.environment} on ${options.provider}`));
+  console.log(chalk.blue.bold(`boundary migrate: ${project} ${options.environment} on ${options.provider}`));
   sourceDeployCredentials(project, options.environment, options.provider);
 
   const log = MigrationRunLog.create(
@@ -777,7 +777,7 @@ export async function runMigrate(options: MigrateOptions): Promise<void> {
     if (others) {
       throw new Error(
         `A ${others.kind} run (${others.id}) is ${others.status}. Finish it with ` +
-          `\`boundary-cli ${others.kind} ${options.environment} ${options.provider} --resume\` first.`
+          `\`boundary ${others.kind} ${options.environment} ${options.provider} --resume\` first.`
       );
     }
     const migrations = all.filter((r) => MIGRATE_KINDS.has(r.kind));
@@ -818,7 +818,7 @@ export async function runMigrate(options: MigrateOptions): Promise<void> {
       return;
     }
     if (active) {
-      const base = `boundary-cli migrate ${options.environment} ${options.provider}`;
+      const base = `boundary migrate ${options.environment} ${options.provider}`;
       throw new Error(`Migration ${active.id} is ${active.status}. Run \`${base} --resume\` or \`${base} --rollback\`.`);
     }
 

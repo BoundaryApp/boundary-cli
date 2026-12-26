@@ -1,8 +1,8 @@
 # Snapshots
 
 ```bash
-boundary-cli snapshots <provider> [--json]
-boundary-cli snapshots <provider> --delete [name or id] [--confirm <name>] [--json]
+boundary snapshots <provider> [--json]
+boundary snapshots <provider> --delete [name or id] [--confirm <name>] [--json]
 ```
 
 `snapshots` lists the snapshots in a Vultr, Hetzner, DigitalOcean or Scaleway account, using the credentials from the workspace's `.env.<provider>` file or the shell. Each line shows the ID, name, creation date, size, and where the provider returns them the region, status and what the snapshot was taken of. A snapshot that a Boundary run took and still records (`migrate`, `archive`, `destroy <provider>`) also names that run.
@@ -17,8 +17,8 @@ What each provider lists:
 ## Deleting a snapshot
 
 ```bash
-boundary-cli snapshots vultr --delete
-boundary-cli snapshots hetzner --delete 123456789 --confirm boundary-destroy-builder-2-2026-12-01
+boundary snapshots vultr --delete
+boundary snapshots hetzner --delete 123456789 --confirm boundary-destroy-builder-2-2026-12-01
 ```
 
 `--delete` with no value opens the list to pick from. With a value it takes the snapshot's ID, or its name when no other snapshot has that name. After the snapshot is printed, type its name (or its ID, when the name is empty or shared) to delete it. Without a terminal, pass the same text with `--confirm`.

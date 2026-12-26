@@ -56,7 +56,7 @@ After a successful `terraform apply`:
 3. `POST` the new IP with the ownership description (if missing)
 4. `DELETE` other entries that share the same description (not foreign/untagged IPs)
 
-Mailgun failures are **non-fatal**: infra stays up; repair with `boundary-cli email sync`.
+Mailgun failures are **non-fatal**: infra stays up; repair with `boundary email sync`.
 
 ### Destroy
 
@@ -66,17 +66,17 @@ Before `terraform destroy`, if `manage_ip_allowlist` and `remove_on_destroy` are
 
 ```bash
 # Sync current deployment IP (same as post-deploy)
-boundary-cli email sync production hetzner
+boundary email sync production hetzner
 
-boundary-cli email sync production hetzner --dry-run
+boundary email sync production hetzner --dry-run
 
 # Inspect account allowlist
-boundary-cli email list
-boundary-cli email list -e production -r eu
+boundary email list
+boundary email list -e production -r eu
 
 # Remove one IP (warns if description is not this project/env tag)
-boundary-cli email remove 203.0.113.10 -e production
-boundary-cli email remove 203.0.113.10 -e production --force
+boundary email remove 203.0.113.10 -e production
+boundary email remove 203.0.113.10 -e production --force
 ```
 
 ## Safety

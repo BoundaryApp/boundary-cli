@@ -64,11 +64,11 @@ Update your `infrastructure-config.json`:
 
 ### Editing user_data on a running instance
 
-DigitalOcean replaces the instance when `user_data` changes, which means a new IP and a lost disk. Set `"preserve_instance": true` under `infrastructure.compute` to ignore changes to `user_data`, `image`, and `ssh_keys` on the existing instance; they then apply only to future rebuilds. `boundary-cli deploy` also refuses to apply any plan that replaces or destroys an instance or volume unless you pass `--allow-replace` (or type the environment name at the prompt). See [CLI_README.md](../CLI_README.md#keeping-long-lived-instances-preserve_instance).
+DigitalOcean replaces the instance when `user_data` changes, which means a new IP and a lost disk. Set `"preserve_instance": true` under `infrastructure.compute` to ignore changes to `user_data`, `image`, and `ssh_keys` on the existing instance; they then apply only to future rebuilds. `boundary deploy` also refuses to apply any plan that replaces or destroys an instance or volume unless you pass `--allow-replace` (or type the environment name at the prompt). See [CLI_README.md](../CLI_README.md#keeping-long-lived-instances-preserve_instance).
 
 ### Droplets and volumes created elsewhere
 
-A droplet and volume that another tool created can be brought into an environment with `boundary-cli import-state <environment> digitalocean -m mapping.json`, mapping `digitalocean_droplet.instance` to the droplet ID and `digitalocean_volume.volume[0]` to the volume ID. The plan after the import replaces whatever Boundary would create differently, so describe the existing resources in `infra.json`:
+A droplet and volume that another tool created can be brought into an environment with `boundary import-state <environment> digitalocean -m mapping.json`, mapping `digitalocean_droplet.instance` to the droplet ID and `digitalocean_volume.volume[0]` to the volume ID. The plan after the import replaces whatever Boundary would create differently, so describe the existing resources in `infra.json`:
 
 | Field | Default | Effect |
 |-------|---------|--------|
@@ -87,33 +87,33 @@ With `compute.preserve_instance`, the volume also ignores `initial_filesystem_ty
 
 ```bash
 # Deploy to development environment
-./boundary-cli deploy dev digitalocean
+./boundary deploy dev digitalocean
 
 # Deploy to production with dry run
-./boundary-cli deploy production digitalocean --dry-run
+./boundary deploy production digitalocean --dry-run
 
 # Deploy with custom user data script
-./boundary-cli deploy dev digitalocean --user-data custom_script
+./boundary deploy dev digitalocean --user-data custom_script
 ```
 
 ### Validate Configuration
 
 ```bash
 # Validate DigitalOcean configuration
-./boundary-cli validate --provider digitalocean
+./boundary validate --provider digitalocean
 
 # Validate with project-specific settings
-./boundary-cli validate --provider digitalocean --project myproject --environment dev
+./boundary validate --provider digitalocean --project myproject --environment dev
 ```
 
 ### Preflight Checks
 
 ```bash
 # Run comprehensive preflight checks
-./boundary-cli preflight digitalocean --project myproject --environment dev
+./boundary preflight digitalocean --project myproject --environment dev
 
 # Run with interactive credential setup
-./boundary-cli preflight digitalocean --interactive
+./boundary preflight digitalocean --interactive
 ```
 
 ## DigitalOcean Resources

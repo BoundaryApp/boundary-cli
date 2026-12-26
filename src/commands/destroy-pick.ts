@@ -1,5 +1,5 @@
 /**
- * `boundary-cli destroy <provider>`: pick an instance Boundary didn't deploy from the provider
+ * `boundary destroy <provider>`: pick an instance Boundary didn't deploy from the provider
  * account, snapshot it, and delete it through the provider's API.
  */
 import chalk from 'chalk';
@@ -104,7 +104,7 @@ export function planPickedDestroy(params: {
   const stillBilling = [
     ...(params.destroyVolumes ? [] : i.volumes.map((v) => `volume ${v.name} (${v.id}, ${formatBytes(v.bytes)})`)),
     ...i.reservedIps.map((ip) => `reserved IP ${ip}`),
-    ...(snapshotName ? [`the snapshot ${snapshotName}, until \`boundary-cli destroy ${i.provider} --cleanup\``] : []),
+    ...(snapshotName ? [`the snapshot ${snapshotName}, until \`boundary destroy ${i.provider} --cleanup\``] : []),
     ...(i.backups ? [backupNote(i.provider)] : []),
   ];
   return {
@@ -235,7 +235,7 @@ function recordNames(r: MigrationRecord, labelOrId: string): boolean {
 }
 
 function resumeCommand(provider: string, label: string): string {
-  return `boundary-cli destroy ${provider} --resume --instance ${label}`;
+  return `boundary destroy ${provider} --resume --instance ${label}`;
 }
 
 /** The typed confirmation: `--confirm` must equal `expected`; the prompt's answer is trimmed. */
@@ -356,7 +356,7 @@ async function planAndConfirm(options: PickDestroyOptions, io: DestroyIo): Promi
   if (stopped) {
     const at = (stopped.details['inProgressPhase'] as string | undefined) ?? stopped.status;
     const abandon = stoppedUntouched(stopped)
-      ? `, or keep the instance and delete the run's snapshot with \`boundary-cli destroy ${options.provider} --cleanup --instance ${chosen.label}\``
+      ? `, or keep the instance and delete the run's snapshot with \`boundary destroy ${options.provider} --cleanup --instance ${chosen.label}\``
       : '';
     throw new RunRefusal(`A destroy run of ${chosen.label} stopped (${at}). Continue it with \`${resumeCommand(options.provider, chosen.label)}\`${abandon}.`);
   }
@@ -413,7 +413,7 @@ async function runDestroyPhases(record: MigrationRecord, io: DestroyIo, client: 
   if (outcome.status !== 'completed') return outcome;
   console.log(chalk.green.bold(`\n✅ Deleted ${instanceLine(d.instance)}`));
   if (record.snapshotIds.length > 0) {
-    console.log(chalk.gray(`  Snapshot ${record.snapshotIds.join(', ')} is kept, and billed, until \`boundary-cli destroy ${record.provider} --cleanup\`.`));
+    console.log(chalk.gray(`  Snapshot ${record.snapshotIds.join(', ')} is kept, and billed, until \`boundary destroy ${record.provider} --cleanup\`.`));
   }
   return outcome;
 }

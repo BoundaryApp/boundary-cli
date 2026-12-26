@@ -21,7 +21,7 @@ const TOKENS = {
 const fx = (n: string) => JSON.parse(readFileSync(join(__dirname, 'fixtures/cost', n), 'utf8'));
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status });
 
-describe('boundary-cli cost', () => {
+describe('boundary cost', () => {
   let dir: string;
   let xdg: string;
   let prevXdg: string | undefined;

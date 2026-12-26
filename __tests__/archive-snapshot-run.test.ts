@@ -147,7 +147,7 @@ describe('snapshotRows', () => {
       rate: (s) => (s.id === 'a' ? null : rate(s)),
     });
     expect(rows.map((r) => r.snapshot.id)).toEqual(['b', 'e', 'd', 'c', 'a']);
-    expect(rows.find((r) => r.snapshot.id === 'd')!.disabled).toBe('kept by an archive of prod; use `boundary-cli archive prod --cleanup`');
+    expect(rows.find((r) => r.snapshot.id === 'd')!.disabled).toBe('kept by an archive of prod; use `boundary archive prod --cleanup`');
     expect(rows.find((r) => r.snapshot.id === 'e')!.disabled).toBe('archived as 2026-01-01-x');
     expect(rows.find((r) => r.snapshot.id === 'c')!.disabled).toBe('pending');
     expect(rows.find((r) => r.snapshot.id === 'b')!.disabled).toBeNull();

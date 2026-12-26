@@ -276,7 +276,7 @@ export class DeployManager {
   ];
   private readonly defaultWorkingDir = 'src';
   private readonly defaultEnvironment = 'dev';
-  /** The user chose to run this plan's resize through `boundary-cli migrate`; nothing was applied. */
+  /** The user chose to run this plan's resize through `boundary migrate`; nothing was applied. */
   handedToMigrate = false;
   /** initialization.files the new server's user_data waits for (files_delivery "ssh"). */
   private bootFiles: ResolvedSyncFile[] = [];
@@ -1042,7 +1042,7 @@ export class DeployManager {
     for (const r of foreign) {
       const owner = r.ownerEnvironment
         ? `environment '${r.ownerEnvironment}'`
-        : 'a record no local Terraform state manages (another machine, or created outside boundary-cli)';
+        : 'a record no local Terraform state manages (another machine, or created outside boundary)';
       console.log(color(`   • ${r.domain} → ${r.value} — ${owner}`));
     }
     console.log(
@@ -1185,7 +1185,7 @@ export class DeployManager {
         }
         if (!process.stdin.isTTY) {
           console.log(
-            chalk.yellow('   Not a terminal: leaving these records unchanged. Use `boundary-cli dns resolve-conflicts` to fix them.')
+            chalk.yellow('   Not a terminal: leaving these records unchanged. Use `boundary dns resolve-conflicts` to fix them.')
           );
           return false;
         }
@@ -1321,8 +1321,8 @@ export class DeployManager {
 
   /**
    * Warn about in-place resizes (reboot, one-way disk growth), and refuse changes that would leave
-   * data behind when `lifecycle.migrate` says where it lives: those go through `boundary-cli migrate`.
-   * Returns true when the user chose to run a resize through `boundary-cli migrate` instead.
+   * data behind when `lifecycle.migrate` says where it lives: those go through `boundary migrate`.
+   * Returns true when the user chose to run a resize through `boundary migrate` instead.
    */
   private async checkMigrationNeeds(migration: MigrationClassification, options: DeployOptions): Promise<boolean> {
     if (migration.resize) {
@@ -1343,7 +1343,7 @@ export class DeployManager {
           )
         );
       }
-      console.log(chalk.yellow(`   \`boundary-cli migrate ${options.environment} ${options.provider}\` snapshots first and stops/starts your app around it.`));
+      console.log(chalk.yellow(`   \`boundary migrate ${options.environment} ${options.provider}\` snapshots first and stops/starts your app around it.`));
       console.log('');
     }
 
@@ -1361,7 +1361,7 @@ export class DeployManager {
     if (needsMigrate) {
       throw new Error(
         `This plan is a ${migration.kind} change and lifecycle.migrate lists data to move. ` +
-          `Run \`boundary-cli migrate ${options.environment} ${options.provider}\` instead, ` +
+          `Run \`boundary migrate ${options.environment} ${options.provider}\` instead, ` +
           'or pass --allow-replace to apply it without moving data.'
       );
     }
@@ -1384,8 +1384,8 @@ export class DeployManager {
     if (!['vultr', 'hetzner', 'digitalocean', 'scaleway'].includes(options.provider)) return false;
     const what =
       migration.kind === 'resize'
-        ? 'Run this resize through `boundary-cli migrate` instead? It snapshots the server, stops the app, resizes, then starts the app and checks it.'
-        : `Add this volume through \`boundary-cli migrate\` instead? It snapshots the server${migration.resize ? ', resizes it first' : ''}, ` +
+        ? 'Run this resize through `boundary migrate` instead? It snapshots the server, stops the app, resizes, then starts the app and checks it.'
+        : `Add this volume through \`boundary migrate\` instead? It snapshots the server${migration.resize ? ', resizes it first' : ''}, ` +
           `creates, attaches and mounts the volume${moveToVolume.length > 0 ? `, and moves ${moveToVolume.join(', ')} onto it` : ''}, ` +
           'stopping and checking the app around each step that needs it.';
     const { useMigrate } = await inquirer.prompt([
@@ -1550,7 +1550,7 @@ export class DeployManager {
           chalk.yellow(
             '  ℹ️  No resource state file yet: `./terraform.tfstate` in this directory is missing.\n' +
               '     `terraform state list` reads that file (see `backend.tf` path). The JSON under `.terraform/terraform.tfstate` is only **backend metadata**, not resource instances.\n' +
-              '     To track existing cloud resources, run `boundary-cli import-state …` from the repo root; otherwise the plan will show all resources as new.'
+              '     To track existing cloud resources, run `boundary import-state …` from the repo root; otherwise the plan will show all resources as new.'
           )
         );
       }
@@ -1595,7 +1595,7 @@ export class DeployManager {
         if (deploymentId) {
           await this.updateDeploymentStatus(deploymentId, 'failed');
         }
-        throw new DeploymentCancelledError('Handed to boundary-cli migrate');
+        throw new DeploymentCancelledError('Handed to boundary migrate');
       }
 
       if (options.dryRun) {
@@ -1830,7 +1830,7 @@ export class DeployManager {
       console.log(
         chalk.yellow(
           `  ⚠️  ${publicIp} isn't waiting for files (this apply didn't create it); nothing pushed. ` +
-            `To update files on it, run: boundary-cli sync-files ${options.environment} ${options.provider}`
+            `To update files on it, run: boundary sync-files ${options.environment} ${options.provider}`
         )
       );
     }
@@ -1984,7 +1984,7 @@ export class DeployManager {
   }
 
   /**
-   * Non-fatal Mailgun allowlist sync. Failures are logged; use `boundary-cli email sync` to repair.
+   * Non-fatal Mailgun allowlist sync. Failures are logged; use `boundary email sync` to repair.
    */
   private async syncEmailAllowlist(
     options: DeployOptions,
@@ -2014,7 +2014,7 @@ export class DeployManager {
       );
       console.log(
         chalk.yellow(
-          '   Repair with: boundary-cli email sync <environment> [provider]'
+          '   Repair with: boundary email sync <environment> [provider]'
         )
       );
       logger.warn('Mailgun allowlist sync failed', { error: message });

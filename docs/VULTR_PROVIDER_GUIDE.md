@@ -34,10 +34,10 @@ cloudflare_zone_id=your_cloudflare_zone_id_here
 
 ```bash
 # Deploy to Vultr in development environment
-./boundary-cli deploy dev vultr
+./boundary deploy dev vultr
 
 # Deploy to Vultr in production
-./boundary-cli deploy production vultr
+./boundary deploy production vultr
 ```
 
 ### Manual SSH Access
@@ -50,7 +50,7 @@ ssh <sudo_username>@your_instance_ip
 
 ### Resource Mapping
 
-boundary-cli picks the smallest regular cloud compute plan with at least `compute.vcpus` and `compute.ram_gb`:
+boundary picks the smallest regular cloud compute plan with at least `compute.vcpus` and `compute.ram_gb`:
 
 | vCPUs | RAM (GB) | Vultr Plan |
 |-------|----------|------------|
@@ -98,7 +98,7 @@ Changing `block_type` on an existing volume replaces it: Terraform destroys the 
 
 ### Editing user_data on a running instance
 
-Vultr replaces the instance when `user_data` changes, which means a new IP and a lost disk. Set `"preserve_instance": true` under `infrastructure.compute` to ignore changes to `user_data`, `os_id`, and `ssh_key_ids` on the existing instance; they then apply only to future rebuilds. `boundary-cli deploy` also refuses to apply any plan that replaces or destroys an instance or volume unless you pass `--allow-replace` (or type the environment name at the prompt). See [CLI_README.md](../CLI_README.md#keeping-long-lived-instances-preserve_instance).
+Vultr replaces the instance when `user_data` changes, which means a new IP and a lost disk. Set `"preserve_instance": true` under `infrastructure.compute` to ignore changes to `user_data`, `os_id`, and `ssh_key_ids` on the existing instance; they then apply only to future rebuilds. `boundary deploy` also refuses to apply any plan that replaces or destroys an instance or volume unless you pass `--allow-replace` (or type the environment name at the prompt). See [CLI_README.md](../CLI_README.md#keeping-long-lived-instances-preserve_instance).
 
 ## Troubleshooting
 

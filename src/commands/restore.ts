@@ -112,7 +112,7 @@ export function restoreSource(
   if (opts.from) {
     const m = /^([^/\s]+)\/([^/\s]+)$/.exec(opts.from);
     if (!m) throw new RunRefusal(`--from takes project/environment, for example tidepool/api; got ${opts.from}.`);
-    if (!opts.archive) throw new RunRefusal('--from needs --archive <id> to name the archive; `boundary-cli archive <environment> --list` in that workspace lists them.');
+    if (!opts.archive) throw new RunRefusal('--from needs --archive <id> to name the archive; `boundary archive <environment> --list` in that workspace lists them.');
     return { project: m[1]!, environment: m[2]!, archiveId: opts.archive, crossEnvironment: m[1] !== key.project || m[2] !== key.environment };
   }
   const archived = archivedFrom(records) ?? hostArchivedFrom(envRecords);
@@ -378,7 +378,7 @@ async function runPhases(
     run: (phase) => runPhase(ctx, store, record, phase, events),
     span: (phase, fn) => ctx.log.span(phase, fn),
     save: () => saveMigration(record),
-    resumeCommand: `boundary-cli restore ${ctx.options.environment} ${ctx.options.provider} --resume`,
+    resumeCommand: `boundary restore ${ctx.options.environment} ${ctx.options.provider} --resume`,
   });
   if (outcome.status !== 'completed') return outcome;
   console.log(chalk.green.bold(`\n✅ Restored ${ctx.options.environment} from ${d.archiveId} on ${ctx.host}`));
@@ -435,7 +435,7 @@ export async function runRestore(options: RestoreOptions): Promise<RunOutcome> {
   const mode = options.resume ? 'resume' : options.dryRun ? 'dry-run' : 'run';
   const project = inferProjectName();
   const key = { project, environment: options.environment, provider: options.provider };
-  console.log(chalk.blue.bold(`boundary-cli restore: ${project} ${options.environment} on ${options.provider}`));
+  console.log(chalk.blue.bold(`boundary restore: ${project} ${options.environment} on ${options.provider}`));
   sourceDeployCredentials(project, options.environment, options.provider);
 
   const log = MigrationRunLog.create(getBoundaryLogsDir(), `${options.environment}-${options.provider}-restore-${mode}`, secretValues(process.env));
@@ -502,7 +502,7 @@ export async function runRestore(options: RestoreOptions): Promise<RunOutcome> {
     }
     if (active) {
       const cmd = active.kind === 'archive' || active.kind === 'restore' ? active.kind : 'migrate';
-      throw new Error(`A ${active.kind} run (${active.id}) is ${active.status}. Finish it with \`boundary-cli ${cmd} ${options.environment} ${options.provider} --resume\` first.`);
+      throw new Error(`A ${active.kind} run (${active.id}) is ${active.status}. Finish it with \`boundary ${cmd} ${options.environment} ${options.provider} --resume\` first.`);
     }
 
     const checked = await preflight(ctx, store, records, await listEnvironmentMigrations(project, options.environment));

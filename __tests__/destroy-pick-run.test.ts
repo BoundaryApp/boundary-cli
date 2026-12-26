@@ -183,15 +183,15 @@ describe('runPickDestroy', () => {
     const io = fakeIo({ terraformMentions: async () => ['prod/vultr'] });
     const r = await runPickDestroy(opts(), io);
     expect(r.status).toBe('refused');
-    expect(r.message).toContain('use boundary-cli destroy prod vultr');
+    expect(r.message).toContain('use boundary destroy prod vultr');
   });
 
   it('refuses a new run of an instance with a failed destroy run and prints the resume command', async () => {
     const io = fakeIo({ existing: [failedRecord()] });
     const r = await runPickDestroy(opts(), io);
     expect(r.status).toBe('refused');
-    expect(r.message).toContain('boundary-cli destroy vultr --resume --instance builder-2');
-    expect(r.message).toContain('boundary-cli destroy vultr --cleanup --instance builder-2');
+    expect(r.message).toContain('boundary destroy vultr --resume --instance builder-2');
+    expect(r.message).toContain('boundary destroy vultr --cleanup --instance builder-2');
     expect(io.calls).not.toContain('snapshot');
   });
 
