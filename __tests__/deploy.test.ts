@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach, vi } from 'vitest';
 import fs from 'fs-extra';
 import path from 'path';
 import { tmpdir } from 'os';
@@ -126,18 +126,32 @@ describe('Deploy CLI Integration', () => {
   });
 
   describe('Infrastructure Requirements', () => {
-    it('should pass prerequisites when root config exists', async () => {
-      await expect(deployManager['checkPrerequisites']()).resolves.not.toThrow();
+    let binDir: string;
+
+    // A PATH holding only binDir, so the result doesn't depend on what this machine has installed.
+    beforeEach(async () => {
+      binDir = await fs.mkdtemp(path.join(tmpdir(), 'boundary-deploy-bin-'));
+      vi.stubEnv('PATH', binDir);
     });
 
-    it('should validate terraform installation', async () => {
-      const { exec } = await import('child_process');
-      const { promisify } = await import('util');
-      const execAsync = promisify(exec);
+    afterEach(async () => {
+      vi.unstubAllEnvs();
+      await fs.remove(binDir);
+    });
 
-      const { stdout } = await execAsync('terraform version -json');
-      const version = JSON.parse(stdout);
-      expect(version).toHaveProperty('terraform_version');
+    it('should pass prerequisites when terraform and the root config exist', async () => {
+      await fs.writeFile(
+        path.join(binDir, 'terraform'),
+        '#!/bin/sh\necho \'{"terraform_version":"1.9.0"}\'\n',
+        { mode: 0o755 }
+      );
+      await expect(deployManager['checkPrerequisites']()).resolves.toBeUndefined();
+    });
+
+    it('should reject when terraform is not installed', async () => {
+      await expect(deployManager['checkPrerequisites']()).rejects.toThrow(
+        'Terraform is not installed'
+      );
     });
   });
 
