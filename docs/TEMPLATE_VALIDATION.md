@@ -19,10 +19,10 @@ Template validation is automatically included in preflight checks:
 
 ```bash
 # Run preflight checks including template validation
-./boundary preflight vultr -p example.com -e production
+./boundary-cli preflight vultr -p example.com -e production
 
 # With verbose output to see all variable sources
-./boundary preflight vultr -p example.com -e production --verbose
+./boundary-cli preflight vultr -p example.com -e production --verbose
 ```
 
 ### Deployment Validation
@@ -31,7 +31,7 @@ Template validation runs automatically during deployment:
 
 ```bash
 # Deploy with automatic template validation
-./boundary deploy production vultr
+./boundary-cli deploy production vultr
 
 # If validation fails, deployment will stop with clear error messages
 ```
@@ -42,10 +42,10 @@ You can also run template validation independently:
 
 ```bash
 # Validate template variables for a specific project
-./boundary validate -p example.com -e production --provider vultr
+./boundary-cli validate -p example.com -e production --provider vultr
 
 # Validate with custom user data script
-./boundary validate -p example.com -e production --user-data custom_script
+./boundary-cli validate -p example.com -e production --user-data custom_script
 ```
 
 ## Variable Sources
@@ -227,10 +227,10 @@ Always run validation before deployment:
 
 ```bash
 # Quick validation
-./boundary validate -p myproject -e production
+./boundary-cli validate -p myproject -e production
 
 # Full preflight check
-./boundary preflight vultr -p myproject -e production
+./boundary-cli preflight vultr -p myproject -e production
 ```
 
 ### 4. Use Descriptive Variable Names

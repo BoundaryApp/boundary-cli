@@ -46,7 +46,7 @@ export interface UserDataInitOptions {
   infraHints?: boolean;
 }
 
-/** Build the `initialization.user_data` spec that `user-data init` (and `boundary init`) writes. */
+/** Build the `initialization.user_data` spec that `user-data init` (and `boundary-cli init`) writes. */
 export async function buildUserDataInitSpec(
   workspace: string,
   options: UserDataInitOptions
@@ -104,7 +104,7 @@ export interface UserDataGenerateOptions {
   out?: string;
 }
 
-/** Assemble and write user_data.tftpl; shared by `user-data generate` and `boundary init`. */
+/** Assemble and write user_data.tftpl; shared by `user-data generate` and `boundary-cli init`. */
 export async function generateUserDataTftpl(
   workspace: string,
   options: UserDataGenerateOptions
@@ -210,7 +210,7 @@ export function userDataCommand(program: Command) {
           )
         );
         console.log(chalk.gray(`   Modules: ${spec.modules.join(', ')}`));
-        console.log(chalk.gray('   Next: boundary user-data generate'));
+        console.log(chalk.gray('   Next: boundary-cli user-data generate'));
       } catch (error) {
         console.error(chalk.red('❌ user-data init failed:'), error);
         process.exit(1);

@@ -12,7 +12,7 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-BOUNDARY="$REPO/boundary"
+BOUNDARY="$REPO/boundary-cli"
 ENVIRONMENT=e2e
 PROVIDER=vultr
 
@@ -123,7 +123,7 @@ boundary_in() {
   STEP=$((STEP + 1))
   LAST_LOG="$LOGS/$(printf '%02d' "$STEP")-$name.log"
   echo
-  echo "=== [$name] boundary $* (in $ws)"
+  echo "=== [$name] boundary-cli $* (in $ws)"
   (cd "$WORK/$ws" && "$BOUNDARY" "$@" </dev/null) >"$LAST_LOG" 2>&1
   LAST_STATUS=$?
   # Strip colour codes so patterns match.

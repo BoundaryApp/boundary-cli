@@ -17,7 +17,7 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-BOUNDARY="$REPO/boundary"
+BOUNDARY="$REPO/boundary-cli"
 ENVIRONMENT=e2e
 
 PROVIDER=""
@@ -164,7 +164,7 @@ boundary_run() {
   STEP=$((STEP + 1))
   LAST_LOG="$LOGS/$(printf '%02d' "$STEP")-$name.log"
   echo
-  echo "=== [$name] boundary $*"
+  echo "=== [$name] boundary-cli $*"
   (cd "$WS" && "$BOUNDARY" "$@" </dev/null) >"$LAST_LOG" 2>&1
   LAST_STATUS=$?
   sed -i.bak $'s/\x1b\\[[0-9;]*m//g' "$LAST_LOG" && rm -f "${LAST_LOG:?}.bak"
@@ -298,7 +298,7 @@ COST_JSON="$WORK/cost.json"
 STEP=$((STEP + 1))
 LAST_LOG="$LOGS/$(printf '%02d' "$STEP")-cost.log"
 echo
-echo "=== [cost] boundary cost --json --refresh --env $ENVIRONMENT"
+echo "=== [cost] boundary-cli cost --json --refresh --env $ENVIRONMENT"
 (cd "$WS" && "$BOUNDARY" cost --json --refresh --env "$ENVIRONMENT" </dev/null) >"$COST_JSON" 2>"$LAST_LOG"
 LAST_STATUS=$?
 echo "    exit $LAST_STATUS, report: ${COST_JSON#"$REPO"/}"

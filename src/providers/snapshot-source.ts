@@ -1,5 +1,5 @@
 /**
- * Booting a server from a provider snapshot so `boundary archive <provider> --snapshot` can archive
+ * Booting a server from a provider snapshot so `boundary-cli archive <provider> --snapshot` can archive
  * it. The client creates the temporary server, an SSH key and an outbound-blocking firewall, and
  * lists what a crashed run left behind by the `boundary-snapshot-` name prefix.
  */

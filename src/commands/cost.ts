@@ -84,7 +84,7 @@ export function renderCostTable(report: CostReport, opts: { detail?: boolean } =
 }
 
 /**
- * True for `boundary cost ... --json`. Routes logs to stderr when it is, so index.ts can call
+ * True for `boundary-cli cost ... --json`. Routes logs to stderr when it is, so index.ts can call
  * this before DB init and the preAction hook log at info level, which run before the action.
  */
 export function quietForCostJson(argv: string[]): boolean {

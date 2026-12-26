@@ -269,7 +269,7 @@ describe('buildTopologyReport', () => {
   });
 });
 
-describe('boundary projects --json', () => {
+describe('boundary-cli projects --json', () => {
   let out: string[];
   let err: string[];
   let exit: ReturnType<typeof vi.spyOn>;

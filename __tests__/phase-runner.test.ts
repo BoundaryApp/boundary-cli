@@ -64,7 +64,7 @@ function setup(rec: MigrationRecord, secrets: string[] = []) {
   return { log, ev, rec, save: vi.fn(async () => {}) };
 }
 
-const base = { mode: 'run' as const, logDir: '/logs/run', ids: { archiveId: '2026-12-04-ab12cd34' }, resumeCommand: 'boundary archive production hetzner --resume' };
+const base = { mode: 'run' as const, logDir: '/logs/run', ids: { archiveId: '2026-12-04-ab12cd34' }, resumeCommand: 'boundary-cli archive production hetzner --resume' };
 
 describe('runPhaseList', () => {
   it('runs every phase and reports a completed run', async () => {

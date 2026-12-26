@@ -45,7 +45,7 @@ export async function runSyncFiles(options: {
   /** `--break-lock`: remove a leftover update lock first. */
   breakLock?: boolean | undefined;
   /**
-   * Set when `boundary update` runs this as a step: it already holds the server lock and has
+   * Set when `boundary-cli update` runs this as a step: it already holds the server lock and has
    * read the registry, so the connection is reused and no lock is taken.
    */
   session?: { host: string; user: string; others: HostProjectEntry[] } | undefined;

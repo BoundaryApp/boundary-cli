@@ -16,7 +16,7 @@ The DNS management system provides:
 
 ### Domain ownership between environments
 
-Before planning, `boundary deploy` refuses to claim a domain that another deployment already serves. Without this check, a staging deploy that inherits production's `domains` makes Terraform add a **second** A record for the production hostname, and Cloudflare then splits traffic between the two servers.
+Before planning, `boundary-cli deploy` refuses to claim a domain that another deployment already serves. Without this check, a staging deploy that inherits production's `domains` makes Terraform add a **second** A record for the production hostname, and Cloudflare then splits traffic between the two servers.
 
 For every domain in the resolved `networking.domains`, the deploy checks:
 
@@ -34,7 +34,7 @@ To share a domain on purpose, for example during a migration, pass `--allow-shar
 
 The live check needs Cloudflare credentials. If it can't run, a real deploy stops; on `--dry-run` it only warns, and `--generate-only` skips it.
 
-`boundary dns update` and `resolve-conflicts` apply the same protection to manual changes. See [DNS_MANAGEMENT_CLI.md](./DNS_MANAGEMENT_CLI.md#safety).
+`boundary-cli dns update` and `resolve-conflicts` apply the same protection to manual changes. See [DNS_MANAGEMENT_CLI.md](./DNS_MANAGEMENT_CLI.md#safety).
 
 ### 1. Pre-Deployment DNS Check
 
@@ -75,23 +75,23 @@ DNS management is automatically integrated into the deployment process:
 
 ```bash
 # Standard deployment with DNS checks
-boundary deploy dev hetzner
+boundary-cli deploy dev hetzner
 
 # Skip DNS checks if not needed
-boundary deploy dev hetzner --skip-dns-checks
+boundary-cli deploy dev hetzner --skip-dns-checks
 
 # Skip post-flight monitoring but keep DNS updates
-boundary deploy dev hetzner --skip-postflight
+boundary-cli deploy dev hetzner --skip-postflight
 ```
 
 ### Manual DNS Management
 
-For standalone DNS operations, use `boundary dns`. It refuses to change records that another environment's Terraform state manages, and asks for confirmation before changing anything. See [DNS_MANAGEMENT_CLI.md](./DNS_MANAGEMENT_CLI.md).
+For standalone DNS operations, use `boundary-cli dns`. It refuses to change records that another environment's Terraform state manages, and asks for confirmation before changing anything. See [DNS_MANAGEMENT_CLI.md](./DNS_MANAGEMENT_CLI.md).
 
 ```bash
-boundary dns check --provider cloudflare --domains example.com,app.example.com
-boundary dns update --provider cloudflare --domains example.com --ip 203.0.113.10
-boundary dns resolve-conflicts --provider cloudflare --domains example.com \
+boundary-cli dns check --provider cloudflare --domains example.com,app.example.com
+boundary-cli dns update --provider cloudflare --domains example.com --ip 203.0.113.10
+boundary-cli dns resolve-conflicts --provider cloudflare --domains example.com \
   --new-ip 203.0.113.10 --strategy keep_first -e dev
 ```
 
@@ -106,7 +106,7 @@ boundary dns resolve-conflicts --provider cloudflare --domains example.com \
 **Example:**
 ```bash
 # Check Cloudflare DNS records
-boundary dns check --provider cloudflare --zone-id a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6 --domains example.com
+boundary-cli dns check --provider cloudflare --zone-id a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6 --domains example.com
 ```
 
 ### AWS Route53
@@ -118,7 +118,7 @@ boundary dns check --provider cloudflare --zone-id a1b2c3d4e5f6g7h8i9j0k1l2m3n4o
 **Example:**
 ```bash
 # Check Route53 DNS records
-boundary dns check --provider route53 --hosted-zone-id Z1234567890ABC --domains example.com
+boundary-cli dns check --provider route53 --hosted-zone-id Z1234567890ABC --domains example.com
 ```
 
 ### Coming Soon
@@ -334,7 +334,7 @@ done
 
 ## Command Reference
 
-See [DNS_MANAGEMENT_CLI.md](./DNS_MANAGEMENT_CLI.md) for every `boundary dns` subcommand and option.
+See [DNS_MANAGEMENT_CLI.md](./DNS_MANAGEMENT_CLI.md) for every `boundary-cli dns` subcommand and option.
 
 ## Examples
 
@@ -342,17 +342,17 @@ See [DNS_MANAGEMENT_CLI.md](./DNS_MANAGEMENT_CLI.md) for every `boundary dns` su
 
 ```bash
 # DNS ownership and conflict checks run automatically before the plan
-boundary deploy production hetzner
+boundary-cli deploy production hetzner
 ```
 
 ### Manual DNS Management Workflow
 
 ```bash
 # 1. Check current DNS state (shows which environment manages each record)
-boundary dns check --provider cloudflare --domains example.com
+boundary-cli dns check --provider cloudflare --domains example.com
 
 # 2. Resolve conflicts if found (prints the planned changes and asks to confirm)
-boundary dns resolve-conflicts --provider cloudflare --domains example.com \
+boundary-cli dns resolve-conflicts --provider cloudflare --domains example.com \
   --new-ip 203.0.113.10 --strategy keep_first
 
 # 3. Verify changes

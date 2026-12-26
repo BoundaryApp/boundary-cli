@@ -57,15 +57,15 @@ my-project/
 
 ```bash
 cd my-project
-boundary deploy <environment> [provider]
-boundary destroy <environment> [provider]
-boundary import-state <environment> [provider]
-boundary status
-boundary projects
+boundary-cli deploy <environment> [provider]
+boundary-cli destroy <environment> [provider]
+boundary-cli import-state <environment> [provider]
+boundary-cli status
+boundary-cli projects
 
 # Or from elsewhere:
-boundary --workspace-root /path/to/my-project deploy dev hetzner --generate-only
-# equivalent: BOUNDARY_WORKSPACE_ROOT=/path/to/my-project boundary deploy dev hetzner
+boundary-cli --workspace-root /path/to/my-project deploy dev hetzner --generate-only
+# equivalent: BOUNDARY_WORKSPACE_ROOT=/path/to/my-project boundary-cli deploy dev hetzner
 ```
 
 Storage (SQLite DB, logs, and Terraform working dirs) lives under `.boundary/`. The old monorepo `projects/` and `.deployments/` layouts are **not** supported.
@@ -88,7 +88,7 @@ Objects are deep-merged (override wins). Arrays are replaced wholesale. To avoid
 1. Create a new directory (name = project basename).
 2. Copy the chosen env’s `infrastructure-config.json` → root `infra.json` (or keep env-specific diffs as `infra.<env>.json`).
 3. Copy `user_data.tftpl` and `.env` / `.env.<provider>` to the new root.
-4. Re-generate with `boundary deploy <env> <provider> --generate-only`, or recover state with `boundary import-state …`.
+4. Re-generate with `boundary-cli deploy <env> <provider> --generate-only`, or recover state with `boundary-cli import-state …`.
 5. Do not expect the CLI to read nested `projects/` paths.
 
 ## Installation
@@ -100,7 +100,7 @@ Objects are deep-merged (override wins). Arrays are replaced wholesale. To avoid
 ```bash
 npm install
 npm run build    # dist/ + SQL migrations + versions.tf; rewrites ESM .js imports
-./boundary --help
+./boundary-cli --help
 # or: npx tsx src/index.ts --help
 ```
 
@@ -110,23 +110,23 @@ npm run build    # dist/ + SQL migrations + versions.tf; rewrites ESM .js import
 npm pack
 cd /path/to/my-project
 npm install /path/to/boundary-cli-0.0.1.tgz
-npx boundary --help
+npx boundary-cli --help
 ```
 
-`better-sqlite3` is a native addon, built for one Node version at a time. boundary keeps a copy per Node version under `node_modules/.cache/boundary-cli/better-sqlite3/`, so switching Node versions (nvm, Homebrew) needs no `npm rebuild`. The first run on a new Node version downloads a prebuilt binary or compiles one.
+`better-sqlite3` is a native addon, built for one Node version at a time. boundary-cli keeps a copy per Node version under `node_modules/.cache/boundary-cli/better-sqlite3/`, so switching Node versions (nvm, Homebrew) needs no `npm rebuild`. The first run on a new Node version downloads a prebuilt binary or compiles one.
 
 Published `files` include `dist/`, root `versions.tf`, and the READMEs. Migrations ship inside `dist/db/migrations/`.
 
 ## Usage
 
-### `boundary import-state` (Terraform recovery)
+### `boundary-cli import-state` (Terraform recovery)
 
 When local `terraform.tfstate` is missing, import existing resources using the same credentials as deploy:
 
 ```bash
-boundary import-state <environment> [provider] --discover [--dry-run] [--save-db]
-boundary import-state <environment> [provider] --discover-only [-m partial.json] [--save-db]
-boundary import-state <environment> [provider] --from-db
+boundary-cli import-state <environment> [provider] --discover [--dry-run] [--save-db]
+boundary-cli import-state <environment> [provider] --discover-only [-m partial.json] [--save-db]
+boundary-cli import-state <environment> [provider] --from-db
 ```
 
 - **`--discover`**: Provider + Cloudflare APIs as applicable (`TF_VAR_hcloud_token`, `TF_VAR_cloudflare_api_token`, `TF_VAR_cloudflare_zone_id`, …).
@@ -136,71 +136,71 @@ boundary import-state <environment> [provider] --from-db
 - Addresses **already in local state** are **skipped** so a partial import can be resumed.
 - If the **remote object does not exist**, that import is **skipped** with a warning unless **`--strict-imports`** is set.
 
-### `boundary repair` (DB vs `.boundary/` / state)
+### `boundary-cli repair` (DB vs `.boundary/` / state)
 
 Detect drift for deployments stored in SQLite versus generated Terraform and local state; optionally regenerate, `terraform init`, and import (same discovery model as `import-state`).
 
 ```bash
-boundary repair [--environment <name>] [--provider <provider>]
-boundary repair --apply [--steps generate,init,import] [--save-db]
+boundary-cli repair [--environment <name>] [--provider <provider>]
+boundary-cli repair --apply [--steps generate,init,import] [--save-db]
 ```
 
 - **Without `--apply`**: prints a table of drift only (dry run).
 - **With `--apply`**: runs `generate` (deploy `--generate-only`), `init`, and/or `import` per `--steps`.
 - Full details: [docs/REPAIR_COMMAND.md](docs/REPAIR_COMMAND.md).
 
-### `boundary user-data` (scaffold `user_data.tftpl`)
+### `boundary-cli user-data` (scaffold `user_data.tftpl`)
 
 Assemble an opinionated `user_data.tftpl` from catalog modules. The module list lives in `infrastructure.initialization.user_data` inside `infra.json` (scaffold-time only; deploy does not regenerate):
 
 ```bash
-boundary user-data list
-boundary user-data init --preset node-host
-boundary user-data generate
-boundary user-data diff
+boundary-cli user-data list
+boundary-cli user-data init --preset node-host
+boundary-cli user-data generate
+boundary-cli user-data diff
 ```
 
-See [docs/USER_DATA_MODULES.md](docs/USER_DATA_MODULES.md) (includes `initialization.files` for embedding local files into user_data at deploy, and `boundary sync-files` to push updates to a running VPS). For app refresh recipes (`git pull`, compose restart, etc.), see [docs/UPDATE_COMMAND.md](docs/UPDATE_COMMAND.md) (`boundary update`).
+See [docs/USER_DATA_MODULES.md](docs/USER_DATA_MODULES.md) (includes `initialization.files` for embedding local files into user_data at deploy, and `boundary-cli sync-files` to push updates to a running VPS). For app refresh recipes (`git pull`, compose restart, etc.), see [docs/UPDATE_COMMAND.md](docs/UPDATE_COMMAND.md) (`boundary-cli update`).
 
 ### Common commands
 
 ```bash
-boundary deploy <environment> [provider] [--generate-only] [--dry-run] [--force] [--allow-replace] [--allow-shared-domains]
-boundary destroy <environment> [provider] [--force]
-boundary destroy <provider> [--pick] [--instance <label or id>] [--skip-snapshot] [--snapshot-timeout <minutes>] [--destroy-volumes] [--confirm <label>] [--dry-run] [--json] [--resume] [--cleanup]
-boundary sync-files <environment> [provider] [--dry-run] [--user <name>] [--identity <path>] [--host <address>] [--break-lock]
-boundary update <environment> [provider] [--dry-run] [--user <name>] [--identity <path>] [--host <address>] [--break-lock]
-boundary email sync <environment> [provider] [--dry-run]
-boundary email list [-e <environment>] [-r us|eu]
-boundary email remove <ip> [-e <environment>] [--force]
-boundary status
-boundary projects
-boundary user-data init|generate|list|diff
-boundary validate [--provider <provider>] [--environment <env>]
-boundary preflight <provider> [--environment <env>]
+boundary-cli deploy <environment> [provider] [--generate-only] [--dry-run] [--force] [--allow-replace] [--allow-shared-domains]
+boundary-cli destroy <environment> [provider] [--force]
+boundary-cli destroy <provider> [--pick] [--instance <label or id>] [--skip-snapshot] [--snapshot-timeout <minutes>] [--destroy-volumes] [--confirm <label>] [--dry-run] [--json] [--resume] [--cleanup]
+boundary-cli sync-files <environment> [provider] [--dry-run] [--user <name>] [--identity <path>] [--host <address>] [--break-lock]
+boundary-cli update <environment> [provider] [--dry-run] [--user <name>] [--identity <path>] [--host <address>] [--break-lock]
+boundary-cli email sync <environment> [provider] [--dry-run]
+boundary-cli email list [-e <environment>] [-r us|eu]
+boundary-cli email remove <ip> [-e <environment>] [--force]
+boundary-cli status
+boundary-cli projects
+boundary-cli user-data init|generate|list|diff
+boundary-cli validate [--provider <provider>] [--environment <env>]
+boundary-cli preflight <provider> [--environment <env>]
 ```
 
 Makefile (from this repo): `make deploy ENV=dev PROVIDER=hetzner`, optional `WORKSPACE=` / `EXTRA=`.
 
-### `boundary update` (app refresh on a running VPS)
+### `boundary-cli update` (app refresh on a running VPS)
 
 Runs `infrastructure.lifecycle.update` over SSH: optional `sync-files` builtin, ephemeral local script upload/run/cleanup, short remote `run` steps, `local` steps on your machine (with `BOUNDARY_HOST`/`BOUNDARY_USER`/`BOUNDARY_SSH` set), and a `ship-image` builtin that builds a Docker image locally and loads it on servers too small to build. Does **not** apply Terraform.
 
 ```bash
-boundary update production vultr
-boundary update production hetzner --dry-run
+boundary-cli update production vultr
+boundary-cli update production hetzner --dry-run
 ```
 
 Full details: [docs/UPDATE_COMMAND.md](docs/UPDATE_COMMAND.md). To run a project on another project's server with `attach_to`, see [docs/SHARED_HOSTS.md](docs/SHARED_HOSTS.md).
 
-### `boundary email` (Mailgun IP allowlist)
+### `boundary-cli email` (Mailgun IP allowlist)
 
 When `infrastructure.email.provider` is `mailgun` and `options.manage_ip_allowlist` is true, deploy/destroy sync the VPS public IP with Mailgun’s allowlist. Use these commands for repair:
 
 ```bash
-boundary email sync production hetzner
-boundary email list
-boundary email remove 203.0.113.10 -e production
+boundary-cli email sync production hetzner
+boundary-cli email list
+boundary-cli email remove 203.0.113.10 -e production
 ```
 
 Full details: [docs/EMAIL_MAILGUN.md](docs/EMAIL_MAILGUN.md).
@@ -256,13 +256,13 @@ Every command names the project after the workspace directory unless infra.json 
 
 The name is used for server and volume labels (`<project>-<environment>`), Terraform's `project_name`, `{{project}}` placeholders and the project records in `.boundary/boundary.db`. It must be 1-63 letters, digits, `.`, `_` or `-`, starting with a letter or digit. Set it in the base file only; `infra.<env>.json` cannot change it.
 
-**Warning:** setting or changing `project` on a deployed workspace renames its resources on the next deploy, and a rename can force Terraform to replace a resource. An object storage bucket named after the project (no `bucket` set) is always replaced, and a user_data template that uses `{{project}}` changes, which replaces the instance unless `preserve_instance` is set. Run `boundary deploy <env> <provider> --dry-run` first: it shows planned instance and volume replacements (see below), but it does not flag buckets.
+**Warning:** setting or changing `project` on a deployed workspace renames its resources on the next deploy, and a rename can force Terraform to replace a resource. An object storage bucket named after the project (no `bucket` set) is always replaced, and a user_data template that uses `{{project}}` changes, which replaces the instance unless `preserve_instance` is set. Run `boundary-cli deploy <env> <provider> --dry-run` first: it shows planned instance and volume replacements (see below), but it does not flag buckets.
 
 ### Keeping long-lived instances (`preserve_instance`)
 
 `user_data` only runs when an instance is first created, but Vultr, DigitalOcean, and Hetzner all **replace** the instance when `user_data` changes. Replacing an instance gives it a new IP and wipes its disk. Set `"preserve_instance": true` under `infrastructure.compute` to add a Terraform `lifecycle { ignore_changes = [...] }` for `user_data`, the OS image, and SSH keys on the compute instance. Edits to the user_data template then apply only to future rebuilds. (The older `ignore_import_drift` flag has the same effect.)
 
-`boundary deploy` also inspects every plan. If it would replace or destroy a compute instance or block volume, it prints which attributes force the replacement and does not apply unless you either:
+`boundary-cli deploy` also inspects every plan. If it would replace or destroy a compute instance or block volume, it prints which attributes force the replacement and does not apply unless you either:
 
 - pass `--allow-replace`, or
 - type the environment name at the prompt (interactive runs only).
@@ -283,7 +283,7 @@ The name is used for server and volume labels (`<project>-<environment>`), Terra
 ```bash
 cp env.hetzner.example .env.hetzner
 # edit tokens + SSH-related values, then:
-boundary deploy dev hetzner
+boundary-cli deploy dev hetzner
 ```
 
 **Experimental:** OCI — see [docs/experimental/](docs/experimental/). The CLI warns but still runs.

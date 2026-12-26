@@ -248,9 +248,9 @@ export class ProjectsManager {
     }
 
     console.log(chalk.magenta.bold('\n🚀 Deployment Examples:'));
-    console.log(chalk.gray(`  boundary deploy ${projectInfo.name} vultr dev`));
-    console.log(chalk.gray(`  boundary preflight vultr -e dev`));
-    console.log(chalk.gray(`  boundary status -e dev`));
+    console.log(chalk.gray(`  boundary-cli deploy ${projectInfo.name} vultr dev`));
+    console.log(chalk.gray(`  boundary-cli preflight vultr -e dev`));
+    console.log(chalk.gray(`  boundary-cli status -e dev`));
 
     await this.storeProjectInDatabase(projectInfo.name, projectInfo);
   }

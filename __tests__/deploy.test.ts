@@ -157,7 +157,7 @@ describe('Deploy CLI Integration', () => {
 
   describe('Wrapper Script Validation', () => {
     it('should verify boundary wrapper script exists and is executable', () => {
-      const wrapperPath = path.resolve(__dirname, '../boundary');
+      const wrapperPath = path.resolve(__dirname, '../boundary-cli');
       expect(fs.existsSync(wrapperPath)).toBe(true);
 
       const stats = fs.statSync(wrapperPath);
@@ -165,7 +165,7 @@ describe('Deploy CLI Integration', () => {
     });
 
     it('should verify wrapper script points to correct index.ts location', () => {
-      const wrapperContent = fs.readFileSync(path.resolve(__dirname, '../boundary'), 'utf-8');
+      const wrapperContent = fs.readFileSync(path.resolve(__dirname, '../boundary-cli'), 'utf-8');
       expect(wrapperContent).toContain('npx tsx "$TS_CLI_DIR/index.ts"');
       expect(wrapperContent).toContain('TS_CLI_DIR="$SCRIPT_DIR/src"');
     });

@@ -1,6 +1,6 @@
 # Migrate command
 
-`boundary migrate` takes a running deployment to the infrastructure `infra.json` now describes, and moves data where that needs it. Edit `infra.json` to the target state, then run it. Two kinds of change are supported, on Vultr, Hetzner, DigitalOcean and Scaleway:
+`boundary-cli migrate` takes a running deployment to the infrastructure `infra.json` now describes, and moves data where that needs it. Edit `infra.json` to the target state, then run it. Two kinds of change are supported, on Vultr, Hetzner, DigitalOcean and Scaleway:
 
 - **Resize in place.** `compute.vcpus` / `compute.ram_gb` changed. migrate snapshots the server, stops the app, applies the new size, waits for the reboot and starts the app again.
 - **Add a volume.** `storage.external_volume.enabled` changed to `true`. migrate creates and attaches the volume, mounts it at `mount_directory`, and moves the directories listed in `lifecycle.migrate.move_to_volume` onto it.
@@ -10,12 +10,12 @@ A plan that does both runs the resize first, in its own stop/start window. On Sc
 ## Usage
 
 ```bash
-boundary migrate <environment> [provider]
-boundary migrate production vultr --dry-run
-boundary migrate production vultr
-boundary migrate production vultr --resume
-boundary migrate production vultr --rollback
-boundary migrate production vultr --cleanup
+boundary-cli migrate <environment> [provider]
+boundary-cli migrate production vultr --dry-run
+boundary-cli migrate production vultr
+boundary-cli migrate production vultr --resume
+boundary-cli migrate production vultr --rollback
+boundary-cli migrate production vultr --cleanup
 ```
 
 | Option | Description |
@@ -104,7 +104,7 @@ These checks can't tell whether the app works. A Django site that serves its err
 
 ## What a run does
 
-migrate generates Terraform as `deploy` does, plans, and reads the plan. A plan with changes it can't place (anything to a server or volume besides a resize or a new volume) stops the run before anything changes. Changes to other resources, such as DNS records, are left for `boundary deploy` afterwards and listed at the end.
+migrate generates Terraform as `deploy` does, plans, and reads the plan. A plan with changes it can't place (anything to a server or volume besides a resize or a new volume) stops the run before anything changes. Changes to other resources, such as DNS records, are left for `boundary-cli deploy` afterwards and listed at the end.
 
 It prints the phases, marks the ones where the app is stopped, and asks you to type the environment name. Then it runs the phases in order, recording each one in `.boundary/boundary.db` as it finishes:
 
@@ -130,9 +130,9 @@ Before each `terraform apply`, migrate plans with `-target` and checks the plan.
 
 If `resize-stop`, `stop` or `sync` fails, the original data hasn't moved, and migrate runs `start` and `verify` again before exiting. A failure in any other phase leaves the server as it is.
 
-While a migration is running or failed, `boundary deploy` and `boundary update` refuse to run for that environment and provider, except with `--dry-run`.
+While a migration is running or failed, `boundary-cli deploy` and `boundary-cli update` refuse to run for that environment and provider, except with `--dry-run`.
 
-On a server that other projects share through `attach_to`, migrate also takes the server-wide lock that `boundary update` takes ([`SHARED_HOSTS.md`](./SHARED_HOSTS.md#what-boundary-checks)), so their updates wait until it finishes. It takes the lock as the `stop` / `start` / `verify` SSH user before the first phase, and again after the resize reboot clears it. It releases the lock when the run ends, fails, or is interrupted with Ctrl-C. Before the first phase it stops if a `move_to_volume` path is inside or contains another registered project's workdir. Steps get `BOUNDARY_PROJECT_DIR_<NAME>` for every registered project. `--rollback` takes the lock too, and so does `--cleanup` when it deletes the kept originals on the server. migrate refuses to run in an attached workspace, since that project has no infrastructure of its own.
+On a server that other projects share through `attach_to`, migrate also takes the server-wide lock that `boundary-cli update` takes ([`SHARED_HOSTS.md`](./SHARED_HOSTS.md#what-boundary-cli-checks)), so their updates wait until it finishes. It takes the lock as the `stop` / `start` / `verify` SSH user before the first phase, and again after the resize reboot clears it. It releases the lock when the run ends, fails, or is interrupted with Ctrl-C. Before the first phase it stops if a `move_to_volume` path is inside or contains another registered project's workdir. Steps get `BOUNDARY_PROJECT_DIR_<NAME>` for every registered project. `--rollback` takes the lock too, and so does `--cleanup` when it deletes the kept originals on the server. migrate refuses to run in an attached workspace, since that project has no infrastructure of its own.
 
 ## Logs
 
@@ -177,7 +177,7 @@ After a rollback, `--cleanup` deletes only the snapshot. It also deletes snapsho
 
 ## Resizes through `deploy`
 
-When the plan's only server changes are a resize, a new volume, or both, `boundary deploy` asks whether to run them through migrate instead. Answering yes applies nothing and starts `boundary migrate` for the same environment and provider, which plans again, prints its phases and asks for the environment name. Other changes in the plan, such as DNS records, are left for a `deploy` afterwards. deploy doesn't ask with `--force`, `--dry-run` or `--generate-only`, without a terminal, or when the plan has server changes migrate can't carry out.
+When the plan's only server changes are a resize, a new volume, or both, `boundary-cli deploy` asks whether to run them through migrate instead. Answering yes applies nothing and starts `boundary-cli migrate` for the same environment and provider, which plans again, prints its phases and asks for the environment name. Other changes in the plan, such as DNS records, are left for a `deploy` afterwards. deploy doesn't ask with `--force`, `--dry-run` or `--generate-only`, without a terminal, or when the plan has server changes migrate can't carry out.
 
 Answering no applies the resize as before. deploy prints a warning first: the provider powers the server off and on, and on Vultr the change can't be reversed. `deploy` refuses Vultr downgrades, since the API rejects them.
 
@@ -185,7 +185,7 @@ Answering no applies the resize as before. deploy prints a warning first: the pr
 
 `deploy` refuses a plan that adds a volume while `move_to_volume` lists paths, or that replaces the server while `data_paths` lists paths, and points at `migrate`. `--allow-replace` overrides this.
 
-`boundary update` doesn't resize. It warns when `infra.json` asks for a different instance type than the server has, and points here.
+`boundary-cli update` doesn't resize. It warns when `infra.json` asks for a different instance type than the server has, and points here.
 
 ## Related
 

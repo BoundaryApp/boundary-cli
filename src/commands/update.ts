@@ -508,9 +508,9 @@ async function warnPendingResize(environment: EnvironmentType, provider: Provide
   const pending = await pendingResize(provider, config, getDeploymentWorkingDir(environment, provider));
   if (!pending) return;
   console.log(chalk.yellow(`\n  ⚠️  infra.json asks for ${pending.wanted}, but the server is ${pending.current}.`));
-  console.log(chalk.yellow('     boundary update deploys the app only; it doesn\'t resize the server.'));
+  console.log(chalk.yellow('     boundary-cli update deploys the app only; it doesn\'t resize the server.'));
   console.log(
-    chalk.yellow(`     To resize: boundary migrate ${environment} ${provider} --dry-run, then without --dry-run.`)
+    chalk.yellow(`     To resize: boundary-cli migrate ${environment} ${provider} --dry-run, then without --dry-run.`)
   );
 }
 
@@ -733,7 +733,7 @@ export async function runUpdate(options: {
       sha: githubTarget.sha,
       environment: githubTarget.environment,
       description:
-        githubTarget.config.description ?? `boundary update ${options.environment} ${options.provider}`,
+        githubTarget.config.description ?? `boundary-cli update ${options.environment} ${options.provider}`,
       requiredContexts: githubTarget.config.required_contexts,
       productionEnvironment: githubTarget.config.production_environment,
       transientEnvironment: githubTarget.config.transient_environment,
@@ -885,7 +885,7 @@ export async function runUpdate(options: {
   }
 
   console.log(chalk.green(`\n✅ Update completed on ${publicIp}`));
-  await finishDeployment?.('success', `Deployed ${githubTarget!.sha.slice(0, 7)} with boundary update`);
+  await finishDeployment?.('success', `Deployed ${githubTarget!.sha.slice(0, 7)} with boundary-cli update`);
   logger.info('update completed', {
     project,
     environment: options.environment,

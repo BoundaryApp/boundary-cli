@@ -147,7 +147,7 @@ export const terraformRemoteIds = sqliteTable(
     )
   })
 );
-/** Infrastructure migrations run by `boundary migrate`; one row per run, phases checkpointed. */
+/** Infrastructure migrations run by `boundary-cli migrate`; one row per run, phases checkpointed. */
 export const migrations = sqliteTable('migrations', {
   id: text('id').primaryKey(),
   projectId: text('project_id').notNull(),

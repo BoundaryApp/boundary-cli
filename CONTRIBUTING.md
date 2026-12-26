@@ -21,7 +21,7 @@ npm run lint
 Run the CLI from a built tree:
 
 ```bash
-./boundary --help
+./boundary-cli --help
 # or
 node dist/index.js --help
 ```

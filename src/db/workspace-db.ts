@@ -28,7 +28,7 @@ export function openWorkspaceDatabase(dbPath: string): { db: WorkspaceDb; close(
     if (code === 'ERR_DLOPEN_FAILED' || msg.includes('NODE_MODULE_VERSION')) {
       throw new Error(
         `better-sqlite3 addon ${nativeBinding} does not load in this runtime (${process.version}, modules ${process.versions.modules}). ` +
-          `Delete it and run boundary again to rebuild it.\n` +
+          `Delete it and run boundary-cli again to rebuild it.\n` +
           `Original: ${msg}`
       );
     }

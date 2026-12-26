@@ -49,7 +49,7 @@ describe('archivedFrom', () => {
 describe('archivedMessage', () => {
   it('names the archive and the restore command', () => {
     expect(archivedMessage({ project: 'p', environment: 'prod', provider: 'hetzner' }, 'arch-1')).toBe(
-      'prod on hetzner is archived (arch-1). Run `boundary restore prod hetzner` first.'
+      'prod on hetzner is archived (arch-1). Run `boundary-cli restore prod hetzner` first.'
     );
   });
 });
@@ -102,7 +102,7 @@ describe('hostArchivedFrom', () => {
   });
 
   it('names the restore command in the deploy refusal', () => {
-    expect(hostArchivedMessage('api', 'h1')).toMatch(/boundary restore api <provider> --archive h1/);
+    expect(hostArchivedMessage('api', 'h1')).toMatch(/boundary-cli restore api <provider> --archive h1/);
   });
 });
 

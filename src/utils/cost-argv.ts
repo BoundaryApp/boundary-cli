@@ -1,5 +1,5 @@
 /**
- * True for `boundary cost ... --all`. That command reads other workspaces' databases and has no
+ * True for `boundary-cli cost ... --all`. That command reads other workspaces' databases and has no
  * use for the current directory's, so database init and file logging are skipped for it:
  * both would create `<cwd>/.boundary/`.
  */

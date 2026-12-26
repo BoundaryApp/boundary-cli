@@ -13,11 +13,11 @@ cp /path/to/boundary-cli/env.hetzner.example .env.hetzner
 # Edit .env.hetzner — set hcloud_token and hetzner_location
 # Edit infra.json — set access.ssh_public_key to your real public key
 
-boundary --workspace-root "$PWD" user-data init --preset node-host
-boundary --workspace-root "$PWD" user-data generate
-boundary --workspace-root "$PWD" deploy dev hetzner --generate-only
+boundary-cli --workspace-root "$PWD" user-data init --preset node-host
+boundary-cli --workspace-root "$PWD" user-data generate
+boundary-cli --workspace-root "$PWD" deploy dev hetzner --generate-only
 # Review .boundary/dev/hetzner/, then:
-boundary --workspace-root "$PWD" deploy dev hetzner
+boundary-cli --workspace-root "$PWD" deploy dev hetzner
 ```
 
 Full walkthrough: [docs/GETTING_STARTED.md](../../docs/GETTING_STARTED.md).

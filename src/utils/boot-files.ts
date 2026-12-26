@@ -15,7 +15,7 @@ import {
  *
  * "ssh" (default): user_data carries only a gate block with the file list (destination, mode,
  * owner). At boot the gate creates a staging directory owned by sudo_username, waits for
- * `boundary deploy` to push the files into it over SSH, then installs them as root and lets the
+ * `boundary-cli deploy` to push the files into it over SSH, then installs them as root and lets the
  * rest of user_data (BOUNDARY-CUSTOM) run.
  *
  * "user_data": the file contents are embedded base64 in user_data (BOUNDARY-FILES block), where
@@ -109,7 +109,7 @@ export function buildFilesGateSnippet(options: BuildFilesGateOptions): string {
   const owner = options.stagingOwner?.trim();
   const lines: string[] = [
     FILES_GATE_BEGIN,
-    `echo "=== Waiting for ${options.entries.length} Boundary-managed local file(s) from boundary deploy ==="`,
+    `echo "=== Waiting for ${options.entries.length} Boundary-managed local file(s) from boundary-cli deploy ==="`,
     'boundary_files_dir() {',
     '  _bd_dir=$1; _bd_top=',
     '  while [ ! -d "$_bd_dir" ]; do _bd_top=$_bd_dir; _bd_dir=$(dirname "$_bd_dir"); done',
@@ -133,8 +133,8 @@ export function buildFilesGateSnippet(options: BuildFilesGateOptions): string {
     '_bf_waited=0',
     'while [ ! -e "$BOUNDARY_INCOMING/.ready" ]; do',
     `  if [ "$_bf_waited" -ge ${timeout} ]; then`,
-    `    echo "ERROR: boundary deploy did not deliver initialization.files within ${timeout} seconds; the rest of user_data (BOUNDARY-CUSTOM) will not run."`,
-    `    echo "ERROR: Push the files with: boundary sync-files ${options.environment}, then run the remaining user_data steps by hand, or redeploy the server."`,
+    `    echo "ERROR: boundary-cli deploy did not deliver initialization.files within ${timeout} seconds; the rest of user_data (BOUNDARY-CUSTOM) will not run."`,
+    `    echo "ERROR: Push the files with: boundary-cli sync-files ${options.environment}, then run the remaining user_data steps by hand, or redeploy the server."`,
     '    exit 1',
     '  fi',
     `  sleep ${poll}`,
@@ -145,7 +145,7 @@ export function buildFilesGateSnippet(options: BuildFilesGateOptions): string {
     const staged = `"$BOUNDARY_INCOMING"/${stagedName(entry.destination)}`;
     const destQ = q(entry.destination);
     lines.push(
-      `if [ ! -f ${staged} ]; then echo "ERROR: boundary deploy did not deliver ${entry.destination}"; exit 1; fi`,
+      `if [ ! -f ${staged} ]; then echo "ERROR: boundary-cli deploy did not deliver ${entry.destination}"; exit 1; fi`,
       `boundary_files_dir ${q(path.posix.dirname(entry.destination))} ${q(entry.owner ?? '')}`,
       `(umask 077 && cat ${staged} > ${destQ}) || exit 1`
     );
@@ -190,7 +190,7 @@ export function injectFilesGate(script: string, snippet: string): string {
   }
   throw new FilesGateError(
     `user_data has no place for the initialization.files gate. Add a "${CUSTOM_BEGIN}" line ` +
-      `before your app bootstrap (boundary user-data generate writes one), or a ` +
+      `before your app bootstrap (boundary-cli user-data generate writes one), or a ` +
       `"${FILES_GATE_PLACEHOLDER}" line where the files must be in place, or set ` +
       'infrastructure.initialization.files_delivery to "user_data" (embeds the contents in user_data).'
   );
@@ -319,7 +319,7 @@ export async function waitAndDeliverBootFiles(
       throw new FilesGateError(
         `Server ${options.host} did not ask for initialization.files within ${timeout} seconds` +
           (lastError ? ` (last SSH error: ${lastError})` : '') +
-          `. Once it does, push them with: boundary sync-files ${options.environment}`
+          `. Once it does, push them with: boundary-cli sync-files ${options.environment}`
       );
     }
     options.log?.(`Waiting for the server to ask for files (${state ?? 'no SSH yet'}, ${waited}s)...`);

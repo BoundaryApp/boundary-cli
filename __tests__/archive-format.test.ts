@@ -292,8 +292,8 @@ describe('restoreGuide', () => {
     expect(text).toContain('tidepool-os-a1b2c3d4e5');
     expect(text).toContain('vc2-1c-1gb');
     expect(text).toContain('x86_64');
-    expect(text).toContain('boundary restore <environment> <provider> --archive 2026-12-07-abcd1234 --from cleanup/tidepool-os-a1b2c3d4e5');
-    expect(text).toContain('boundary archive tidepool-os-a1b2c3d4e5 --host root@192.0.2.10 --list');
+    expect(text).toContain('boundary-cli restore <environment> <provider> --archive 2026-12-07-abcd1234 --from cleanup/tidepool-os-a1b2c3d4e5');
+    expect(text).toContain('boundary-cli archive tidepool-os-a1b2c3d4e5 --host root@192.0.2.10 --list');
   });
 
   it('lists the images built on the server', () => {

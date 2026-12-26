@@ -20,7 +20,7 @@ const TOKEN_PATTERNS: Array<{ what: string; re: RegExp }> = [
 
 const ADVICE: Record<string, string> = {
   sudo_password:
-    'user_data.tftpl sets the password from the plain value; run boundary user-data generate so the sudo-user module sends a SHA-512 hash (sudo_password_hash) instead.',
+    'user_data.tftpl sets the password from the plain value; run boundary-cli user-data generate so the sudo-user module sends a SHA-512 hash (sudo_password_hash) instead.',
   github_access_token:
     'github-clone needs it at boot. Use a fine-grained token limited to this one repository with read-only Contents access, so a leak exposes only that repository.',
 };

@@ -21,13 +21,13 @@ my-project/
 
 Project name is the directory basename. Commands take `<environment> [provider]` — there is no separate project argument.
 
-In a directory with an `infra.json`, `boundary init <provider>` writes the provider's `.env` file, `.env.user_data` and `user_data.tftpl`, then lists the values you still need to fill in before `boundary deploy`.
+In a directory with an `infra.json`, `boundary-cli init <provider>` writes the provider's `.env` file, `.env.user_data` and `user_data.tftpl`, then lists the values you still need to fill in before `boundary-cli deploy`.
 
 To scaffold only `user_data.tftpl` from opinionated modules (spec lives under `infrastructure.initialization.user_data`):
 
 ```bash
-boundary user-data init --preset node-host
-boundary user-data generate
+boundary-cli user-data init --preset node-host
+boundary-cli user-data generate
 ```
 
 See [docs/USER_DATA_MODULES.md](docs/USER_DATA_MODULES.md).
@@ -41,7 +41,7 @@ git clone https://github.com/BoundaryApp/boundary-cli.git
 cd boundary-cli
 npm install
 npm run build          # emits dist/ + migrations + versions.tf
-./boundary projects    # or: npx tsx src/index.ts …
+./boundary-cli projects    # or: npx tsx src/index.ts …
 # or after build:
 node dist/index.js --help
 ```
@@ -54,9 +54,9 @@ npm pack
 cd /path/to/my-project
 npm install /path/to/boundary-cli-0.0.1.tgz
 
-boundary deploy dev hetzner
-# or from elsewhere:
-boundary --workspace-root /path/to/my-project deploy dev hetzner --generate-only
+npx boundary-cli deploy dev hetzner
+# or for a project in another directory:
+npx boundary-cli --workspace-root /path/to/my-project deploy dev hetzner --generate-only
 ```
 
 Requires **Node.js ≥ 22** and **Terraform ≥ 1.0**. The CLI depends on the native module `better-sqlite3` and builds it once per Node version on first run, so switching Node versions needs no `npm rebuild`.

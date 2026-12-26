@@ -99,7 +99,7 @@ async function loadWorkspace(t: Target, opts: CostOptions, now: Date): Promise<L
       gaps.push({
         kind: 'workspace_missing', ...scope,
         message: `Could not read the ledger in ${t.dbPath}: ${errText(e)}`,
-        fix: `Check that ${t.dbPath} is a Boundary database, or run \`boundary repair\` in ${t.root}.`,
+        fix: `Check that ${t.dbPath} is a Boundary database, or run \`boundary-cli repair\` in ${t.root}.`,
       });
     } finally {
       try {
@@ -397,7 +397,7 @@ export function reportExitCode(report: CostReport): 0 | 1 {
   return any ? 0 : 1;
 }
 
-/** `boundary cost backfill`: seeds the current workspace's ledger without building a report. */
+/** `boundary-cli cost backfill`: seeds the current workspace's ledger without building a report. */
 export async function backfillCurrent(now: Date = new Date()): Promise<{ inserted: number; gaps: Gap[] }> {
   const root = getInfrastructureWorkspaceRoot();
   const dbPath = getBoundaryDbPath();

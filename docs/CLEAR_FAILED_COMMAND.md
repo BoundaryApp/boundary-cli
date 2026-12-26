@@ -5,7 +5,7 @@ The `clear-failed` command allows you to remove failed deployments from the data
 ## Usage
 
 ```bash
-boundary clear-failed [options]
+boundary-cli clear-failed [options]
 ```
 
 ## Options
@@ -21,37 +21,37 @@ boundary clear-failed [options]
 
 ### Clear all failed deployments
 ```bash
-boundary clear-failed
+boundary-cli clear-failed
 ```
 
 ### Clear failed deployments for a specific project
 ```bash
-boundary clear-failed --project atlas
+boundary-cli clear-failed --project atlas
 ```
 
 ### Clear failed deployments for a specific provider
 ```bash
-boundary clear-failed --provider vultr
+boundary-cli clear-failed --provider vultr
 ```
 
 ### Clear failed deployments older than 7 days
 ```bash
-boundary clear-failed --older-than 7
+boundary-cli clear-failed --older-than 7
 ```
 
 ### Clear failed deployments for a specific project and provider
 ```bash
-boundary clear-failed --project atlas --provider vultr
+boundary-cli clear-failed --project atlas --provider vultr
 ```
 
 ### Dry run to see what would be cleared
 ```bash
-boundary clear-failed --dry-run
+boundary-cli clear-failed --dry-run
 ```
 
 ### Force clear without confirmation
 ```bash
-boundary clear-failed --force
+boundary-cli clear-failed --force
 ```
 
 ## What gets cleared

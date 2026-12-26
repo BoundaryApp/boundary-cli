@@ -31,4 +31,4 @@ Use the `env.*.example` files as templates only.
 
 ## Native dependencies
 
-`better-sqlite3` is a native addon, built for one Node version at a time. boundary keeps a copy per Node version under `node_modules/.cache/boundary-cli/better-sqlite3/`, so switching Node versions (nvm, Homebrew) needs no `npm rebuild`. The first run on a new Node version downloads a prebuilt binary or compiles one. Report install/runtime failures with Node and OS versions.
+`better-sqlite3` is a native addon, built for one Node version at a time. boundary-cli keeps a copy per Node version under `node_modules/.cache/boundary-cli/better-sqlite3/`, so switching Node versions (nvm, Homebrew) needs no `npm rebuild`. The first run on a new Node version downloads a prebuilt binary or compiles one. Report install/runtime failures with Node and OS versions.

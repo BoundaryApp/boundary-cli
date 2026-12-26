@@ -76,7 +76,7 @@ describe('runSnapshots', () => {
     expect(await runSnapshots(opts({ json: true }), io)).toBe(0);
     const doc = emit.mock.calls[0]![0] as { snapshots: Array<{ id: string; keptBy: unknown; refusal: string | null }> };
     expect(doc.snapshots[0]!.keptBy).toEqual({ id: 'rec1', kind: 'destroy', environment: 'builder-2', status: 'failed' });
-    expect(doc.snapshots[0]!.refusal).toContain('boundary destroy vultr --resume');
+    expect(doc.snapshots[0]!.refusal).toContain('boundary-cli destroy vultr --resume');
     expect(doc.snapshots[1]).toMatchObject({ id: 's2', keptBy: null, refusal: null });
     emit.mockRestore();
   });

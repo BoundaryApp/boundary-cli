@@ -205,7 +205,7 @@ function computeResource(
       gaps.push({
         kind: 'no_price', ...where,
         message: `No price for ${row.resourceType} ${row.remoteId} (${row.segments.map((s) => s.priceKey ?? 'no price key').join(', ')}); its amount is left out.`,
-        fix: `Run boundary cost --refresh to reload ${row.provider} prices.`,
+        fix: `Run boundary-cli cost --refresh to reload ${row.provider} prices.`,
       });
     }
   }
@@ -343,7 +343,7 @@ export function buildReport(input: {
         created.push({
           kind: 'provider_unreachable', provider, account: id,
           message: `No ${provider} invoice for ${month} was found, so the account's month is the ledger sum, which leaves out charges Boundary doesn't track. The invoice may not be issued yet.`,
-          fix: 'Run boundary cost --refresh once the invoice is issued.',
+          fix: 'Run boundary-cli cost --refresh once the invoice is issued.',
         });
       }
     }

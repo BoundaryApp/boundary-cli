@@ -20,7 +20,7 @@ describe('destroyDispatch', () => {
   it('refuses destroy vultr when an environment is named vultr, naming both forms', () => {
     const m = dispatch('vultr', undefined, {}, true);
     expect(m.kind).toBe('refuse');
-    expect((m as { message: string }).message).toContain('boundary destroy vultr --pick');
+    expect((m as { message: string }).message).toContain('boundary-cli destroy vultr --pick');
   });
   it('picks with --pick even when an environment has the name', () => {
     expect(dispatch('vultr', undefined, { pick: true }, true)).toEqual({ kind: 'pick', provider: 'vultr' });
@@ -32,12 +32,12 @@ describe('destroyDispatch', () => {
   it('refuses pick-only options with an environment', () => {
     expect(dispatch('production', 'vultr', { skipSnapshot: true })).toEqual({
       kind: 'refuse',
-      message: '--skip-snapshot only applies when picking an instance (boundary destroy <provider>).',
+      message: '--skip-snapshot only applies when picking an instance (boundary-cli destroy <provider>).',
     });
     expect(dispatch('production', 'vultr', { instance: 'x' })).toMatchObject({ kind: 'refuse' });
     expect(dispatch('production', 'vultr', { snapshotTimeout: '90' })).toEqual({
       kind: 'refuse',
-      message: '--snapshot-timeout only applies when picking an instance (boundary destroy <provider>).',
+      message: '--snapshot-timeout only applies when picking an instance (boundary-cli destroy <provider>).',
     });
   });
   it('lets --dry-run through in both forms', () => {

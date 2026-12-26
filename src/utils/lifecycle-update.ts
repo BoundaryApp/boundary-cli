@@ -7,7 +7,7 @@ import { resolveGithubCloneAppDir, type UserDataSpec } from './user-data-assembl
 import { resolveWorkspaceSource, UserDataFilesError } from './user-data-files';
 import { GithubDeploymentConfigSchema } from './github-deployment';
 
-/** Per-script limit for `boundary update` ephemeral uploads. */
+/** Per-script limit for `boundary-cli update` ephemeral uploads. */
 export const MAX_UPDATE_SCRIPT_BYTES = 1 * 1024 * 1024;
 
 const SyncFilesStepSchema = z.object({ builtin: z.literal('sync-files') }).strict();
@@ -100,7 +100,7 @@ const ServerPathSchema = z
 
 export const DOCKER_VOLUME_PREFIX = 'docker-volume:';
 
-/** `docker-volume:<name>`: a Docker volume's data, resolved on the server by `boundary migrate`. */
+/** `docker-volume:<name>`: a Docker volume's data, resolved on the server by `boundary-cli migrate`. */
 const DockerVolumeRefSchema = z
   .string()
   .regex(/^docker-volume:[A-Za-z0-9][A-Za-z0-9_.-]*$/, 'must be docker-volume:<name> with letters, digits and _.-');
@@ -129,7 +129,7 @@ export function moveTargetName(p: string): string {
   return base === '_data' && parts.length > 1 ? parts.pop()! : base;
 }
 
-/** `infrastructure.lifecycle.migrate`: what `boundary migrate` needs beyond the target infra. */
+/** `infrastructure.lifecycle.migrate`: what `boundary-cli migrate` needs beyond the target infra. */
 export const LifecycleMigrateSchema = z
   .object({
     workdir: z.union([WorkdirObjectSchema, z.string().min(1)]).optional(),
@@ -179,7 +179,7 @@ export function extractLifecycleMigrateFromConfig(config: unknown): LifecycleMig
   return LifecycleMigrateSchema.parse(lifecycle?.['migrate'] ?? {});
 }
 
-/** `infrastructure.lifecycle.archive`: where `boundary archive` stores archives and what else it keeps. */
+/** `infrastructure.lifecycle.archive`: where `boundary-cli archive` stores archives and what else it keeps. */
 export const LifecycleArchiveSchema = z
   .object({
     store: z

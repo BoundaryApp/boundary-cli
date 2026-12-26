@@ -87,7 +87,7 @@ export function initCommand(program: Command) {
           console.log(
             chalk.yellow('⚠️  initialization.user_data already exists; ignoring --preset/--modules.')
           );
-          console.log(chalk.gray('   To replace it: boundary user-data init --force'));
+          console.log(chalk.gray('   To replace it: boundary-cli user-data init --force'));
         }
 
         const userDataEnv = await writeUserDataEnvFile(workspace, {
@@ -140,7 +140,7 @@ export function initCommand(program: Command) {
           console.log(chalk.green.bold('All required values are set.'));
         }
         if (!requiredVars) {
-          console.log(chalk.gray('  user_data.tftpl variables were not checked; boundary preflight checks them.'));
+          console.log(chalk.gray('  user_data.tftpl variables were not checked; boundary-cli preflight checks them.'));
         }
 
         const updateScript = await findUnwiredUpdateScript(workspace, found.config);
@@ -148,7 +148,7 @@ export function initCommand(program: Command) {
           console.log('');
           const workdir = spec?.modules.includes('github-clone') ? { relative_to: 'github-clone' } : 'app';
           const snippet = { update: { workdir, steps: [{ script: updateScript }] } };
-          console.log(chalk.yellow(`${updateScript} isn't run by anything yet. To run it with boundary update, add:`));
+          console.log(chalk.yellow(`${updateScript} isn't run by anything yet. To run it with boundary-cli update, add:`));
           console.log(chalk.gray(`  "lifecycle": ${JSON.stringify(snippet)}`));
           console.log(chalk.gray('  under "infrastructure" in infra.json. See docs/UPDATE_COMMAND.md.'));
         }
@@ -156,9 +156,9 @@ export function initCommand(program: Command) {
         const hasUpdate = Boolean(found.config?.infrastructure?.lifecycle?.update) || Boolean(updateScript);
         console.log('');
         console.log(chalk.bold('Next:'));
-        console.log(`  boundary deploy <environment> ${provider}    ${chalk.gray('# e.g. production')}`);
+        console.log(`  boundary-cli deploy <environment> ${provider}    ${chalk.gray('# e.g. production')}`);
         if (hasUpdate) {
-          console.log(`  boundary update <environment> ${provider}`);
+          console.log(`  boundary-cli update <environment> ${provider}`);
         }
       } catch (error) {
         console.error(chalk.red('❌ init failed:'));

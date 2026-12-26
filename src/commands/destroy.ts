@@ -59,7 +59,7 @@ export function destroyDispatch(args: {
   }
   if (mode.kind === 'environment') {
     const extra = PICK_ONLY.find(given);
-    if (extra) return { kind: 'refuse', message: `${flag(extra)} only applies when picking an instance (boundary destroy <provider>).` };
+    if (extra) return { kind: 'refuse', message: `${flag(extra)} only applies when picking an instance (boundary-cli destroy <provider>).` };
   }
   return mode;
 }
@@ -263,7 +263,7 @@ async function performDestruction(project: string, environment: string, provider
         );
         console.log(
           chalk.yellow(
-            '   Repair with: boundary email remove <ip>  or  boundary email list'
+            '   Repair with: boundary-cli email remove <ip>  or  boundary-cli email list'
           )
         );
         logger.warn('Mailgun allowlist remove failed', { error: message });

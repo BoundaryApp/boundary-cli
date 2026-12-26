@@ -1,5 +1,5 @@
 /**
- * Phase lists and the root shell scripts `boundary migrate` runs on the server.
+ * Phase lists and the root shell scripts `boundary-cli migrate` runs on the server.
  * Every script is safe to rerun after a crash: each one checks what's already done first.
  * See docs/MIGRATE_COMMAND.md.
  */

@@ -247,7 +247,7 @@ describe('files gate shell logic', () => {
     const { code, output } = await done;
     expect(code).toBe(1);
     expect(output).toContain('did not deliver initialization.files within 1 seconds');
-    expect(output).toContain('boundary sync-files production');
+    expect(output).toContain('boundary-cli sync-files production');
     expect(await fs.pathExists(path.join(root, 'x'))).toBe(false);
   }, 15000);
 
@@ -360,7 +360,7 @@ describe('waitAndDeliverBootFiles', () => {
   it('times out naming the recovery command', async () => {
     sshExec.mockResolvedValue('booting\n');
     await expect(waitAndDeliverBootFiles(base)).rejects.toThrow(
-      'boundary sync-files production'
+      'boundary-cli sync-files production'
     );
     expect(pushFileOverSsh).not.toHaveBeenCalled();
   });

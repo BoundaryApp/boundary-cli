@@ -23,7 +23,7 @@ await runPhaseList({
   logDir: log.dir,
   ids: { archiveId: 'a1' },
   save: async () => {},
-  resumeCommand: 'boundary archive x --resume',
+  resumeCommand: 'boundary-cli archive x --resume',
   run: async (phase) => {
     console.log(`console.log in ${phase}`);
     logger.info(`logger in ${phase}`);

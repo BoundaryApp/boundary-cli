@@ -1,5 +1,5 @@
 /**
- * `boundary archive <environment> --host <user@address>`: archive a server Boundary didn't
+ * `boundary-cli archive <environment> --host <user@address>`: archive a server Boundary didn't
  * deploy. A host context stands in for the Terraform one, a read-only inventory proposes what to
  * keep, and with `--destroy` the provider's API deletes the server once the archive verifies.
  */
@@ -335,7 +335,7 @@ export async function hostPreconditions(ctx: ServerContext<HostArchiveOptions>, 
   if (tf.length > 0) {
     throw new RunRefusal(
       `${env} has Terraform state for ${tf.join(', ')} in this workspace, so Boundary deployed it. ` +
-        `Archive it with \`boundary archive ${env} ${tf[0]}\` instead.`
+        `Archive it with \`boundary-cli archive ${env} ${tf[0]}\` instead.`
     );
   }
   const records = environmentRuns(await io.environmentRecords());
@@ -510,7 +510,7 @@ export async function planHostArchive(ctx: ServerContext<HostArchiveOptions>, st
     if (managed.length > 0) {
       plan.destroyRefusal =
         `${match.instance.label} is in the Terraform state of ${managed.join(', ')} in this workspace, so Boundary manages it there. ` +
-        'Archive that environment with `boundary archive` instead.';
+        'Archive that environment with `boundary-cli archive` instead.';
     }
   }
   // Only the matched instance's addresses were checked against its metadata; a name can resolve to other servers too.
@@ -815,7 +815,7 @@ export async function runHostArchive(options: HostArchiveOptions): Promise<RunOu
   const mode = options.list ? 'list' : options.deleteArchive || options.forget ? 'delete' : options.cleanup ? 'cleanup' : options.resume ? 'resume' : options.dryRun ? 'dry-run' : 'run';
   const { address } = parseHostTarget(options.host);
   const project = inferProjectName();
-  console.log(chalk.blue.bold(`boundary archive: ${project} ${options.environment} from ${address}`));
+  console.log(chalk.blue.bold(`boundary-cli archive: ${project} ${options.environment} from ${address}`));
   loadHostCredentials(project, options.environment);
   const log = MigrationRunLog.create(getBoundaryLogsDir(), `${options.environment}-host-archive-${mode}`, secretValues(process.env));
   console.log(chalk.gray(`  Run log: ${log.dir}`));
@@ -838,7 +838,7 @@ export async function runHostArchive(options: HostArchiveOptions): Promise<RunOu
     onInterrupt: async (signal) => {
       log.event('interrupted', { signal });
       console.error(chalk.yellow('\nInterrupted. Releasing the server lock before exiting.'));
-      if (running && !options.sourceSnapshot) console.error(chalk.yellow(`\`boundary archive ${options.environment} --host ${options.host} --resume\` continues from the interrupted phase.`));
+      if (running && !options.sourceSnapshot) console.error(chalk.yellow(`\`boundary-cli archive ${options.environment} --host ${options.host} --resume\` continues from the interrupted phase.`));
       const interrupted = await handleInterrupt({
         signal,
         record: running,
@@ -1347,7 +1347,7 @@ export async function runHostPhases(
   const d = record.details as unknown as HostArchiveDetails;
   if (!ctx.host) ctx.host = d.host;
   // A snapshot run's temporary server is deleted when the run ends, so there is nothing to resume.
-  const resumeCommand = d.sourceSnapshot ? null : `boundary archive ${ctx.options.environment} --host ${d.hostUser}@${d.host} --resume`;
+  const resumeCommand = d.sourceSnapshot ? null : `boundary-cli archive ${ctx.options.environment} --host ${d.hostUser}@${d.host} --resume`;
   // A copy: runPhaseList returns the shared COMPLETED, and archiveId is set on it below.
   const outcome: RunOutcome = { ...(await runPhaseList({
     record,
@@ -1366,9 +1366,9 @@ export async function runHostPhases(
   outcome.archiveId = d.archiveId;
   console.log(chalk.green.bold(`\n✅ Archived ${ctx.options.environment} from ${d.host} as ${d.archiveId}`));
   console.log(`  ${store.dir(ctx.project, ctx.options.environment, d.archiveId)}`);
-  console.log(`  Restore with: boundary restore ${ctx.options.environment} <provider> --archive ${d.archiveId}`);
+  console.log(`  Restore with: boundary-cli restore ${ctx.options.environment} <provider> --archive ${d.archiveId}`);
   if (record.snapshotIds.length > 0) {
-    console.log(chalk.gray(`  Snapshot ${record.snapshotIds.join(', ')} is kept, and billed, until \`boundary archive ${ctx.options.environment} --host ${d.hostUser}@${d.host} --cleanup\`.`));
+    console.log(chalk.gray(`  Snapshot ${record.snapshotIds.join(', ')} is kept, and billed, until \`boundary-cli archive ${ctx.options.environment} --host ${d.hostUser}@${d.host} --cleanup\`.`));
   }
   return outcome;
 }

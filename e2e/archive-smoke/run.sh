@@ -15,7 +15,7 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-BOUNDARY="$REPO/boundary"
+BOUNDARY="$REPO/boundary-cli"
 ENVIRONMENT=e2e
 PROVIDER=scaleway
 
@@ -110,7 +110,7 @@ boundary_run() {
   shift
   next_log "$name"
   echo
-  echo "=== [$name] boundary $*"
+  echo "=== [$name] boundary-cli $*"
   (cd "$WS" && "$BOUNDARY" "$@" </dev/null) >"$LAST_LOG" 2>&1
   LAST_STATUS=$?
   strip_colors "$LAST_LOG"
@@ -263,7 +263,7 @@ check_server "2 app still running after the dry run" '[ "$(docker inspect -f "{{
 
 next_log archive-interrupted
 echo
-echo "=== [archive-interrupted] boundary archive $ENVIRONMENT $PROVIDER --confirm $ENVIRONMENT, Ctrl-C during copy"
+echo "=== [archive-interrupted] boundary-cli archive $ENVIRONMENT $PROVIDER --confirm $ENVIRONMENT, Ctrl-C during copy"
 start=$SECONDS
 set -m
 (cd "$WS" && exec "$BOUNDARY" archive "$ENVIRONMENT" "$PROVIDER" --confirm "$ENVIRONMENT" </dev/null) >"$LAST_LOG" 2>&1 &

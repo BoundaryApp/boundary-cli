@@ -51,13 +51,13 @@ export interface InfrastructureConfig {
       /** Scaffold-only user-data module spec; stripped before Terraform. */
       user_data?: Record<string, unknown>;
     };
-    /** CLI-only app update recipe (`boundary update`); stripped before Terraform. */
+    /** CLI-only app update recipe (`boundary-cli update`); stripped before Terraform. */
     lifecycle?: {
       update?: {
         workdir: string | { relative_to: 'github-clone' };
         steps: UpdateStep[];
       };
-      /** `boundary migrate` settings; see docs/MIGRATE_COMMAND.md. */
+      /** `boundary-cli migrate` settings; see docs/MIGRATE_COMMAND.md. */
       migrate?: LifecycleMigrate;
     };
     /**

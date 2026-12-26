@@ -1,5 +1,5 @@
 /**
- * Smoke run for `boundary archive <provider> --snapshot`, against a real provider account.
+ * Smoke run for `boundary-cli archive <provider> --snapshot`, against a real provider account.
  *
  *   BOUNDARY_SMOKE=1 npx tsx scripts/smoke-snapshot-archive.ts <digitalocean|hetzner|vultr>
  *
@@ -355,7 +355,7 @@ async function main(): Promise<void> {
     const tsx = path.join(repoRoot, 'node_modules', '.bin', 'tsx');
     leftoversBefore = new Set((await source.listLeftovers()).map((l) => `${l.kind}:${l.id}`));
     childStarted = true;
-    log(`running: boundary ${args.slice(1).join(' ')}`);
+    log(`running: boundary-cli ${args.slice(1).join(' ')}`);
     child = spawn(fs.existsSync(tsx) ? tsx : 'npx', fs.existsSync(tsx) ? args : ['tsx', ...args], {
       cwd: repoRoot,
       stdio: ['ignore', 'pipe', 'inherit'],

@@ -1,5 +1,5 @@
 /**
- * Per-run log for `boundary migrate`: timed spans, captured SSH and Terraform output, and
+ * Per-run log for `boundary-cli migrate`: timed spans, captured SSH and Terraform output, and
  * server state snapshots, written to `.boundary/logs/migrate/<run>/` as each happens so a
  * crash or Ctrl-C still leaves everything up to that point. See docs/MIGRATE_COMMAND.md#logs.
  */

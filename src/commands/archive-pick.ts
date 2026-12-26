@@ -1,5 +1,5 @@
 /**
- * `boundary archive <provider>`: pick an instance on the provider account, power it on if it's
+ * `boundary-cli archive <provider>`: pick an instance on the provider account, power it on if it's
  * stopped, and archive it as `archive --host` does.
  */
 import chalk from 'chalk';
@@ -67,8 +67,8 @@ export function pickMode(args: {
     return {
       kind: 'refuse',
       message:
-        `\`${args.first}\` is both a provider and an environment here. Use \`boundary ${args.command} ${args.first} <provider>\` ` +
-        `for the environment or \`boundary ${args.command} ${args.first} --pick\` for the picker.`,
+        `\`${args.first}\` is both a provider and an environment here. Use \`boundary-cli ${args.command} ${args.first} <provider>\` ` +
+        `for the environment or \`boundary-cli ${args.command} ${args.first} --pick\` for the picker.`,
     };
   }
   return { kind: 'pick', provider };
@@ -112,7 +112,7 @@ export function pickerRows(
     let disabled: string | null = null;
     if (mention) {
       const [environment, provider] = mention.split('/');
-      disabled = `deployed by Boundary as ${environment}; use boundary ${command} ${environment} ${provider}`;
+      disabled = `deployed by Boundary as ${environment}; use boundary-cli ${command} ${environment} ${provider}`;
     } else if (command === 'destroy') {
       if (instance.state === 'other') disabled = instance.providerState;
     } else if (ctx.archived.has(instance.id)) {
@@ -234,7 +234,7 @@ async function pick(options: PickOptions, io: PickIo): Promise<RunOutcome> {
   const name = PROVIDER_NAMES[options.provider] ?? options.provider;
   const followUp = options.resume ? '--resume' : options.list ? '--list' : options.cleanup ? '--cleanup' : options.deleteArchive ? '--delete' : options.forget ? '--forget' : null;
   if (followUp) {
-    return refused(`${followUp} works on the --host form the archive printed: boundary archive <environment> --host root@<address> ${followUp}.`);
+    return refused(`${followUp} works on the --host form the archive printed: boundary-cli archive <environment> --host root@<address> ${followUp}.`);
   }
   if (!io.client) return refused(`No ${name} credentials were found (.env.${options.provider} or the shell).`);
   const client = io.client;
@@ -538,5 +538,5 @@ export function snapshotConflict(opts: Record<string, unknown>): string | null {
 export function snapshotOptionError(opts: Record<string, unknown>, picking: boolean): string | null {
   if (picking && opts['snapshot'] !== undefined) return snapshotConflict(opts);
   const stray = SNAPSHOT_ONLY.find(([key]) => isSet(opts[key]));
-  return stray ? `${stray[1]} only applies when archiving a snapshot (boundary archive <provider> --snapshot).` : null;
+  return stray ? `${stray[1]} only applies when archiving a snapshot (boundary-cli archive <provider> --snapshot).` : null;
 }

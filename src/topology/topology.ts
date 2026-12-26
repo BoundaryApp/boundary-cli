@@ -11,7 +11,7 @@ import { listBoundaryEnvironments } from '../commands/projects';
 import type { Gap } from '../cost/types';
 
 /**
- * `boundary projects --json`: each workspace's environments, domains, backend repo, Vercel
+ * `boundary-cli projects --json`: each workspace's environments, domains, backend repo, Vercel
  * link and latest deploy records, from local files only. No network, no tokens.
  */
 
@@ -119,7 +119,7 @@ function readLatest(root: string, project: string, gaps: Gap[]): Latest {
       workspace: root,
       project,
       message: `${dbPath} could not be read (${message(err)}); deploys are left out.`,
-      fix: `Run any boundary command in ${root} to see the error, or move the file aside if it is damaged.`,
+      fix: `Run any boundary-cli command in ${root} to see the error, or move the file aside if it is damaged.`,
     });
     return new Map();
   }

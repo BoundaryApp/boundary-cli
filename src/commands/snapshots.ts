@@ -1,5 +1,5 @@
 /**
- * `boundary snapshots <provider>`: list the snapshots in a provider account, and with `--delete`
+ * `boundary-cli snapshots <provider>`: list the snapshots in a provider account, and with `--delete`
  * delete one of them outright. Snapshots a stopped run may still need are refused; a finished
  * run that kept the deleted snapshot stops listing it, so its `--cleanup` doesn't try again.
  */
@@ -74,7 +74,7 @@ function runLabel(r: MigrationRecord): string {
 export function deleteRefusal(row: SnapshotRow, provider: Provider): string | null {
   const r = row.keptBy;
   if (!r || !ACTIVE_MIGRATION_STATUSES.has(r.status)) return null;
-  const resume = r.kind === 'destroy' ? `boundary destroy ${provider} --resume` : r.kind === 'archive' ? 'boundary archive --resume' : r.kind === 'restore' ? 'boundary restore --resume' : 'boundary migrate --resume';
+  const resume = r.kind === 'destroy' ? `boundary-cli destroy ${provider} --resume` : r.kind === 'archive' ? 'boundary-cli archive --resume' : r.kind === 'restore' ? 'boundary-cli restore --resume' : 'boundary-cli migrate --resume';
   return `the ${runLabel(r)} still needs it; finish it with \`${resume}\` or roll it back first`;
 }
 
@@ -201,7 +201,7 @@ export async function runSnapshots(options: SnapshotsOptions, io: SnapshotsIo): 
       } else {
         console.log(chalk.blue.bold(`${rows.length} snapshot${rows.length === 1 ? '' : 's'} at ${name}`));
         for (const r of rows) console.log(`  ${snapshotLine(r)}`);
-        console.log(chalk.gray(`\nDelete one with \`boundary snapshots ${options.provider} --delete [name or id]\`.`));
+        console.log(chalk.gray(`\nDelete one with \`boundary-cli snapshots ${options.provider} --delete [name or id]\`.`));
       }
       return EXIT.completed;
     }

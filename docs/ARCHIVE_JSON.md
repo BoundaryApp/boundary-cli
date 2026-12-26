@@ -3,23 +3,23 @@
 These are the outputs a program reads when it runs `archive`, `restore` and `archives` as a child process: a report of archive state across workspaces, archive and restore plans, and a run's progress as events. The commands themselves are described in [ARCHIVE_COMMAND.md](./ARCHIVE_COMMAND.md).
 
 ```bash
-boundary archives [--all] --json
-boundary archive <environment> <provider> --dry-run --json
-boundary restore <environment> <provider> --dry-run --json
-boundary archive <environment> <provider> --confirm <environment> --json
-boundary archive <environment> <provider> --resume --json
-boundary restore <environment> <provider> --confirm <environment> --json
-boundary restore <environment> <provider> --resume --json
-boundary archive <provider> --snapshot --dry-run --json
-boundary archive <provider> --snapshot <name or id> --dry-run --json
-boundary archive <provider> --snapshot <name or id> --confirm <name> --create-instance --whole-filesystem --json
+boundary-cli archives [--all] --json
+boundary-cli archive <environment> <provider> --dry-run --json
+boundary-cli restore <environment> <provider> --dry-run --json
+boundary-cli archive <environment> <provider> --confirm <environment> --json
+boundary-cli archive <environment> <provider> --resume --json
+boundary-cli restore <environment> <provider> --confirm <environment> --json
+boundary-cli restore <environment> <provider> --resume --json
+boundary-cli archive <provider> --snapshot --dry-run --json
+boundary-cli archive <provider> --snapshot <name or id> --dry-run --json
+boundary-cli archive <provider> --snapshot <name or id> --confirm <name> --create-instance --whole-filesystem --json
 ```
 
 With `--json`, stdout carries only JSON. Everything else goes to stderr, including log lines, the human-readable output and the output of the SSH, Terraform and local processes the command starts. `--json` isn't accepted with `archive --list`, `--delete`, `--forget` or `--cleanup`.
 
 Every document and every event has `schemaVersion: 1`. Adding a field keeps it at 1; renaming or removing one bumps it. Each sample below is written by the tests, so it matches the code.
 
-## `boundary archives`
+## `boundary-cli archives`
 
 Lists, for each workspace, every environment that has archive or restore records or archives in its store. Without `--all` it reports the current workspace. With `--all` it reports every workspace in the user-level workspace list that `cost --all` reads, and creates no `.boundary/` directory or database anywhere: a workspace with no database is listed from its store alone.
 
@@ -86,7 +86,7 @@ Samples: [archive-plan.json](./samples/archive-json/archive-plan.json), [archive
 
 ### Instance list
 
-`boundary archive <provider> --dry-run --json` and `boundary destroy <provider> --dry-run --json`, without `--instance`, print the provider account's instances instead of a plan, and changes nothing:
+`boundary-cli archive <provider> --dry-run --json` and `boundary-cli destroy <provider> --dry-run --json`, without `--instance`, print the provider account's instances instead of a plan, and changes nothing:
 
 | Field | Description |
 | --- | --- |
@@ -94,7 +94,7 @@ Samples: [archive-plan.json](./samples/archive-json/archive-plan.json), [archive
 
 ### Destroy plan
 
-`boundary destroy <provider> --dry-run --json --instance <label or id>` prints `schemaVersion: 1`, `command: "destroy"`, and:
+`boundary-cli destroy <provider> --dry-run --json --instance <label or id>` prints `schemaVersion: 1`, `command: "destroy"`, and:
 
 | Field | Description |
 | --- | --- |
@@ -155,7 +155,7 @@ Samples: [run-completed.jsonl](./samples/archive-json/run-completed.jsonl), [run
 
 ## Snapshot archive
 
-`boundary archive <provider> --snapshot` boots a provider snapshot on a temporary server, archives it as `--host` does, deletes the temporary server, firewall and SSH key, and can delete the snapshot. The command is described in [ARCHIVE_COMMAND.md](./ARCHIVE_COMMAND.md#archiving-a-snapshot). With `--json` nothing prompts, so a run needs `--snapshot <name or id>`, `--confirm <snapshot name>`, `--create-instance` and one of `--whole-filesystem`, `--path` or `--accept-proposed`, and `--delete-snapshot` to delete the snapshot.
+`boundary-cli archive <provider> --snapshot` boots a provider snapshot on a temporary server, archives it as `--host` does, deletes the temporary server, firewall and SSH key, and can delete the snapshot. The command is described in [ARCHIVE_COMMAND.md](./ARCHIVE_COMMAND.md#archiving-a-snapshot). With `--json` nothing prompts, so a run needs `--snapshot <name or id>`, `--confirm <snapshot name>`, `--create-instance` and one of `--whole-filesystem`, `--path` or `--accept-proposed`, and `--delete-snapshot` to delete the snapshot.
 
 Two kinds of leftovers appear below. `earlierRunLeftovers` are resources a snapshot run killed without cleanup left on the account, found by their `boundary-snapshot-` name. `leftovers` are what this run created and couldn't delete. Both list `kind` (`server`, `firewall` or `sshKey`), `id`, `name` and `billing`, which is true for a server only. Nothing deletes earlier runs' leftovers without a terminal: a snapshot run on a terminal offers to, or the provider's own tool does it.
 
@@ -205,7 +205,7 @@ To read the outcome: the archive is in the store when `sourceSnapshot.archiveId`
 
 Samples: [snapshot-run-kept.jsonl](./samples/archive-json/snapshot-run-kept.jsonl), [snapshot-run-deleted.jsonl](./samples/archive-json/snapshot-run-deleted.jsonl), [snapshot-run-delete-failed.jsonl](./samples/archive-json/snapshot-run-delete-failed.jsonl), [snapshot-run-leftover.jsonl](./samples/archive-json/snapshot-run-leftover.jsonl) (a firewall).
 
-Deleting a snapshot outside a run, with `boundary snapshots <provider> --delete --json`, is described in [SNAPSHOTS_COMMAND.md](./SNAPSHOTS_COMMAND.md).
+Deleting a snapshot outside a run, with `boundary-cli snapshots <provider> --delete --json`, is described in [SNAPSHOTS_COMMAND.md](./SNAPSHOTS_COMMAND.md).
 
 ## Exit codes
 

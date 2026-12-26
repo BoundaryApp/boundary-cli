@@ -1,13 +1,13 @@
 # Projects command
 
-`boundary projects` prints the current workspace's environments and user data scripts as tables. With `--json` it prints a topology report instead: for each workspace, its environments with their providers and domains, the backend repo, the linked Vercel team and projects, the Vercel target each environment pairs with, and each environment's latest deploy. infra-dashboard reads it to show where each change sits.
+`boundary-cli projects` prints the current workspace's environments and user data scripts as tables. With `--json` it prints a topology report instead: for each workspace, its environments with their providers and domains, the backend repo, the linked Vercel team and projects, the Vercel target each environment pairs with, and each environment's latest deploy. infra-dashboard reads it to show where each change sits.
 
 ```bash
-boundary projects --json          # the current workspace
-boundary projects --all --json    # every workspace in workspaces.json
+boundary-cli projects --json          # the current workspace
+boundary-cli projects --all --json    # every workspace in workspaces.json
 ```
 
-`--all` covers every workspace listed in `workspaces.json` in the user config directory, as `boundary cost --all` does, and needs `--json`; on its own it exits 1. With `--all` the command doesn't create a database or log files in the current directory.
+`--all` covers every workspace listed in `workspaces.json` in the user config directory, as `boundary-cli cost --all` does, and needs `--json`; on its own it exits 1. With `--all` the command doesn't create a database or log files in the current directory.
 
 The command reads only local files: `infra.json`, `infra.<env>.json`, the `.boundary/` directories and `boundary.db`. It makes no network calls and needs no token, so it can run as often as the dashboard likes. Opening a `boundary.db` written by an older CLI migrates it, as every command does. A workspace without `.boundary/boundary.db` is reported with null deploys and the file isn't created.
 
@@ -58,7 +58,7 @@ stdout holds one JSON document and nothing else. The exit code is 0 whenever the
 | `workspace` | The workspace root. |
 | `repo` | `infrastructure.lifecycle.update.github_deployment.repo`, else the GitHub `owner/name` in the `github-clone` module's `url`, else null. Read from `infra.json` as written, so a value built from a placeholder gives null. |
 | `vercel` | `team` and `projects` from the `vercel` section of `infra.json`, or null without one. `teamCharges` is billing-only and left out. |
-| `environments` | Every directory under `.boundary/` that `boundary projects --environments` lists, plus any environment with deploy records. Sorted by name. |
+| `environments` | Every directory under `.boundary/` that `boundary-cli projects --environments` lists, plus any environment with deploy records. Sorted by name. |
 | `provider` | The provider of the environment's latest deploy record when `.boundary/<env>/` has a directory for it (or has none at all), else the first provider directory by name. |
 | `domains` | `infrastructure.networking.domains` from `infra.json` merged with `infra.<env>.json`, placeholders resolved for that environment. Wildcards are kept as written. Null when that environment's config can't be read. |
 | `vercelTarget` | See [Vercel targets](#vercel-targets). |
@@ -69,7 +69,7 @@ When the latest run failed, `lastDeploy` shows the failure and `lastSuccessfulDe
 
 ### Deploy records
 
-`boundary deploy`, `update` and `restore` each write a record to the workspace's `boundary.db` before they ship anything, and set its outcome when they end. A `deploy` whose plan doesn't create or replace the server keeps no record, because the server keeps the code it already runs. `migrate` writes none, and neither do `--dry-run` and `--generate-only`. A failed write prints a warning and never changes the command's result.
+`boundary-cli deploy`, `update` and `restore` each write a record to the workspace's `boundary.db` before they ship anything, and set its outcome when they end. A `deploy` whose plan doesn't create or replace the server keeps no record, because the server keeps the code it already runs. `migrate` writes none, and neither do `--dry-run` and `--generate-only`. A failed write prints a warning and never changes the command's result.
 
 | Field | Meaning |
 |-------|---------|
@@ -113,4 +113,4 @@ To pair an environment with another target, set it in that environment's `infra.
 
 `"target": null` pairs the environment with nothing, and `vercelTarget` is null. Without a `vercel` section in `infra.json`, every `vercelTarget` is null.
 
-`target` belongs only in `infra.<env>.json`. One in `infra.json` would pair every environment with the same target, so the report ignores it and adds an `invalid_config` gap. `boundary cost` ignores `target` wherever it is.
+`target` belongs only in `infra.<env>.json`. One in `infra.json` would pair every environment with the same target, so the report ignores it and adds an `invalid_config` gap. `boundary-cli cost` ignores `target` wherever it is.

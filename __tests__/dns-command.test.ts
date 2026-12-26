@@ -60,7 +60,7 @@ async function writeState(root: string, env: string, records: Array<{ id: string
   });
 }
 
-describe('boundary dns', () => {
+describe('boundary-cli dns', () => {
   let workspace: string;
   let errors: string[];
   const stdinTTY = process.stdin.isTTY;
@@ -108,7 +108,7 @@ describe('boundary dns', () => {
     await expect(
       run('dns', 'resolve-conflicts', '-p', 'cloudflare', '--domains', 'api.example.com', '-n', '3.3.3.3', '-s', 'remove_all', '--yes')
     ).rejects.toThrow('exit 1');
-    expect(errors.join('\n')).toMatch(/managed by 'production', 'staging'.*boundary deploy production/);
+    expect(errors.join('\n')).toMatch(/managed by 'production', 'staging'.*boundary-cli deploy production/);
     expect(cloudflare.calls).toEqual([]);
   });
 

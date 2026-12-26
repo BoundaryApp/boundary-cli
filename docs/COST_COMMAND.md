@@ -1,12 +1,12 @@
-# boundary cost
+# boundary-cli cost
 
 ```
-boundary cost [--env <env>] [--month YYYY-MM] [--json] [--refresh] [--detail]
-boundary cost --all [--month YYYY-MM] [--json] [--refresh] [--detail]
-boundary cost backfill
+boundary-cli cost [--env <env>] [--month YYYY-MM] [--json] [--refresh] [--detail]
+boundary-cli cost --all [--month YYYY-MM] [--json] [--refresh] [--detail]
+boundary-cli cost backfill
 ```
 
-`boundary cost` reports what the resources Boundary created cost, per project and environment, and what each provider account was charged. It covers Hetzner Cloud, Vultr, DigitalOcean and Scaleway, plus Vercel charges for the Vercel projects a workspace links to (see [Vercel](#vercel)). A deployment on another provider adds an `unsupported` gap for its environment. Each project also gets a total of its environments and Vercel charges.
+`boundary-cli cost` reports what the resources Boundary created cost, per project and environment, and what each provider account was charged. It covers Hetzner Cloud, Vultr, DigitalOcean and Scaleway, plus Vercel charges for the Vercel projects a workspace links to (see [Vercel](#vercel)). A deployment on another provider adds an `unsupported` gap for its environment. Each project also gets a total of its environments and Vercel charges.
 
 Without `--all` it reports the current workspace. With `--all` it doesn't initialize or create a database in the current directory. `--month` selects a month and defaults to the current one; lifetime amounts are always included. `--env` limits the report to one environment, with or without `--all`. `--refresh` refetches prices and billing data instead of using the cache. Closed invoices are never refetched. `--detail` lists each Vercel project's charges by service in the table; JSON always includes them.
 
@@ -41,7 +41,7 @@ A workspace whose frontend runs on Vercel links its Vercel projects in `infra.js
 
 `team` is the Vercel team id or slug. Each entry in `projects` matches a Vercel project id first, then a project name. Prefer ids: a renamed Vercel project stops matching by name and shows as an `unknown_project` gap. `teamCharges` gives this project the team's charges that carry no Vercel project, such as the platform fee, seats and tax. Set it in one workspace per team; when two workspaces set it, neither gets those charges and both get an `invalid_config` gap. A workspace with a `vercel` section and nothing deployed is still reported.
 
-`cost` ignores `vercel.target`. That key belongs in `infra.<env>.json` and tells `boundary projects --json` which Vercel target the environment pairs with ([PROJECTS_COMMAND.md](./PROJECTS_COMMAND.md#vercel-targets)).
+`cost` ignores `vercel.target`. That key belongs in `infra.<env>.json` and tells `boundary-cli projects --json` which Vercel target the environment pairs with ([PROJECTS_COMMAND.md](./PROJECTS_COMMAND.md#vercel-targets)).
 
 Amounts are Vercel's `BilledCost`, in USD, marked `billed`. On Pro, usage inside the included credit bills at $0, so most of a small team's bill is the platform fee, which only `teamCharges` puts on a project. Each service also shows a usage value, Vercel's `EffectiveCost`, which includes what credits covered; it is shown for comparison and never added to a total.
 
@@ -55,7 +55,7 @@ With `--env`, Vercel charges are left out and the project total covers that envi
 
 Each workspace's `.boundary/boundary.db` has a ledger with one row per provider resource (instances, volumes, snapshots, reserved IPs) and one segment per billable configuration period. `deploy`, `migrate`, `destroy` and `import-state` update it from Terraform state, `migrate` records its snapshots, and the reserved IP manager records IP allocations and releases. A ledger failure prints a warning and never changes the exit code of the command that caused it.
 
-Every `cost` run backfills the workspace's ledger first, once per environment, from Terraform state, destroyed deployments, migration snapshots and reserved IPs. `boundary cost backfill` runs only that step. If Terraform state can't be read, the environment is retried on the next run and a gap says so.
+Every `cost` run backfills the workspace's ledger first, once per environment, from Terraform state, destroyed deployments, migration snapshots and reserved IPs. `boundary-cli cost backfill` runs only that step. If Terraform state can't be read, the environment is retried on the next run and a gap says so.
 
 ## Keys
 
@@ -83,7 +83,7 @@ Vultr and Scaleway accounts are identified the same way, by a fingerprint of the
 
 ## `--all` and the workspace list
 
-Any `boundary` command run in a workspace with an `infra.json` adds or refreshes its entry in `~/.config/boundary/workspaces.json` (`{ path, project, lastSeen }`). Registration never fails the command. `cost --all` reports every listed workspace.
+Any `boundary-cli` command run in a workspace with an `infra.json` adds or refreshes its entry in `~/.config/boundary/workspaces.json` (`{ path, project, lastSeen }`). Registration never fails the command. `cost --all` reports every listed workspace.
 
 A path that no longer exists, or whose project name no longer matches the entry, is reported as a `workspace_missing` gap naming the file to edit. Entries are never removed automatically. A workspace with no `.boundary/boundary.db` is reported with an empty ledger, and `--all` doesn't create a database there. If `workspaces.json` can't be parsed, the report has a `workspace_missing` gap for the file and no workspaces. Two workspaces with the same project name are both listed, told apart by their path.
 

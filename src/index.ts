@@ -45,7 +45,7 @@ async function main() {
     const program = new Command();
 
     program
-      .name('boundary')
+      .name('boundary-cli')
       .description('Boundary Cloud Infrastructure Management CLI')
       .version(CLI_VERSION)
       .option('-d, --debug', 'Enable debug mode')
@@ -71,7 +71,7 @@ async function main() {
         });
       });
 
-    // Record this workspace for `boundary cost --all`; must never break a command.
+    // Record this workspace for `boundary-cli cost --all`; must never break a command.
     program.hook('preAction', () => {
       // `cost --all` runs from any directory; that directory isn't a workspace to record.
       if (isCostAll(process.argv)) return;

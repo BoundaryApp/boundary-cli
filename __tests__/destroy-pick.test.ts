@@ -36,7 +36,7 @@ describe('planPickedDestroy', () => {
     expect(p.stillBilling).toEqual([
       'volume data (vol-1, 40 GB)',
       'reserved IP 192.0.2.50',
-      'the snapshot boundary-destroy-snapshot-builder-2-2026-12-07, until `boundary destroy vultr --cleanup`',
+      'the snapshot boundary-destroy-snapshot-builder-2-2026-12-07, until `boundary-cli destroy vultr --cleanup`',
       backupNote('vultr'),
     ]);
     expect(p.details.deleteVolumes).toEqual([]);

@@ -28,10 +28,10 @@ List all reserved IPs for a provider in a specific region:
 
 ```bash
 # List Vultr reserved IPs in EWR region
-./boundary ip list --provider vultr --region ewr
+./boundary-cli ip list --provider vultr --region ewr
 
 # List with custom options
-./boundary ip list -p vultr -r ewr
+./boundary-cli ip list -p vultr -r ewr
 ```
 
 **Output:**
@@ -52,10 +52,10 @@ Allocate a new reserved IP or reuse an available one:
 
 ```bash
 # Allocate IP for a project
-./boundary ip allocate --provider vultr --region ewr --project atlas --environment dev
+./boundary-cli ip allocate --provider vultr --region ewr --project atlas --environment dev
 
 # Allocate with custom label
-./boundary ip allocate -p vultr -r ewr --project atlas --environment dev --label "web-server"
+./boundary-cli ip allocate -p vultr -r ewr --project atlas --environment dev --label "web-server"
 ```
 
 **Output:**
@@ -79,10 +79,10 @@ Release a reserved IP when no longer needed:
 
 ```bash
 # Release by IP ID
-./boundary ip release abc123 --provider vultr
+./boundary-cli ip release abc123 --provider vultr
 
 # Alternative syntax
-./boundary ip release abc123 -p vultr
+./boundary-cli ip release abc123 -p vultr
 ```
 
 **Output:**
@@ -96,13 +96,13 @@ Clean up unused reserved IPs older than a specified number of days:
 
 ```bash
 # Dry run cleanup (show what would be deleted)
-./boundary ip cleanup --provider vultr --region ewr --dry-run
+./boundary-cli ip cleanup --provider vultr --region ewr --dry-run
 
 # Actual cleanup (default 7 days)
-./boundary ip cleanup -p vultr -r ewr
+./boundary-cli ip cleanup -p vultr -r ewr
 
 # Custom age threshold
-./boundary ip cleanup -p vultr -r ewr --max-age-days 14
+./boundary-cli ip cleanup -p vultr -r ewr --max-age-days 14
 ```
 
 **Output (Dry Run):**
@@ -124,10 +124,10 @@ The IP management functionality is integrated into the deploy command, allowing 
 
 ```bash
 # Deploy with automatic IP allocation
-./boundary deploy dev vultr --allocate-reserved-ip --region ewr
+./boundary-cli deploy dev vultr --allocate-reserved-ip --region ewr
 
 # Deploy with IP allocation and other options
-./boundary deploy dev vultr \
+./boundary-cli deploy dev vultr \
   --allocate-reserved-ip \
   --region ewr \
   --user-data startup-script \
@@ -234,7 +234,7 @@ export TF_VAR_vultr_api_key='your-api-key'
 **"Region is required for IP operations"**
 ```bash
 # Specify region
-./boundary ip list --provider vultr --region ewr
+./boundary-cli ip list --provider vultr --region ewr
 ```
 
 ### Debug Mode
@@ -243,10 +243,10 @@ Enable debug mode for detailed logging:
 
 ```bash
 # Enable debug mode
-./boundary --debug ip list --provider vultr --region ewr
+./boundary-cli --debug ip list --provider vultr --region ewr
 
 # Enable verbose output
-./boundary --verbose ip allocate --provider vultr --region ewr --project atlas --environment dev
+./boundary-cli --verbose ip allocate --provider vultr --region ewr --project atlas --environment dev
 ```
 
 ## Migration from Shell Script
@@ -263,10 +263,10 @@ If you were using the legacy shell script, here are the equivalent commands:
 
 **New TypeScript CLI:**
 ```bash
-./boundary ip list --provider vultr --region ewr
-./boundary ip allocate --provider vultr --region ewr --project atlas --environment dev
-./boundary ip release abc123 --provider vultr
-./boundary ip cleanup --provider vultr --region ewr --dry-run
+./boundary-cli ip list --provider vultr --region ewr
+./boundary-cli ip allocate --provider vultr --region ewr --project atlas --environment dev
+./boundary-cli ip release abc123 --provider vultr
+./boundary-cli ip cleanup --provider vultr --region ewr --dry-run
 ```
 
 ## Future Enhancements

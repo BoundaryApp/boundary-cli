@@ -26,7 +26,7 @@ Import address builders are strongest for Hetzner, Vultr, DigitalOcean and Scale
 
 ## Native SQLite dependency
 
-`better-sqlite3` is a native addon, built for one Node version at a time. boundary keeps a copy per Node version under `node_modules/.cache/boundary-cli/better-sqlite3/`, so switching Node versions (nvm, Homebrew) needs no `npm rebuild`. The first run on a new Node version downloads a prebuilt binary or compiles one. Compiling needs Python and a C++ toolchain (Xcode Command Line Tools, build-essential), so platforms without a prebuilt binary may still hit compile issues on that first run.
+`better-sqlite3` is a native addon, built for one Node version at a time. boundary-cli keeps a copy per Node version under `node_modules/.cache/boundary-cli/better-sqlite3/`, so switching Node versions (nvm, Homebrew) needs no `npm rebuild`. The first run on a new Node version downloads a prebuilt binary or compiles one. Compiling needs Python and a C++ toolchain (Xcode Command Line Tools, build-essential), so platforms without a prebuilt binary may still hit compile issues on that first run.
 
 ## Remote state / team backends
 

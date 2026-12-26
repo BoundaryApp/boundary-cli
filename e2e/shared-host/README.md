@@ -2,7 +2,7 @@
 
 `run.sh` deploys one real Vultr server and checks [shared hosts](../../docs/SHARED_HOSTS.md) on it with three workspaces: a host project, a project attached to it, and an attached project that conflicts with the host. It destroys the server at the end, whether or not the checks pass.
 
-The server is `vc2-1c-1gb`, the smallest plan boundary maps to. A run takes about as long as one deploy plus a few minutes of updates, so it costs a few cents at Vultr's hourly rate.
+The server is `vc2-1c-1gb`, the smallest plan boundary-cli maps to. A run takes about as long as one deploy plus a few minutes of updates, so it costs a few cents at Vultr's hourly rate.
 
 ## Running it
 
@@ -21,7 +21,7 @@ e2e/shared-host/run.sh
 
 To use credentials kept elsewhere, pass `--creds <file>`. Only its `vultr_*` lines are copied into the run.
 
-It asks before creating the server. `--yes` skips the question. `--keep` leaves the server up and prints the `destroy` command to run when you're done. Each boundary command adds its workspace to the workspace list (`~/.config/boundary/workspaces.json`), and teardown removes the run's entries unless a server may be left behind. After destroying a kept server, remove them with `npx tsx e2e/forget-workspaces.ts <run folder>`.
+It asks before creating the server. `--yes` skips the question. `--keep` leaves the server up and prints the `destroy` command to run when you're done. Each boundary-cli command adds its workspace to the workspace list (`~/.config/boundary/workspaces.json`), and teardown removes the run's entries unless a server may be left behind. After destroying a kept server, remove them with `npx tsx e2e/forget-workspaces.ts <run folder>`.
 
 You need `terraform`, OpenSSH (`ssh`, `ssh-keygen`, `ssh-agent`) and `openssl`. Credentials for Cloudflare or any other provider aren't needed: the host project has no domains.
 
