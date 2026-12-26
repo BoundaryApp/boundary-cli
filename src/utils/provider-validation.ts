@@ -1016,6 +1016,8 @@ class DigitalOceanValidator implements ProviderValidatorInterface {
   }
 }
 
+class HetznerTokenError extends Error {}
+
 class HetznerValidator implements ProviderValidatorInterface {
   constructor(private validator: ProviderValidator) {}
 
@@ -1076,6 +1078,9 @@ class HetznerValidator implements ProviderValidatorInterface {
       }
       return result;
     } catch (error) {
+      if (error instanceof HetznerTokenError) {
+        return { isValid: false, message: error.message };
+      }
       return {
         isValid: false,
         message: 'Hetzner Cloud validation failed',
@@ -1134,21 +1139,29 @@ class HetznerValidator implements ProviderValidatorInterface {
 
     if (!refreshCache) {
       const cached = this.validator['getCachedData'](cacheFile);
-      if (cached) return cached;
+      if (cached?.length) return cached;
     }
 
+    let data: { locations?: { name: string }[]; error?: { code?: string } };
     try {
       const token = getHetznerToken();
       const output = execSync(
         `curl -s -H "Authorization: Bearer ${token}" https://api.hetzner.cloud/v1/locations`,
         { stdio: 'pipe' }
       );
-      const data = JSON.parse(output.toString());
-      const locations = (data.locations || []).map((l: { name: string }) => l.name);
-      this.validator['saveToCache'](cacheFile, locations);
-      return locations;
+      data = JSON.parse(output.toString());
     } catch {
       return null;
     }
+
+    if (data.error?.code === 'unauthorized') {
+      throw new HetznerTokenError('Hetzner rejected the API token. Check hcloud_token in .env.hetzner.');
+    }
+    // Any other error response: the list is unknown, so don't cache it.
+    if (!data.locations?.length) return null;
+
+    const locations = data.locations.map((l) => l.name);
+    this.validator['saveToCache'](cacheFile, locations);
+    return locations;
   }
 } 

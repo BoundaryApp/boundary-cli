@@ -1206,8 +1206,9 @@ provider "cloudflare" {
     try {
       execSync('git diff-index --quiet HEAD --', { stdio: 'pipe' });
       return false;
-    } catch {
-      return true;
+    } catch (error) {
+      // 1 means differences; anything else means no repository, no commits, or no git.
+      return (error as { status?: number | null }).status === 1;
     }
   }
 
