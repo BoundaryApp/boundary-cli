@@ -1,6 +1,6 @@
 # Projects command
 
-`boundary projects` prints the current workspace's environments and user data scripts as tables. With `--json` it prints a topology report instead: for each workspace, its environments with their providers and domains, the backend repo, the linked Vercel team and projects, the Vercel target each environment pairs with, and each environment's latest deploy. infra-dashboard reads it to show where each change sits.
+`boundary projects` prints the current workspace's environments and user data scripts as tables. With `--json` it prints a topology report instead: for each workspace, its environments with their providers and domains, the backend repo, the linked Vercel team and projects, the Vercel target each environment pairs with, and each environment's latest deploy. A dashboard can read it to show where each change sits.
 
 ```bash
 boundary projects --json          # the current workspace
