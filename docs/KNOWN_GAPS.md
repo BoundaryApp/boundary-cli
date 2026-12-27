@@ -2,6 +2,10 @@
 
 What Boundary CLI 0.0.1 doesn't do yet, or does only partly.
 
+## Real deploys
+
+No real `deploy` or `destroy` has been run from the 0.0.1 package yet. The test suite passes, and the Terraform it generates for the Hetzner example passes `terraform validate`. Read the plan before you confirm it, and check your provider's console after `destroy`.
+
 ## Provider surface
 
 | Tier | Providers | Notes |
